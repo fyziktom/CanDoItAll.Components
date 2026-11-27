@@ -42,6 +42,8 @@ public sealed class CanvasWorkbenchChrome
 
     public CanvasWorkbenchConnectorAnchorOptions ConnectorAnchors { get; set; } = new();
 
+    public bool AllowVisualLinks { get; set; }
+
     public CanvasWorkbenchTransformHandleOptions TransformHandles { get; set; } = new();
 }
 

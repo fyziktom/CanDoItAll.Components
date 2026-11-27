@@ -447,20 +447,23 @@
         return deltaX >= 0 ? "right" : "left";
     }
 
-    function buildCanvasLinkGeometry(startPoint, endPoint, sourceSide, targetSide, routeOffset) {
+    function buildCanvasLinkGeometry(startPoint, endPoint, sourceSide, targetSide, routeOffset, pairOffset) {
         const controlOffset = Math.max(
             56,
             Math.max(Math.abs(endPoint.x - startPoint.x), Math.abs(endPoint.y - startPoint.y)) * 0.38);
         const sourceVector = resolveCanvasLinkControlVector(sourceSide);
         const targetVector = resolveCanvasLinkControlVector(targetSide);
         const routeOffsetY = Number.isFinite(routeOffset) ? routeOffset : 0;
+        const dx = endPoint.x - startPoint.x;
+        const dy = endPoint.y - startPoint.y;
+        const normalScale = pairOffset / (Math.hypot(dx, dy) || 1);
         const controlPoint1 = {
-            x: startPoint.x + (controlOffset * sourceVector.x),
-            y: startPoint.y + (controlOffset * sourceVector.y) + routeOffsetY
+            x: startPoint.x + (controlOffset * sourceVector.x) - dy * normalScale,
+            y: startPoint.y + (controlOffset * sourceVector.y) + routeOffsetY + dx * normalScale
         };
         const controlPoint2 = {
-            x: endPoint.x + (controlOffset * targetVector.x),
-            y: endPoint.y + (controlOffset * targetVector.y) + routeOffsetY
+            x: endPoint.x + (controlOffset * targetVector.x) - dy * normalScale,
+            y: endPoint.y + (controlOffset * targetVector.y) + routeOffsetY + dx * normalScale
         };
         const midPoint = sampleCubicBezierPoint(startPoint, controlPoint1, controlPoint2, endPoint, 0.5);
         const labelPoint = sampleCubicBezierPoint(
@@ -616,11 +619,19 @@
                 stroke: colors.linkHoveredStroke || "rgba(239, 68, 68, 0.94)",
                 arrowFill: colors.linkHoveredArrowFill || "rgba(220, 38, 38, 0.96)",
                 lineWidth: 4,
-                lineDash: []
+                lineDash: link?.isVisualLink ? [8, 6] : []
             };
         }
 
-        if (options?.isPreview) {
+        if (link?.isVisualLink) {
+            return {
+                stroke: colors.linkVisualStroke || "#8b5cf6",
+                lineWidth: 2.6,
+                lineDash: [8, 6]
+            };
+        }
+
+        if (options?.isPreview && !options.useDependencyStyle) {
             if (options?.connectionStyle) {
                 return {
                     stroke: options.connectionStyle.line,
@@ -845,7 +856,8 @@
             endPoint,
             options?.sourceSide || (endPoint.x >= startPoint.x ? "right" : "left"),
             options?.targetSide || (endPoint.x >= startPoint.x ? "left" : "right"),
-            options?.routeOffset || 0);
+            options?.routeOffset || 0,
+            options?.pairOffset || 0);
         const style = resolveCanvasLinkStyle(link, options);
         context.save();
         context.beginPath();
@@ -866,7 +878,7 @@
         context.stroke();
         context.restore();
 
-        if (!shouldRenderArrow(link) && !options?.isPreview && !options?.forceArrow) {
+        if (link.isVisualLink || (!shouldRenderArrow(link) && !options?.isPreview && !options?.forceArrow)) {
             drawCanvasLinkLabel(context, link, geometry, style, options?.colors);
             return geometry;
         }
@@ -921,6 +933,7 @@
         const nextEntries = new Map();
         let renderedLinkCount = 0;
         const outgoingLinksBySource = new Map();
+        const linksByPair = new Map();
         for (const [index, link] of state.surface.links.entries()) {
             if (!link?.sourceId || !link?.targetId) {
                 continue;
@@ -929,21 +942,42 @@
             const sourceLinks = outgoingLinksBySource.get(link.sourceId) || [];
             sourceLinks.push({ index, link });
             outgoingLinksBySource.set(link.sourceId, sourceLinks);
+            if (state.surface.chrome.allowVisualLinks) {
+                const pairKey = JSON.stringify([link.sourceId, link.targetId].sort());
+                const pair = linksByPair.get(pairKey) || [];
+                pair.push(index);
+                linksByPair.set(pairKey, pair);
+            }
         }
 
+        const zoom = Math.max(state.ui.zoom || 1, 0.01);
+        const offsetStep = Math.max(28, Math.min(52, 42 * zoom));
         const routeOffsetsByLinkIndex = new Map();
         for (const sourceLinks of outgoingLinksBySource.values()) {
             if (sourceLinks.length <= 1) {
                 continue;
             }
 
-            const zoom = Math.max(state.ui.zoom || 1, 0.01);
-            const offsetStep = Math.max(28, Math.min(52, 42 * zoom));
             const centerIndex = (sourceLinks.length - 1) / 2;
             for (let sourceLinkIndex = 0; sourceLinkIndex < sourceLinks.length; sourceLinkIndex += 1) {
                 routeOffsetsByLinkIndex.set(
                     sourceLinks[sourceLinkIndex].index,
                     (sourceLinkIndex - centerIndex) * offsetStep);
+            }
+        }
+
+        const pairOffsets = new Map();
+        for (const pair of linksByPair.values()) {
+            if (pair.length < 2 || !pair.some(index => state.surface.links[index].isVisualLink)) {
+                continue;
+            }
+
+            pair.sort((a, b) => Number(state.surface.links[a].isVisualLink) - Number(state.surface.links[b].isVisualLink));
+            const sharedRoute = routeOffsetsByLinkIndex.get(pair[0]) || 0;
+            for (const [lane, index] of pair.entries()) {
+                const link = state.surface.links[index];
+                routeOffsetsByLinkIndex.set(index, sharedRoute);
+                pairOffsets.set(index, lane * offsetStep * (link.sourceId < link.targetId ? 1 : -1));
             }
         }
 
@@ -979,6 +1013,7 @@
                 sourceSide: sourceAnchor.side || anchorSides.sourceSide,
                 targetSide: targetAnchor.side || anchorSides.targetSide,
                 routeOffset,
+                pairOffset: pairOffsets.get(index),
                 isHovered: state.surface?.mode === "delete" && state.hoveredDeleteLinkKey === retainedKey,
                 connectionStyle,
                 colors: state.colors
@@ -993,6 +1028,7 @@
                     label: link.label || "",
                     tone: link.tone || "",
                     routeOffset,
+                    pairOffset: pairOffsets.get(index),
                     flow: !!link.isUserAuthored,
                     hovered: state.hoveredDeleteLinkKey === retainedKey
                 })
@@ -1007,6 +1043,7 @@
                 label: link.label || "",
                 tone: link.tone || "",
                 isUserAuthored: !!link.isUserAuthored,
+                isVisualLink: link.isVisualLink,
                 startPoint: geometry.startPoint,
                 endPoint: geometry.endPoint,
                 controlPoint1: geometry.controlPoint1,
@@ -1051,6 +1088,7 @@
                     state.colors);
                 const previewGeometry = drawCanvasLink(surface.context, previewLink, sourceAnchor, targetAnchor, {
                     isPreview: true,
+                    useDependencyStyle: state.surface.chrome.allowVisualLinks,
                     sourceSide: sourceAnchor.side || anchorSides.sourceSide,
                     targetSide: targetAnchor.side || anchorSides.targetSide,
                     forceArrow: true,
@@ -1078,6 +1116,7 @@
                     state.colors);
                 const previewGeometry = drawCanvasLink(surface.context, previewLink, sourceAnchor, state.pointerHostPoint, {
                     isPreview: true,
+                    useDependencyStyle: state.surface.chrome.allowVisualLinks,
                     sourceSide: sourceAnchor.side || sourceSide,
                     targetSide: "left",
                     forceArrow: true,
@@ -1129,7 +1168,8 @@
                         sourcePortId: outputDescriptor?.portId || "",
                         targetId: inputDescriptor?.nodeId || "",
                         targetPortId: inputDescriptor?.portId || "",
-                        kind: "flow",
+                        kind: state.connectionDraft.isVisualLink ? "RelatesTo" : "flow",
+                        isVisualLink: state.connectionDraft.isVisualLink,
                         isUserAuthored: true
                     },
                     previewSource,

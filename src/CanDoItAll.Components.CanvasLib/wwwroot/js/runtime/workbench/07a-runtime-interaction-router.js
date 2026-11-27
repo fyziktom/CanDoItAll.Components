@@ -98,6 +98,9 @@
         const normalizedMode = mode === "delete" || mode === "dependency"
             ? mode
             : "authoring";
+        if (normalizedMode !== "authoring" && state.connectionDraft?.isVisualLink) {
+            clearConnectionDraft(state, false);
+        }
         state.surface.mode = normalizedMode;
         if (normalizedMode !== "dependency") {
             state.surface.dependencySourceId = "";
@@ -256,6 +259,30 @@
         return resolveSurfaceMode(state) === "authoring";
     }
 
+    function hasVisualLinkHandles(state, node) {
+        return supportsConnectionAuthoring(state) && state.surface.chrome.allowVisualLinks && !!node &&
+            !node.inputPorts?.length && !node.outputPorts?.length;
+    }
+
+    function visualLinkTarget(state, event) {
+        const element = state.document.elementFromPoint(event.clientX, event.clientY);
+        if (!element || !state.host.contains(element) || isOverlayTarget(element)) {
+            return null;
+        }
+
+        const hit = resolveConnectorAnchorHit({ target: element }) || getSceneHitAtEvent(state, event);
+        const target = resolveHitNode(state, hit);
+        const source = state.lookups.byId.get(state.connectionDraft.nodeId);
+        if (!source || !target || source.id === target.id) {
+            return null;
+        }
+
+        return {
+            nodeId: target.id,
+            side: hit.portSide || shared.resolveLinkAnchorSides(state, source, target).targetSide
+        };
+    }
+
     function resolveConnectorAnchorHit(event) {
         const anchor = event?.target?.closest?.(".cw-connector-anchor");
         if (!anchor?.dataset?.nodeId) {
@@ -365,6 +392,13 @@
             return true;
         }
 
+        if (state.connectionDraft.isVisualLink) {
+            const target = visualLinkTarget(state, event);
+            const changed = !isSameConnectionDescriptor(state.connectionTarget, target);
+            state.connectionTarget = target;
+            return changed;
+        }
+
         const portHit = resolveConnectionPortHit(state, event, sceneHit);
         const descriptor = buildConnectionDescriptor(portHit);
         const targetDirection = resolveOppositeConnectionDirection(state.connectionDraft.direction);
@@ -421,6 +455,9 @@
                 const portHit = resolveConnectionPortHit(state, event, sceneHit);
                 const portDescriptor = buildConnectionDescriptor(portHit);
                 const overlayAnchorHit = resolveConnectorAnchorHit(event);
+                if (state.connectionDraft?.isVisualLink) {
+                    return;
+                }
                 if (state.connectionDraft && event.button === 0) {
                     if (event.cancelable) {
                         event.preventDefault();
@@ -451,7 +488,12 @@
                         event.preventDefault();
                     }
 
-                    startConnectionDraft(state, portDescriptor);
+                    if (overlayAnchorHit && hasVisualLinkHandles(state, state.lookups.byId.get(portDescriptor.nodeId))) {
+                        updatePointerHostPoint(state, event);
+                        startConnectionDraft(state, { ...portDescriptor, direction: "output", isVisualLink: true, pointerId: event.pointerId });
+                    } else {
+                        startConnectionDraft(state, portDescriptor);
+                    }
                     return;
                 }
 
@@ -601,6 +643,9 @@
                     }
 
                     if (state.connectionDraft) {
+                        if (state.connectionDraft.isVisualLink && state.connectionDraft.pointerId !== event.pointerId) {
+                            return;
+                        }
                         syncSceneHoverState(state, event);
                         updateConnectionDraftTarget(state, event);
                         clearScenePopoverHover(state);
@@ -631,9 +676,29 @@
                         break;
                 }
             },
-            pointerUp: () => {
+            pointerUp: event => {
+                const draft = state.connectionDraft;
+                if (draft?.isVisualLink) {
+                    if (!event || event.pointerId !== draft.pointerId || event.button !== 0) {
+                        return;
+                    }
+                    const target = visualLinkTarget(state, event);
+                    clearConnectionDraft(state);
+                    if (target) {
+                        dispatchContextActionRequest(state, {
+                            nodeId: target.nodeId, actionId: "relationship:create", x: 0, y: 0,
+                            targetKind: "link", linkKind: "RelatesTo", linkSourceId: draft.nodeId, linkTargetId: target.nodeId
+                        });
+                    }
+                    return;
+                }
                 clearScenePopoverHover(state);
                 void finishCanvasInteraction(state);
+            },
+            pointerCancel: event => {
+                if (state.connectionDraft?.isVisualLink && state.connectionDraft.pointerId === event.pointerId) {
+                    clearConnectionDraft(state);
+                }
             },
             blur: () => {
                 state.pointerHostPoint = null;
@@ -705,6 +770,7 @@
         state.host.addEventListener("pointerdown", state.handlers.pointerDown);
         window.addEventListener("pointermove", state.handlers.pointerMove);
         window.addEventListener("pointerup", state.handlers.pointerUp);
+        window.addEventListener("pointercancel", state.handlers.pointerCancel);
         window.addEventListener("blur", state.handlers.blur);
         state.host.addEventListener("dblclick", state.handlers.doubleClick);
         state.host.addEventListener("wheel", state.handlers.wheel, { passive: false });
@@ -729,6 +795,7 @@
         resolveDeleteModeHitTarget,
         updateDeleteHoverState,
         supportsConnectionAuthoring,
+        hasVisualLinkHandles,
         resolveConnectorAnchorHit,
         resolveConnectionPortHit,
         buildConnectionDescriptor,

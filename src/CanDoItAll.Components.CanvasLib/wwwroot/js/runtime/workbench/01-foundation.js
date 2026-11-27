@@ -449,6 +449,7 @@
                 sourcePortId: link?.sourcePortId || "",
                 targetPortId: link?.targetPortId || "",
                 kind: link?.kind || "",
+                isVisualLink: surface?.chrome?.allowVisualLinks === true && link?.kind === "RelatesTo",
                 label: link?.label || "",
                 summary: link?.summary || "",
                 tone: link?.tone || "neutral",
@@ -492,6 +493,7 @@
                 marqueeSelection: normalizeMarqueeOptions(surface?.chrome?.marqueeSelection),
                 snapGuides: normalizeSnapGuideOptions(surface?.chrome?.snapGuides),
                 connectorAnchors: normalizeConnectorAnchorOptions(surface?.chrome?.connectorAnchors),
+                allowVisualLinks: surface?.chrome?.allowVisualLinks === true,
                 transformHandles: normalizeTransformHandleOptions(surface?.chrome?.transformHandles)
             }
         };
@@ -1700,6 +1702,7 @@
         linkDefaultStroke: { cssVar: "--ui-canvas-link-default-stroke", fallback: "rgba(100, 116, 139, 0.44)" },
         linkDependencyArrowFill: { cssVar: "--ui-canvas-link-dependency-arrow-fill", fallback: "rgba(29, 78, 216, 0.98)" },
         linkDependencyStroke: { cssVar: "--ui-canvas-link-dependency-stroke", fallback: "rgba(37, 99, 235, 0.94)" },
+        linkVisualStroke: { cssVar: "--ui-canvas-accent-start", fallback: "#8b5cf6" },
         linkHoveredArrowFill: { cssVar: "--ui-canvas-link-hovered-arrow-fill", fallback: "rgba(220, 38, 38, 0.96)" },
         linkHoveredStroke: { cssVar: "--ui-canvas-link-hovered-stroke", fallback: "rgba(239, 68, 68, 0.94)" },
         linkInfoArrowFill: { cssVar: "--ui-canvas-link-info-arrow-fill", fallback: "rgba(2, 132, 199, 0.98)" },

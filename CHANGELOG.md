@@ -20,6 +20,15 @@ All notable changes to this repository's packages are recorded here, per the cha
   including when the canvas extends below the page viewport or optional groups expand and collapse; the canvas
   toolbar still reserves its space.
 
+### CanvasLib visual links
+
+#### Public interface
+
+- Added `CanvasWorkbenchChrome.AllowVisualLinks`. In authoring mode, dragging a standard node handle onto
+  another node emits `CanvasWorkbenchContextActionRequest.CreateVisualLink` with both node IDs. Return a link
+  with `Kind = "RelatesTo"` to display a dashed violet connection. Explicit input and output ports keep their
+  existing flow commands.
+
 ### CanvasLib selected-node actions
 
 #### Public interface
