@@ -42,7 +42,8 @@ async function fixture(t, edit = false, extra = {}) {
                 return extra.holdSubmission && method === "OnCreateAction"
                     ? new Promise(resolve => { window.releaseSubmission = resolve; }) : Promise.resolve();
             }
-        }, { surfaceId: "composer-proof", nodes: [], links: [], uiState: { zoom: 1, panX: 0, panY: 0 } }, 0, 0, extra.runtimeOptions || {});
+        }, { surfaceId: "composer-proof", nodes: [], links: [], chrome: extra.chrome,
+            uiState: { zoom: 1, panX: 0, panY: 0 } }, 0, 0, extra.runtimeOptions || {});
         window.state = host.__canvasWorkbenchState;
         window.runtime = CanDoItAll.canvasWorkbenchModule;
         const action = { actionId: "sample:create", label: edit ? "Edit sample" : "sample", titleLabel: "Name",
@@ -61,6 +62,40 @@ async function fixture(t, edit = false, extra = {}) {
     });
     return page;
 }
+
+test("creation-only choice steps keep keyboard selections, multiple values and empty choices", async t => {
+    const chrome = { createInputFields: [
+        { key: "level", sectionKey: "level", sectionTitle: "Level", label: "Level", inputMode: "choice",
+            options: [{ value: "urgent", label: "Urgent", glyph: "①" }] },
+        { key: "flags", sectionKey: "flags", sectionTitle: "Flags", label: "Flags", inputMode: "multiple-choice",
+            options: [{ value: "review", label: "Review", glyph: "?" }, { value: "idea", label: "Idea", glyph: "✦" }] }
+    ] };
+    const page = await fixture(t, false, { chrome, action: { inputFields: [] } });
+    const next = page.getByRole("button", { name: /^(Next|Skip)$/ });
+    await next.click();
+    const urgent = page.getByRole("button", { name: "Urgent" });
+    assert.match(await page.locator(".cw-canvas-composer__step-status").textContent(), /Level \(optional\)/);
+    await urgent.press("Space");
+    assert.equal(await urgent.getAttribute("aria-pressed"), "true");
+    await next.click();
+    const review = page.getByRole("button", { name: "Review" });
+    const idea = page.getByRole("button", { name: "Idea" });
+    await idea.click();
+    await review.click();
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    assert.equal(await urgent.getAttribute("aria-pressed"), "true");
+    await urgent.click();
+    await next.click();
+    assert.equal(await review.getAttribute("aria-pressed"), "true");
+    assert.equal(await idea.getAttribute("aria-pressed"), "true");
+    await page.getByRole("button", { name: "Create", exact: true }).click();
+    await page.waitForFunction(() => calls.some(call => call.method === "OnCreateAction"));
+    const values = await page.evaluate(() => JSON.parse(calls.find(call => call.method === "OnCreateAction").args[0]).inputValues);
+    assert.equal(values.find(item => item.key === "level").value, "");
+    assert.deepEqual(JSON.parse(values.find(item => item.key === "flags").value), ["review", "idea"]);
+    const edit = await fixture(t, true, { chrome });
+    assert.equal(await edit.getByRole("group", { name: "Level" }).count(), 0);
+});
 
 test("creation shows one step, focuses name, preserves drafts and puts required settings before notes", async t => {
     const page = await fixture(t);

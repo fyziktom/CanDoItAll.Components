@@ -26,6 +26,8 @@ public sealed class CanvasWorkbenchChrome
 
     public List<CanvasWorkbenchAction> QuickCreateActions { get; set; } = [];
 
+    public List<CanvasWorkbenchInputField> CreateInputFields { get; set; } = [];
+
     public List<CanvasWorkbenchAction> GroupContextActions { get; set; } = [];
 
     public CanvasWorkbenchDiagnosticsOptions Diagnostics { get; set; } = new();
@@ -110,6 +112,9 @@ public sealed class CanvasWorkbenchAction
 
 public sealed class CanvasWorkbenchInputField
 {
+    public const string SingleChoice = "choice";
+    public const string MultipleChoice = "multiple-choice";
+
     public string Key { get; set; } = string.Empty;
 
     public string SectionKey { get; set; } = string.Empty;
@@ -141,6 +146,8 @@ public sealed class CanvasWorkbenchInputOption
     public string Value { get; set; } = string.Empty;
 
     public string Label { get; set; } = string.Empty;
+
+    public string Glyph { get; set; } = string.Empty;
 }
 
 public sealed class CanvasWorkbenchUploadedFile

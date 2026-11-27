@@ -64,7 +64,8 @@
                     .filter(option => option && (option.value || option.label))
                     .map(option => ({
                         value: option.value || "",
-                        label: option.label || option.value || ""
+                        label: option.label || option.value || "",
+                        glyph: option.glyph || ""
                     }))
                 : []
         };
@@ -476,6 +477,7 @@
             },
             chrome: {
                 quickCreateActions: Array.isArray(surface?.chrome?.quickCreateActions) ? surface.chrome.quickCreateActions.map(normalizeAction) : [],
+                createInputFields: (surface?.chrome?.createInputFields || []).map(normalizeInputField),
                 groupContextActions: Array.isArray(surface?.chrome?.groupContextActions) ? surface.chrome.groupContextActions.map(normalizeAction) : [],
                 showQuickCreateRail: surface?.chrome?.showQuickCreateRail !== false,
                 childNoteActionId: surface?.chrome?.childNoteActionId || "",

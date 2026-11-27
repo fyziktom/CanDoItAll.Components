@@ -6,6 +6,14 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ### CanvasLib composer editing
 
+#### Public interface
+
+- Added `CanvasWorkbenchInputField.SingleChoice` and `MultipleChoice` input modes for optional or required preset
+  buttons with `CanvasWorkbenchInputOption.Glyph`. A single choice returns its option value. Multiple choices return
+  a JSON array of option values in catalog order. An empty selection returns an empty string in both modes.
+- Added `CanvasWorkbenchChrome.CreateInputFields` for settings shared by all creation wizards on a surface.
+  Action-specific fields override matching keys. Edit forms continue to use their own fields.
+
 #### Internal
 
 - Changed inline note editors to use the existing canvas surface, text and muted tokens in both themes.
