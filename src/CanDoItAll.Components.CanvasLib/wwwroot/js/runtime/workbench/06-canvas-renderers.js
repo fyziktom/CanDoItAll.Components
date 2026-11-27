@@ -934,6 +934,7 @@
         let renderedLinkCount = 0;
         const outgoingLinksBySource = new Map();
         const linksByPair = new Map();
+        const hasVisualLinks = state.surface.links.some(link => link?.isVisualLink);
         for (const [index, link] of state.surface.links.entries()) {
             if (!link?.sourceId || !link?.targetId) {
                 continue;
@@ -942,7 +943,7 @@
             const sourceLinks = outgoingLinksBySource.get(link.sourceId) || [];
             sourceLinks.push({ index, link });
             outgoingLinksBySource.set(link.sourceId, sourceLinks);
-            if (state.surface.chrome.allowVisualLinks) {
+            if (hasVisualLinks) {
                 const pairKey = JSON.stringify([link.sourceId, link.targetId].sort());
                 const pair = linksByPair.get(pairKey) || [];
                 pair.push(index);
@@ -1168,7 +1169,7 @@
                         sourcePortId: outputDescriptor?.portId || "",
                         targetId: inputDescriptor?.nodeId || "",
                         targetPortId: inputDescriptor?.portId || "",
-                        kind: state.connectionDraft.isVisualLink ? "RelatesTo" : "flow",
+                        kind: state.connectionDraft.isVisualLink ? "" : "flow",
                         isVisualLink: state.connectionDraft.isVisualLink,
                         isUserAuthored: true
                     },

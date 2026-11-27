@@ -450,7 +450,7 @@
                 sourcePortId: link?.sourcePortId || "",
                 targetPortId: link?.targetPortId || "",
                 kind: link?.kind || "",
-                isVisualLink: surface?.chrome?.allowVisualLinks === true && link?.kind === "RelatesTo",
+                isVisualLink: link?.isVisualLink === true,
                 label: link?.label || "",
                 summary: link?.summary || "",
                 tone: link?.tone || "neutral",

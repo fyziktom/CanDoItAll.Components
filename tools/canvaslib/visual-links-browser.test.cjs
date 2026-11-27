@@ -84,8 +84,8 @@ test("all four standard handles can be dragged onto another node body or any han
     const requests = await page.evaluate(() => window.requests);
     assert.equal(requests.length, 4);
     for (const request of requests) {
-        assert.deepEqual([request.actionId, request.linkKind, request.linkSourceId, request.linkTargetId],
-            ["relationship:create", "RelatesTo", "a", "b"]);
+        assert.deepEqual([request.actionId, request.linkSourceId, request.linkTargetId], ["relationship:create", "a", "b"]);
+        assert.equal(request.linkKind, undefined);
     }
 });
 
@@ -124,11 +124,37 @@ test("port-to-port flows retain their two-click input/output semantics", async t
     }
 });
 
+test("a read-only surface renders a host-defined visual association without arrows", async t => {
+    const page = await fixture(t, { mode: "preview", chrome: {}, links: [
+        { sourceId: "a", targetId: "b", kind: "Peer", isVisualLink: true }
+    ] });
+    const rendered = await page.evaluate(() => {
+        const context = state.linkSurface.context;
+        let arrowheads = 0;
+        let dash;
+        const fill = context.fill.bind(context);
+        const stroke = context.stroke.bind(context);
+        context.fill = () => {
+            arrowheads++;
+            fill();
+        };
+        context.stroke = () => {
+            dash = context.getLineDash();
+            stroke();
+        };
+        CanDoItAll.canvasWorkbenchModule.renderLinks(state, state.surface.nodes);
+        context.fill = fill;
+        context.stroke = stroke;
+        return { kind: state.renderedLinks[0].kind, arrowheads, dash };
+    });
+    assert.deepEqual(rendered, { kind: "Peer", arrowheads: 0, dash: [8, 6] });
+});
+
 for (const theme of ["light", "dark"]) {
     test(`solid prerequisites and dashed visual links between the same nodes can each be selected in ${theme} mode`, async t => {
-        const page = await fixture(t, { theme, mode: "delete", links: [
+        const page = await fixture(t, { theme, mode: "delete", chrome: {}, links: [
             { sourceId: "b", targetId: "a", kind: "DependsOn", isUserAuthored: true },
-            { sourceId: "a", targetId: "b", kind: "RelatesTo", isUserAuthored: true }
+            { sourceId: "a", targetId: "b", kind: "RelatedEvidence", isVisualLink: true, isUserAuthored: true }
         ] });
         const { strokes, targets } = await page.evaluate(() => {
             const context = state.linkSurface.context;
@@ -150,6 +176,6 @@ for (const theme of ["light", "dark"]) {
             await page.mouse.click(target.x, target.y);
         }
         assert.deepEqual(await page.evaluate(() => requests.map(r => [r.actionId, r.linkKind])),
-            [["delete-link", "DependsOn"], ["delete-link", "RelatesTo"]]);
+            [["delete-link", "DependsOn"], ["delete-link", "RelatedEvidence"]]);
     });
 }

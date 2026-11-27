@@ -687,7 +687,7 @@
                     if (target) {
                         dispatchContextActionRequest(state, {
                             nodeId: target.nodeId, actionId: "relationship:create", x: 0, y: 0,
-                            targetKind: "link", linkKind: "RelatesTo", linkSourceId: draft.nodeId, linkTargetId: target.nodeId
+                            targetKind: "link", linkSourceId: draft.nodeId, linkTargetId: target.nodeId
                         });
                     }
                     return;

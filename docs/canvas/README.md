@@ -15,8 +15,9 @@ Keep application truth in .NET and use CanvasLib as the renderer and interaction
 
 Set `Chrome.AllowVisualLinks` to enable undirected links on nodes with standard handles. In authoring mode,
 drag any handle to a second node or its handle. The host receives `CanvasWorkbenchContextActionRequest.CreateVisualLink`
-with the original `LinkSourceId` and `LinkTargetId`. Persist the relationship and return a `RelatesTo` link.
-CanvasLib draws it as a dashed violet line. A `DependsOn` link uses a solid blue arrow, and both links can
+with the original `LinkSourceId` and `LinkTargetId`. The host supplies its relationship kind when persisting
+the command. Mark each visual relationship with `CanvasWorkbenchLink.IsVisualLink` to draw a dashed violet
+line in both editable and read-only views. A `DependsOn` link uses a solid blue arrow, and both links can
 be selected separately in Delete mode. Escape or releasing outside a valid destination cancels the gesture.
 
 The browser runtime draws and manages the stage; it does not become the source of truth for domain data. This makes a reload, navigation, collaboration update, or server-side validation a normal state-management problem instead of a canvas-specific exception.
