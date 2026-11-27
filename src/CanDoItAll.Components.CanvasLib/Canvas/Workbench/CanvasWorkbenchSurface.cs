@@ -45,4 +45,6 @@ public sealed class CanvasWorkbenchLink
     public string Tone { get; set; } = "neutral";
 
     public bool IsUserAuthored { get; set; }
+
+    public bool IsVisualLink { get; set; }
 }

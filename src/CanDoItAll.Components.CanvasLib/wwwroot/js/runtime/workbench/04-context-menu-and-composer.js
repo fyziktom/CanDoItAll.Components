@@ -116,7 +116,7 @@
                 !add(composer.titleInput, proposed.title, original.title) ||
                 !add(composer.subtitleInput, proposed.subtitle, original.subtitle) ||
                 !add(composer.notesInput, proposed.notes, original.notes) ||
-                entries.some(entry => !lookup.has(entry.key) || !add(entry.input, lookup.get(entry.key), entry.input.value))) {
+                entries.some(entry => !lookup.has(entry.key) || entry.choices && !entry.choices.valid(lookup.get(entry.key)) || !add(entry.input, lookup.get(entry.key), entry.input.value))) {
                 return refused("ShapeChanged");
             }
         } else {
@@ -138,6 +138,9 @@
             if (focused && typeof start === "number" && typeof end === "number" && typeof input.setSelectionRange === "function") {
                 input.setSelectionRange(Math.min(start, value.length), Math.min(end, value.length), direction);
             }
+        }
+        for (const entry of composer.inputFieldEntries || []) {
+            entry.choices?.sync();
         }
         if (request.editRequest) {
             composer.explicitTitle = request.editRequest.hasExplicitTitle ? request.editRequest.title : undefined;
@@ -397,7 +400,8 @@
             section.section.open = true;
         }
         layoutComposer(state);
-        (input === composer.fileInput ? composer.fileTrigger : input)?.focus();
+        (composer.inputFieldEntries?.find(entry => entry.input === input)?.choices?.focusTarget() ||
+            (input === composer.fileInput ? composer.fileTrigger : input))?.focus();
         if (input === composer.fileInput && composer.validation) {
             composer.validation.textContent = "Choose the required file before continuing.";
             composer.validation.hidden = false;
@@ -428,7 +432,8 @@
         composer.scroll.scrollTop = 0;
         layoutComposer(state);
         if (focus) {
-            (step.inputs.find(input => !input.disabled && !input.hidden && input.type !== "file") || composer.fileTrigger || composer.createButton)?.focus();
+            (step.section.querySelector("button[aria-pressed='true'], button[aria-pressed]") ||
+                step.inputs.find(input => !input.disabled && !input.hidden && input.type !== "file") || composer.fileTrigger || composer.createButton)?.focus();
         }
     }
 
@@ -494,6 +499,67 @@
                 input.select();
             }
         });
+    }
+
+    function createComposerChoices(state, field, value) {
+        const multiple = field.inputMode === "multiple-choice";
+        const group = createElement(state.document, "div", "cw-canvas-composer__choices");
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", field.label || field.sectionTitle || field.key);
+        const input = createElement(state.document, "input");
+        input.type = "hidden";
+        input.hidden = true;
+        input.value = value;
+        group.appendChild(input);
+        const options = field.options || [];
+        const selected = raw => !raw ? [] : multiple ? JSON.parse(raw) : [raw];
+        const valid = raw => {
+            try {
+                const values = selected(raw);
+                return Array.isArray(values) && new Set(values).size === values.length &&
+                    values.every(item => options.some(option => option.value === item));
+            } catch {
+                return false;
+            }
+        };
+        if (!valid(value)) {
+            throw new Error(`Invalid initial selection for ${field.key}.`);
+        }
+        const buttons = options.map(option => {
+            const button = createElement(state.document, "button", "cw-button");
+            button.type = "button";
+            button.setAttribute("aria-label", option.label || option.value);
+            if (option.glyph && option.glyph !== option.label) {
+                const glyph = createElement(state.document, "span", null, option.glyph);
+                glyph.setAttribute("aria-hidden", "true");
+                button.appendChild(glyph);
+            }
+            button.appendChild(createElement(state.document, "span", null, option.label || option.value));
+            button.addEventListener("click", () => {
+                const values = new Set(selected(input.value));
+                const wasSelected = values.has(option.value);
+                if (!multiple) {
+                    values.clear();
+                }
+                if (wasSelected && (multiple || !field.isRequired)) {
+                    values.delete(option.value);
+                } else {
+                    values.add(option.value);
+                }
+                const ordered = options.map(item => item.value).filter(item => values.has(item));
+                input.value = multiple && ordered.length ? JSON.stringify(ordered) : ordered[0] || "";
+                sync();
+                input.dispatchEvent(new Event("input", { bubbles: true }));
+            });
+            group.appendChild(button);
+            return button;
+        });
+        const sync = () => {
+            const values = new Set(selected(input.value));
+            buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(values.has(options[index].value))));
+        };
+        sync();
+        return { input, group, valid, sync, focusTarget: () => group.querySelector("[aria-pressed='true']") || buttons[0] };
     }
 
     function openCreateComposer(state, action, request) {
@@ -587,6 +653,9 @@
 
         const inputFieldEntries = [];
         const inputFieldSections = new Map();
+        const actionFields = action.inputFields || [];
+        const commonFields = isEditing ? [] : state.surface?.chrome?.createInputFields || [];
+        const composerFields = [...actionFields, ...commonFields.filter(field => !actionFields.some(item => item.key === field.key))];
         const resolveInputFieldContainer = field => {
             const sectionKey = field.sectionKey || "inputs";
             const existing = inputFieldSections.get(sectionKey);
@@ -594,7 +663,7 @@
                 return existing;
             }
 
-            const optional = !(action.inputFields || []).some(candidate =>
+            const optional = !composerFields.some(candidate =>
                 (candidate.sectionKey || "inputs") === sectionKey && candidate.isRequired);
             const section = appendSection(
                 field.sectionTitle || "Settings",
@@ -607,8 +676,15 @@
             return section;
         };
 
-        for (const field of action.inputFields || []) {
+        for (const field of composerFields) {
             const inputFields = resolveInputFieldContainer(field);
+            if (field.inputMode === "choice" || field.inputMode === "multiple-choice") {
+                const choices = createComposerChoices(state, field, inputValueLookup.get(field.key) || "");
+                inputFields.fields.appendChild(choices.group);
+                inputFields.inputs.push(choices.input);
+                inputFieldEntries.push({ key: field.key, label: field.label, input: choices.input, isRequired: !!field.isRequired, choices });
+                continue;
+            }
             const fieldWrapper = createElement(state.document, "label", "cw-canvas-composer__field");
             fieldWrapper.appendChild(createElement(
                 state.document,

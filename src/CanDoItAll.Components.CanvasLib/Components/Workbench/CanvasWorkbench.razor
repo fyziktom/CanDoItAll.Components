@@ -411,11 +411,9 @@
     private bool awaitingParentUiStateCommit;
     private long uiStateCommitGeneration;
     private bool preserveViewportOnNextUpdate;
-    private bool? appliedHasClipboardHandler;
-    private bool? appliedTracksComposerOpenings;
-    private bool? appliedRequiresComposerAcknowledgement;
-    private bool? appliedSupportsComposerComparison;
-    private bool? appliedSupportsComposerCloseGuard;
+    private bool synchronizingSurface;
+    private bool disposed;
+    private CanvasWorkbenchRenderOptions? appliedOptions;
 
     /// <summary>The nodes, links, chrome, and UI state that drive the live JS-hosted canvas scene.</summary>
     [Parameter, EditorRequired]
@@ -491,6 +489,10 @@
             toolbarSelection = Surface.UiState.SelectedNodeIds;
         }
 
+        QueueSurfaceSync();
+    }
+
+    private void QueueSurfaceSync() {
         var dataChanged = !string.Equals(sceneHost.AppliedStateKey, pendingDataKey, StringComparison.Ordinal);
         var parentCommittedClientState = string.Equals(clientUiStateKey, pendingUiStateKey, StringComparison.Ordinal);
         if (parentCommittedClientState)
@@ -500,7 +502,6 @@
 
         var uiStateNotProcessed = !string.Equals(processedUiStateKey, pendingUiStateKey, StringComparison.Ordinal);
         var shouldSyncUiState = uiStateNotProcessed && !awaitingParentUiStateCommit;
-        var clipboardHandlerChanged = appliedHasClipboardHandler != ClipboardRequested.HasDelegate;
         preserveViewportOnNextUpdate = dataChanged &&
             sceneHost.IsInitialized &&
             string.Equals(appliedSurfaceId, Surface.SurfaceId, StringComparison.Ordinal);
@@ -510,53 +511,48 @@
         if ((ComposerComparisonRequested.HasDelegate || ConfirmComposerClose is not null) && !RequiresComposerAcknowledgement) {
             throw new InvalidOperationException("Composer comparison requires tracked native acknowledgements.");
         }
-        sceneHost.QueueSync(pendingDataKey, dataChanged || shouldSyncUiState || clipboardHandlerChanged ||
-            appliedTracksComposerOpenings != ComposerOpened.HasDelegate || appliedRequiresComposerAcknowledgement != RequiresComposerAcknowledgement ||
-            appliedSupportsComposerComparison != ComposerComparisonRequested.HasDelegate ||
-            appliedSupportsComposerCloseGuard != (ConfirmComposerClose is not null));
+        sceneHost.QueueSync(pendingDataKey, dataChanged || shouldSyncUiState ||
+            appliedOptions?.HasClipboardHandler != ClipboardRequested.HasDelegate ||
+            appliedOptions?.TracksComposerOpenings != ComposerOpened.HasDelegate ||
+            appliedOptions?.RequiresComposerAcknowledgement != RequiresComposerAcknowledgement ||
+            appliedOptions?.SupportsComposerComparison != ComposerComparisonRequested.HasDelegate ||
+            appliedOptions?.SupportsComposerCloseGuard != (ConfirmComposerClose is not null));
     }
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        try
-        {
+    protected override async Task OnAfterRenderAsync(bool firstRender) {
+        if (synchronizingSurface || disposed) {
+            return;
+        }
+        synchronizingSurface = true;
+        try {
             objectReference ??= DotNetObjectReference.Create(this);
             var bridge = new JsInteropBridge(JsRuntime);
-            if (sceneHost.ShouldCreate())
-            {
-                var created = await bridge.InvokeAsync<bool>(
-                    "CanDoItAll.canvasWorkbench.create",
-                    host,
-                    objectReference,
-                    Surface,
-                    lastSelectionDispatchId,
-                    lastStateDispatchId,
-                    BuildRenderOptions(includeAutoFit: true));
-                if (created)
-                {
-                    MarkSurfaceApplied();
+            while (sceneHost.ShouldCreate() || sceneHost.ShouldUpdate()) {
+                var create = sceneHost.ShouldCreate();
+                var surfaceId = Surface.SurfaceId;
+                var dataKey = pendingDataKey;
+                var uiStateKey = awaitingParentUiStateCommit ? clientUiStateKey : pendingUiStateKey;
+                var uiGeneration = uiStateCommitGeneration;
+                var options = BuildRenderOptions(includeAutoFit: create);
+                var applied = create
+                    ? await bridge.InvokeAsync<bool>("CanDoItAll.canvasWorkbench.create", host, objectReference,
+                        Surface, lastSelectionDispatchId, lastStateDispatchId, options)
+                    : await bridge.InvokeAsync<bool>("CanDoItAll.canvasWorkbench.update", host, Surface, options);
+                if (!applied || disposed) {
+                    return;
                 }
 
-                return;
+                sceneHost.MarkApplied(dataKey);
+                appliedSurfaceId = surfaceId;
+                if (uiGeneration == uiStateCommitGeneration) {
+                    processedUiStateKey = uiStateKey;
+                }
+                appliedOptions = options;
+                QueueSurfaceSync();
             }
-
-            if (!sceneHost.ShouldUpdate())
-            {
-                return;
-            }
-
-            var updated = await bridge.InvokeAsync<bool>(
-                "CanDoItAll.canvasWorkbench.update",
-                host,
-                Surface,
-                BuildRenderOptions(includeAutoFit: false));
-            if (updated)
-            {
-                MarkSurfaceApplied();
-            }
-        }
-        catch (Exception exception) when (IsExpectedJsInteropCancellation(exception))
-        {
+        } catch (Exception exception) when (IsExpectedJsInteropCancellation(exception)) {
+        } finally {
+            synchronizingSurface = false;
         }
     }
 
@@ -961,18 +957,6 @@
             : node.Kind;
     }
 
-    private void MarkSurfaceApplied()
-    {
-        sceneHost.MarkApplied();
-        appliedSurfaceId = Surface.SurfaceId;
-        processedUiStateKey = awaitingParentUiStateCommit ? clientUiStateKey : pendingUiStateKey;
-        appliedHasClipboardHandler = ClipboardRequested.HasDelegate;
-        appliedTracksComposerOpenings = ComposerOpened.HasDelegate;
-        appliedRequiresComposerAcknowledgement = RequiresComposerAcknowledgement;
-        appliedSupportsComposerComparison = ComposerComparisonRequested.HasDelegate;
-        appliedSupportsComposerCloseGuard = ConfirmComposerClose is not null;
-    }
-
     private static bool IsExpectedJsInteropCancellation(Exception exception)
         => exception is OperationCanceledException or JSDisconnectedException;
 
@@ -1093,7 +1077,8 @@
 
     public async ValueTask DisposeAsync()
     {
-        if (sceneHost.IsInitialized)
+        disposed = true;
+        if (sceneHost.IsInitialized || synchronizingSurface)
         {
             try
             {

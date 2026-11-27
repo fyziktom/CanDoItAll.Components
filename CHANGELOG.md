@@ -109,6 +109,14 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ### CanvasLib composer editing
 
+#### Public interface
+
+- Added `CanvasWorkbenchInputField.SingleChoice` and `MultipleChoice` input modes for optional or required preset
+  buttons with `CanvasWorkbenchInputOption.Glyph`. A single choice returns its option value. Multiple choices return
+  a JSON array of option values in catalog order. An empty selection returns an empty string in both modes.
+- Added `CanvasWorkbenchChrome.CreateInputFields` for settings shared by all creation wizards on a surface.
+  Action-specific fields override matching keys. Edit forms continue to use their own fields.
+
 #### Internal
 
 - Changed inline note editors to use the existing canvas surface, text and muted tokens in both themes.
@@ -122,6 +130,22 @@ All notable changes to this repository's packages are recorded here, per the cha
 - Changed composer placement to keep its header, scrolling body and actions inside the visible canvas viewport,
   including when the canvas extends below the page viewport or optional groups expand and collapse; the canvas
   toolbar still reserves its space.
+
+### CanvasLib visual links
+
+#### Public interface
+
+- Added `CanvasWorkbenchChrome.AllowVisualLinks`. In authoring mode, dragging a standard node handle onto
+  another node emits `CanvasWorkbenchContextActionRequest.CreateVisualLink` with both node IDs. Set
+  `CanvasWorkbenchLink.IsVisualLink` to display a dashed violet connection. Explicit input and output ports keep their
+  existing flow commands.
+
+#### Internal
+
+- A host refresh during a visual drag keeps the current gesture on the same authoring surface and checks the destination
+  against the updated layout. Switching surfaces or tools, removing the source or disabling its handles cancels the drag.
+- Changed Workbench rendering to acknowledge the scene sent to the browser. A new link or other change
+  received during an earlier render is drawn as soon as that render completes.
 
 ### CanvasLib selected-node actions
 

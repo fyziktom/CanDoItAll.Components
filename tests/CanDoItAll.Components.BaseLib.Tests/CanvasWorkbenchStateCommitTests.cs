@@ -8,6 +8,58 @@ namespace CanDoItAll.Components.BaseLib.Tests;
 
 public sealed class CanvasWorkbenchStateCommitTests {
     [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task Acknowledging_an_older_render_delivers_the_newer_links(bool holdCreate, bool renderWhilePending) {
+        await using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var create = context.JSInterop.Setup<bool>("CanDoItAll.canvasWorkbench.create", _ => true);
+        var update = context.JSInterop.Setup<bool>("CanDoItAll.canvasWorkbench.update",
+            invocation => ((CanvasWorkbenchSurface)invocation.Arguments[1]!).Links.Count == 0);
+        var delivered = Signal();
+        var withLinks = context.JSInterop.Setup<bool>("CanDoItAll.canvasWorkbench.update", invocation => {
+            if (((CanvasWorkbenchSurface)invocation.Arguments[1]!).Links.Count != 1) {
+                return false;
+            }
+            delivered.TrySetResult();
+            return true;
+        });
+        withLinks.SetResult(true);
+        if (!holdCreate) {
+            create.SetResult(true);
+        }
+
+        var surface = new CanvasWorkbenchSurface {
+            SurfaceId = "planning",
+            Nodes = [new() { Id = "first" }, new() { Id = "second" }]
+        };
+        var canvas = context.Render<StagedWorkbench>(parameters => parameters.Add(component => component.Surface, surface));
+        if (!holdCreate) {
+            surface.Nodes[0].Title = "First task";
+            canvas.Render(parameters => parameters.Add(component => component.Surface, surface));
+            Assert.Single(update.Invocations);
+        }
+        surface.Links.Add(new() { SourceId = "first", TargetId = "second", IsVisualLink = true });
+        if (renderWhilePending) {
+            canvas.Render(parameters => parameters.Add(component => component.Surface, surface));
+        } else {
+            await canvas.InvokeAsync(canvas.Instance.StageOwnerParameters);
+        }
+        Assert.Single(create.Invocations);
+        Assert.Empty(withLinks.Invocations);
+
+        (holdCreate ? create : update).SetResult(true);
+        await delivered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await canvas.InvokeAsync(() => Assert.Single(withLinks.Invocations));
+    }
+
+    private sealed class StagedWorkbench : CanvasWorkbench {
+        public void StageOwnerParameters() => base.OnParametersSet();
+    }
+
+    [Theory]
     [InlineData(false)]
     [InlineData(true)]
     public async Task Normalized_parent_state_reaches_the_browser(bool fromToolbar) {

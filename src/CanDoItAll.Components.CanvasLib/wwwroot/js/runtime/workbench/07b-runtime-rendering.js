@@ -261,7 +261,9 @@
                 anchor.dataset.side = point.side;
                 anchor.dataset.portId = point.portId || "";
                 anchor.dataset.direction = point.direction || "";
-                anchor.title = point.label
+                anchor.title = shared.hasVisualLinkHandles(state, node)
+                    ? `Drag to another node to create a visual link with ${node.title || node.kind || "this node"}`
+                    : point.label
                     ? `${node.title || node.kind || "Node"} ${point.label}`
                     : `${node.title || node.kind || "Node"} ${point.side} anchor`;
                 if (isPrimary) {

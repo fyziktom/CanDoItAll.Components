@@ -1091,6 +1091,24 @@ details.cw-canvas-composer__section[open] > summary {
     gap: 0.85rem;
 }
 
+.cw-canvas-composer__choices {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.cw-canvas-composer__choices .cw-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cw-canvas-composer__choices .cw-button[aria-pressed="true"] {
+    outline: 2px solid var(--cw-accent-purple-start);
+    outline-offset: -2px;
+}
+
 @media (min-width: 680px) {
     .cw-canvas-composer.is-dialog .cw-canvas-composer__fields {
         grid-template-columns: repeat(2, minmax(0, 1fr));
