@@ -1328,10 +1328,10 @@
     }
 
     function refresh(state, surface, isMaximized, preserveViewport, committedStateDispatchId = 0) {
-        const preservePendingCollapse = state.surface?.surfaceId === surface?.surfaceId &&
-            state.collapseStateDispatchId > committedStateDispatchId;
+        const sameSurface = state.surface?.surfaceId === surface?.surfaceId;
+        const preservePendingCollapse = sameSurface && state.collapseStateDispatchId > committedStateDispatchId;
         const pendingCollapsedIds = preservePendingCollapse ? [...state.collapsedIds] : null;
-        if (state.surface?.surfaceId !== surface?.surfaceId) {
+        if (!sameSurface) {
             state.collapseStateDispatchId = 0;
         }
         workbenchInternals.sceneLayout.cancelViewportAnimation(state);
@@ -1371,11 +1371,16 @@
             ? state.ui.collapsedNodeIds
             : pendingCollapsedIds.filter(id => state.lookups.byId.has(id)));
         state.ui.collapsedNodeIds = [...state.collapsedIds];
-        state.pointerHostPoint = null;
+        const draft = state.connectionDraft;
+        const keepVisualDrag = sameSurface && draft?.isVisualLink &&
+            shared.hasVisualLinkHandles(state, state.lookups.byId.get(draft.nodeId)) && isNodeVisible(state, draft.nodeId);
+        if (!keepVisualDrag) {
+            state.connectionDraft = null;
+            state.pointerHostPoint = null;
+        }
         state.hoveredDeleteNodeId = null;
         state.hoveredDeleteLinkKey = null;
         state.hoveredAnnotationKey = "";
-        state.connectionDraft = null;
         state.connectionTarget = null;
         state.renderedLinks = [];
         state.previewLink = null;
@@ -1456,6 +1461,12 @@
             }
 
             state.pendingCreate = null;
+        }
+        if (keepVisualDrag && state.pointerHostPoint) {
+            const rect = state.host.getBoundingClientRect();
+            if (shared.updateConnectionDraftTarget(state, { clientX: rect.left + state.pointerHostPoint.x, clientY: rect.top + state.pointerHostPoint.y })) {
+                render(state);
+            }
         }
     }
 

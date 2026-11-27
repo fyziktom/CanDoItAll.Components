@@ -37,6 +37,11 @@ All notable changes to this repository's packages are recorded here, per the cha
   `CanvasWorkbenchLink.IsVisualLink` to display a dashed violet connection. Explicit input and output ports keep their
   existing flow commands.
 
+#### Internal
+
+- A host refresh during a visual drag keeps the current gesture on the same authoring surface and checks the destination
+  against the updated layout. Switching surfaces or tools, removing the source or disabling its handles cancels the drag.
+
 ### CanvasLib selected-node actions
 
 #### Public interface

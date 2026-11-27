@@ -260,7 +260,7 @@
     }
 
     function hasVisualLinkHandles(state, node) {
-        return supportsConnectionAuthoring(state) && state.surface.chrome.allowVisualLinks && !!node &&
+        return supportsConnectionAuthoring(state) && state.surface.chrome.allowVisualLinks && state.surface.chrome.connectorAnchors.isEnabled && !!node &&
             !node.inputPorts?.length && !node.outputPorts?.length;
     }
 

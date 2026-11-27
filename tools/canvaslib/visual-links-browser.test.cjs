@@ -107,6 +107,61 @@ test("self, empty space, Escape, cancelled pointer and outside releases discard 
     assert.deepEqual(await page.evaluate(() => requests), []);
 });
 
+test("a visual drag survives a host refresh of the same authoring surface", async t => {
+    const page = await fixture(t);
+    await pressHandle(page, "a", "top");
+    const end = await body(page, "b");
+    await page.mouse.move(end.x, end.y, { steps: 6 });
+    assert.equal(await page.evaluate(() => state.connectionTarget?.nodeId), "b");
+    await page.evaluate(() => {
+        const next = structuredClone(state.surface);
+        next.nodes[0].title = "Reviewed draft";
+        CanDoItAll.canvasWorkbench.update(state.host, next, { preserveViewport: true });
+    });
+    assert.equal(await page.evaluate(() => state.connectionDraft?.nodeId), "a");
+    assert.equal(await page.evaluate(() => state.previewLink?.targetId), "b");
+    await page.mouse.up();
+    assert.deepEqual(await page.evaluate(() => requests.map(request => [request.actionId, request.linkSourceId, request.linkTargetId])),
+        [["relationship:create", "a", "b"]]);
+});
+
+test("a refreshed project, mode, missing source or disabled handles cancel the original drag", async t => {
+    for (const reason of ["surface", "mode", "source", "disabled", "anchors", "ports"]) {
+        const page = await fixture(t);
+        await pressHandle(page, "a", "bottom");
+        const end = await body(page, "b");
+        await page.mouse.move(end.x, end.y);
+        assert.equal(await page.evaluate(() => state.connectionTarget?.nodeId), "b");
+        await page.evaluate(reason => {
+            const next = structuredClone(state.surface);
+            switch (reason) {
+                case "surface":
+                    next.surfaceId = "other";
+                    break;
+                case "mode":
+                    next.mode = "dependency";
+                    break;
+                case "source":
+                    next.nodes = next.nodes.filter(node => node.id !== "a");
+                    break;
+                case "disabled":
+                    next.chrome.allowVisualLinks = false;
+                    break;
+                case "anchors":
+                    next.chrome.connectorAnchors.isEnabled = false;
+                    break;
+                case "ports":
+                    next.nodes[0].inputPorts = [{ id: "in" }];
+                    break;
+            }
+            CanDoItAll.canvasWorkbench.update(state.host, next, { preserveViewport: true });
+        }, reason);
+        assert.equal(await page.evaluate(() => state.connectionDraft), null, reason);
+        await page.mouse.up();
+        assert.deepEqual(await page.evaluate(() => requests), [], reason);
+    }
+});
+
 test("port-to-port flows retain their two-click input/output semantics", async t => {
     for (const ports of [false, true]) {
         const page = await fixture(t, { ports, chrome: { allowVisualLinks: ports } });
