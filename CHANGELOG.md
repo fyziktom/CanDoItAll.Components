@@ -41,6 +41,8 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 - A host refresh during a visual drag keeps the current gesture on the same authoring surface and checks the destination
   against the updated layout. Switching surfaces or tools, removing the source or disabling its handles cancels the drag.
+- Changed Workbench rendering to acknowledge the scene sent to the browser. A new link or other change
+  received during an earlier render is drawn as soon as that render completes.
 
 ### CanvasLib selected-node actions
 
