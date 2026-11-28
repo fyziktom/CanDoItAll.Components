@@ -462,6 +462,7 @@
         state.host.removeEventListener("pointerdown", state.handlers.pointerDown);
         window.removeEventListener("pointermove", state.handlers.pointerMove);
         window.removeEventListener("pointerup", state.handlers.pointerUp);
+        window.removeEventListener("pointercancel", state.handlers.pointerCancel);
         window.removeEventListener("blur", state.handlers.blur);
         state.host.removeEventListener("dblclick", state.handlers.doubleClick);
         state.host.removeEventListener("wheel", state.handlers.wheel);

@@ -16,7 +16,9 @@ public sealed record CanvasWorkbenchContextActionRequest(
     string? LinkTargetId = null,
     string? LinkKind = null,
     string? LinkSourcePortId = null,
-    string? LinkTargetPortId = null);
+    string? LinkTargetPortId = null) {
+    public const string CreateVisualLink = "relationship:create";
+}
 
 public sealed record CanvasWorkbenchCreateActionRequest(
     string ActionId,
