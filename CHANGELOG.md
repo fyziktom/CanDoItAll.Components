@@ -4,6 +4,13 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### BaseLib and CanvasLib
+
+#### Internal
+
+- Changed the package approval snapshots to record the BaseLib dialog focus fix and the CanvasLib API and assets
+  for visual links and composer choices.
+
 ### BaseLib dialogs return the focus to the button that opened them
 
 #### Behaviour

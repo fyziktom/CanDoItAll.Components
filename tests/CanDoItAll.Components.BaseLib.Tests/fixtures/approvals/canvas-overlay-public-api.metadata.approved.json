@@ -1229,11 +1229,13 @@
           "property CanDoItAll.Components.CanvasLib.CanvasWorkbenchSnapGuideOptions SnapGuides {get;set;}",
           "property CanDoItAll.Components.CanvasLib.CanvasWorkbenchTooltipPopoverOptions TooltipPopover {get;set;}",
           "property CanDoItAll.Components.CanvasLib.CanvasWorkbenchTransformHandleOptions TransformHandles {get;set;}",
+          "property System.Boolean AllowVisualLinks {get;set;}",
           "property System.Boolean CollapseOnDoubleClick {get;set;}",
           "property System.Boolean ShowFocusAction {get;set;}",
           "property System.Boolean ShowQuickCreateRail {get;set;}",
           "property System.Collections.Generic.List\u003CCanDoItAll.Components.CanvasLib.CanvasWorkbenchAction\u003E GroupContextActions {get;set;}",
           "property System.Collections.Generic.List\u003CCanDoItAll.Components.CanvasLib.CanvasWorkbenchAction\u003E QuickCreateActions {get;set;}",
+          "property System.Collections.Generic.List\u003CCanDoItAll.Components.CanvasLib.CanvasWorkbenchInputField\u003E CreateInputFields {get;set;}",
           "property System.String ChildNoteActionId {get;set;}",
           "property System.String EmptyStateDescription {get;set;}",
           "property System.String EmptyStateKicker {get;set;}",
@@ -1480,6 +1482,7 @@
         "baseType": "",
         "members": [
           "ctor(System.String NodeId, System.String ActionId, System.Double X, System.Double Y, System.String TargetKind = optional, System.String LinkSourceId = optional, System.String LinkTargetId = optional, System.String LinkKind = optional, System.String LinkSourcePortId = optional, System.String LinkTargetPortId = optional)",
+          "field static const System.String CreateVisualLink",
           "method CanDoItAll.Components.CanvasLib.CanvasWorkbenchContextActionRequest \u003CClone\u003E$()",
           "method System.Boolean Equals(CanDoItAll.Components.CanvasLib.CanvasWorkbenchContextActionRequest other)",
           "method System.Boolean Equals(System.Object obj)",
@@ -1565,6 +1568,8 @@
         "baseType": "",
         "members": [
           "ctor()",
+          "field static const System.String MultipleChoice",
+          "field static const System.String SingleChoice",
           "property System.Boolean IsRequired {get;set;}",
           "property System.Collections.Generic.List\u003CCanDoItAll.Components.CanvasLib.CanvasWorkbenchInputOption\u003E Options {get;set;}",
           "property System.String InputMode {get;set;}",
@@ -1584,6 +1589,7 @@
         "baseType": "",
         "members": [
           "ctor()",
+          "property System.String Glyph {get;set;}",
           "property System.String Label {get;set;}",
           "property System.String Value {get;set;}"
         ]
@@ -1621,6 +1627,7 @@
         "members": [
           "ctor()",
           "property System.Boolean IsUserAuthored {get;set;}",
+          "property System.Boolean IsVisualLink {get;set;}",
           "property System.String Kind {get;set;}",
           "property System.String Label {get;set;}",
           "property System.String SourceId {get;set;}",
