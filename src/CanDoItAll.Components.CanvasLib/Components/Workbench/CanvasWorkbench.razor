@@ -737,13 +737,6 @@
         }
 
         await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.focusNode", host, targetNodeId);
-        await Task.Delay(180);
-        if (!sceneHost.IsInitialized)
-        {
-            return;
-        }
-
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.focusNode", host, targetNodeId);
     }
 
     private Task ZoomInAsync() => SetZoomPercentAsync(Math.Min(MaxZoomPercent, zoomPercent + 10));

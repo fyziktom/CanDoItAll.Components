@@ -4,6 +4,13 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### CanvasLib workbench root focus
+
+#### Behaviour
+
+- Focus root selects the requested node once. The browser still recentres the viewport after layout.
+  A new selection or a note created immediately afterwards now keeps its focus.
+
 ### BaseLib and CanvasLib
 
 #### Internal
