@@ -8,6 +8,7 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 #### Internal
 
+- Changed the calendar asset approval to match the wrapping metrics. No application changes are required.
 - Changed the calendar selection panel to wrap its metrics into rows when the panel is narrow. All four metrics
   stay visible without horizontal scrolling. No application changes are required.
 
