@@ -4,6 +4,13 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### CanvasLib
+
+#### Internal
+
+- Changed the calendar selection panel to wrap its metrics into rows when the panel is narrow. All four metrics
+  stay visible without horizontal scrolling. No application changes are required.
+
 ### Charts and CanvasLib
 
 #### Behaviour
