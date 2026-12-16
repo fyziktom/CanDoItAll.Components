@@ -67,16 +67,7 @@
             return;
         }
 
-        try
-        {
-            await new JsInteropBridge(JsRuntime).InvokeVoidAsync("CanDoItAll.calendarCrudBridge.dispose", host);
-        }
-        catch (JSDisconnectedException)
-        {
-        }
-        catch (JSException)
-        {
-        }
+        await new JsInteropBridge(JsRuntime).DisposeHostAsync("CanDoItAll.calendarCrudBridge.dispose", host);
     }
 }
 

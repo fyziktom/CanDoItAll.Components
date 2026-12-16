@@ -277,25 +277,18 @@ else
         };
     }
 
-    public async ValueTask DisposeAsync()
-    {
-        if (_dotNetReference is not null)
-        {
-            try
-            {
-                await JS.InvokeVoidAsync("CanDoItAll.charts.unwatchTheme", _rootElement);
-            }
-            catch (JSException)
-            {
-            }
-            catch (JSDisconnectedException)
-            {
-            }
-
-            _dotNetReference.Dispose();
-            _dotNetReference = null;
+    public async ValueTask DisposeAsync() {
+        if (_dotNetReference is not { } reference) {
+            return;
         }
-
-        _chart?.Dispose();
+        _dotNetReference = null;
+        try {
+            await JS.InvokeVoidAsync("CanDoItAll.charts.unwatchTheme", _rootElement);
+        } catch (Exception exception) when (exception is JSDisconnectedException or OperationCanceledException or JSException) {
+            // The theme watcher is optional and the circuit may already have gone away.
+        } finally {
+            reference.Dispose();
+            _chart?.Dispose();
+        }
     }
 }

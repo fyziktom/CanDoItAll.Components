@@ -4,6 +4,13 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### Charts and CanvasLib
+
+#### Behaviour
+
+- Changed chart and calendar shutdown so canceled browser cleanup no longer interrupts Blazor navigation.
+  A canceled calendar update still releases the existing controller. No application changes are required.
+
 ### BaseLib and Gantt
 
 #### Behaviour

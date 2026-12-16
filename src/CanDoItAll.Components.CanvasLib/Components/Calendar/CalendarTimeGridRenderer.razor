@@ -83,16 +83,7 @@
             return;
         }
 
-        try
-        {
-            await new JsInteropBridge(JsRuntime).InvokeVoidAsync("CanDoItAll.calendarTimeGridRenderer.dispose", host);
-        }
-        catch (JSDisconnectedException)
-        {
-        }
-        catch (JSException)
-        {
-        }
+        await new JsInteropBridge(JsRuntime).DisposeHostAsync("CanDoItAll.calendarTimeGridRenderer.dispose", host);
     }
 }
 

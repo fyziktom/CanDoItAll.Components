@@ -200,13 +200,15 @@
         disposed = true;
         try {
             if (synchronization is { } pending) {
-                await pending;
+                try {
+                    await pending;
+                } catch (Exception exception) when (exception is JSDisconnectedException or OperationCanceledException or JSException) {
+                    // A canceled update can leave an earlier calendar controller attached.
+                }
             }
             if (sceneHost.IsInitialized) {
-                await new JsInteropBridge(JsRuntime).InvokeVoidAsync("CanDoItAll.canvasCalendar.dispose", host);
+                await new JsInteropBridge(JsRuntime).DisposeHostAsync("CanDoItAll.canvasCalendar.dispose", host);
             }
-        } catch (JSDisconnectedException) {
-        } catch (JSException) {
         } finally {
             objectReference?.Dispose();
         }
