@@ -636,6 +636,8 @@ public partial class GanttChart : ComponentBase, IAsyncDisposable
             Exception? pendingFailure = null;
             try {
                 await pendingInterop;
+            } catch (OperationCanceledException) when (pendingInterop.IsCanceled) {
+                Logger.LogDebug("Pending Gantt interop was canceled during disposal.");
             } catch (Exception exception) {
                 pendingFailure = exception;
             }
@@ -1308,12 +1310,10 @@ public partial class GanttChart : ComponentBase, IAsyncDisposable
         try
         {
             await JsRuntime.InvokeVoidAsync("CanDoItAll.ganttChart.dispose", hostElement, interopOwnerId);
-        }
-        catch (JSDisconnectedException)
-        {
-        }
-        finally
-        {
+        } catch (JSDisconnectedException) {
+        } catch (OperationCanceledException) when (disposed) {
+            Logger.LogDebug("Gantt canvas release was canceled during disposal.");
+        } finally {
             interopInitialized = false;
         }
     }

@@ -4,6 +4,14 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### BaseLib and Gantt
+
+#### Behaviour
+
+- Changed `Tabs` and `GanttChart` disposal to finish when a departing Blazor circuit cancels browser interop.
+  Gantt still releases callbacks, attempts canvas cleanup after a canceled update and reports faults.
+  No application changes are required.
+
 ### CanvasLib workbench root focus
 
 #### Behaviour
