@@ -4,6 +4,14 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### BaseLib, CanvasLib, Charts, Gantt, Mermaid, OverlayLib, QRCode and WebGlLib
+
+#### Internal
+
+- Changed ASP.NET Core and dependency injection references to 10.0.16. Align directly pinned host dependencies
+  with this patch when consuming the source projects. Public component contracts are unchanged.
+- Changed test dependencies to bUnit 2.15.2, AngleSharp 1.10.1, Test SDK 18.13.0 and coverlet 10.1.1.
+
 ### CanvasLib
 
 #### Internal
