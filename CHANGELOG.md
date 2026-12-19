@@ -4,6 +4,20 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### All packages
+
+#### Public interface
+
+- Changed the NuGet version to 0.4.0 for .NET 10. Update direct Components references together and align
+  explicitly pinned ASP.NET Core dependencies with 10.0.16.
+
+### BaseLib
+
+#### Internal
+
+- Added license texts for the bundled Material Symbols and Noto fonts to the NuGet package. The font files
+  are unchanged. No application changes are required.
+
 ### BaseLib, CanvasLib, Charts, Gantt, Mermaid, OverlayLib, QRCode and WebGlLib
 
 #### Internal

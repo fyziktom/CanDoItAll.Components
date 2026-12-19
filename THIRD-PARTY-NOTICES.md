@@ -31,3 +31,20 @@ transitive browser dependencies.
 - License text: `src/CanDoItAll.Components.BaseLib/LICENSE.tailwindcss`
 
 The generated CSS retains its upstream Tailwind license banner.
+
+## Material Symbols Rounded
+
+BaseLib distributes the Material Symbols Rounded web font (version 2.962)
+from [Google Fonts](https://developers.google.com/fonts/docs/material_symbols).
+Copyright 2026 Google LLC. The package includes the
+[Apache License 2.0](https://github.com/google/material-design-icons/blob/master/LICENSE)
+in `licenses/LICENSE.material-symbols`.
+
+## Noto Sans and Noto Sans Mono
+
+BaseLib distributes the regular and italic variable fonts for
+[Noto Sans](https://github.com/google/fonts/tree/main/ofl/notosans) (2.015)
+and the regular variable font for
+[Noto Sans Mono](https://github.com/google/fonts/tree/main/ofl/notosansmono) (2.014).
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
+The package includes the SIL Open Font License 1.1 in `licenses/LICENSE.noto`.
