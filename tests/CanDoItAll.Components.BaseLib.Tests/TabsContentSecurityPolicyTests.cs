@@ -1,5 +1,7 @@
 using Bunit;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.JSInterop;
 
 namespace CanDoItAll.Components.BaseLib.Tests;
 
@@ -14,6 +16,55 @@ public sealed class TabsContentSecurityPolicyTests {
         builder.AddAttribute(3, nameof(TabsItem.Text), "Details");
         builder.CloseComponent();
     };
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Disposing_navigation_module_tolerates_cancellation_but_reports_faults(bool canceled) {
+        await using var context = new BunitContext();
+        var module = new ClosingModule(canceled);
+        context.Services.AddSingleton<IJSRuntime>(new ImportRuntime(module));
+        var tabs = context.Render<Tabs>(parameters => parameters.Add(component => component.ChildContent, TwoTabs));
+        tabs.WaitForAssertion(() => Assert.True(module.Guarded));
+
+        var error = await Record.ExceptionAsync(() => tabs.Instance.DisposeAsync().AsTask());
+        if (canceled) {
+            Assert.Null(error);
+        } else {
+            Assert.IsType<JSException>(error);
+        }
+        await tabs.Instance.DisposeAsync();
+        Assert.Equal(1, module.Disposals);
+    }
+
+    private sealed class ImportRuntime(IJSObjectReference module) : IJSRuntime {
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => InvokeAsync<T>(identifier, default, args);
+
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args) {
+            Assert.Equal("import", identifier);
+            Assert.Equal(ModulePath, Assert.Single(args!));
+            return ValueTask.FromResult((T)module);
+        }
+    }
+
+    private sealed class ClosingModule(bool canceled) : IJSObjectReference {
+        public bool Guarded { get; private set; }
+        public int Disposals { get; private set; }
+
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => InvokeAsync<T>(identifier, default, args);
+
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancellationToken, object?[]? args) {
+            Guarded = identifier == "guardNavigationKeys";
+            return ValueTask.FromResult(default(T)!);
+        }
+
+        public ValueTask DisposeAsync() {
+            Disposals++;
+            return canceled
+                ? ValueTask.FromCanceled(new CancellationToken(true))
+                : ValueTask.FromException(new JSException("Module release failed."));
+        }
+    }
 
     [Theory]
     [InlineData(TabPosition.Top, "horizontal")]

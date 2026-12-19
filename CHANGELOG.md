@@ -4,6 +4,44 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### BaseLib, CanvasLib, Charts, Gantt, Mermaid, OverlayLib, QRCode and WebGlLib
+
+#### Internal
+
+- Changed ASP.NET Core and dependency injection references to 10.0.16. Align directly pinned host dependencies
+  with this patch when consuming the source projects. Public component contracts are unchanged.
+- Changed test dependencies to bUnit 2.15.2, AngleSharp 1.10.1, Test SDK 18.13.0 and coverlet 10.1.1.
+
+### CanvasLib
+
+#### Internal
+
+- Changed the calendar asset approval to match the wrapping metrics. No application changes are required.
+- Changed the calendar selection panel to wrap its metrics into rows when the panel is narrow. All four metrics
+  stay visible without horizontal scrolling. No application changes are required.
+
+### Charts and CanvasLib
+
+#### Behaviour
+
+- Changed chart and calendar shutdown so canceled browser cleanup no longer interrupts Blazor navigation.
+  A canceled calendar update still releases the existing controller. No application changes are required.
+
+### BaseLib and Gantt
+
+#### Behaviour
+
+- Changed `Tabs` and `GanttChart` disposal to finish when a departing Blazor circuit cancels browser interop.
+  Gantt still releases callbacks, attempts canvas cleanup after a canceled update and reports faults.
+  No application changes are required.
+
+### CanvasLib workbench root focus
+
+#### Behaviour
+
+- Focus root selects the requested node once. The browser still recentres the viewport after layout.
+  A new selection or a note created immediately afterwards now keeps its focus.
+
 ### BaseLib and CanvasLib
 
 #### Internal

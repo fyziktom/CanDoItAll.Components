@@ -60,5 +60,54 @@ public sealed class CanvasCalendarSynchronizationTests {
         }
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Cancellation_during_update_or_release_does_not_skip_calendar_cleanup(bool updating) {
+        await using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var canceled = context.JSInterop.SetupVoid(updating ? Update : Dispose, _ => true);
+        var calendar = context.Render<CanvasCalendar>(parameters => parameters.Add(component => component.Surface, Surface("week")));
+        if (updating) {
+            calendar.Render(parameters => parameters.Add(component => component.Surface, Surface("month")));
+        }
+        var cleanup = calendar.InvokeAsync(() => calendar.Instance.DisposeAsync().AsTask());
+        canceled.SetException(new TaskCanceledException());
+        await cleanup.WaitAsync(TimeSpan.FromSeconds(5));
+        await calendar.Instance.DisposeAsync();
+
+        Assert.Single(context.JSInterop.Invocations, invocation => invocation.Identifier == Dispose);
+    }
+
+    [Fact]
+    public async Task Canceling_calendar_tools_on_navigation_releases_every_host() {
+        await using var context = new BunitContext();
+        context.JSInterop.Mode = JSRuntimeMode.Loose;
+        var surface = Surface("month");
+        string[] disposals = [
+            "CanDoItAll.calendarCrudBridge.dispose",
+            "CanDoItAll.calendarEventEditorModal.dispose",
+            "CanDoItAll.calendarExportMenu.dispose",
+            "CanDoItAll.calendarMiniMonthNavigator.dispose",
+            "CanDoItAll.calendarSelectionPanel.dispose",
+            "CanDoItAll.calendarTimeGridRenderer.dispose",
+        ];
+        foreach (var id in disposals) {
+            context.JSInterop.SetupVoid(id, _ => true).SetException(new TaskCanceledException());
+        }
+        context.Render<CalendarCrudBridge>(p => p.Add(x => x.Snapshot, CalendarCrudBridgeFactory.Create(surface)));
+        context.Render<CalendarEventEditorModal>(p => p.Add(x => x.Snapshot, CalendarEventEditorModalFactory.Create(surface)));
+        context.Render<CalendarExportMenu>(p => p.Add(x => x.Snapshot, CalendarExportMenuFactory.Create(surface)));
+        context.Render<CalendarMiniMonthNavigator>(p => p.Add(x => x.Snapshot, CalendarMiniMonthNavigatorFactory.Create(surface)));
+        context.Render<CalendarSelectionPanel>(p => p.Add(x => x.Snapshot, CalendarSelectionPanelFactory.Create(surface)));
+        context.Render<CalendarTimeGridRenderer>(p => p.Add(x => x.Snapshot, CalendarTimeGridRendererFactory.Create(surface)));
+
+        await context.DisposeComponentsAsync();
+
+        foreach (var id in disposals) {
+            Assert.Single(context.JSInterop.Invocations, call => call.Identifier == id);
+        }
+    }
+
     private static CanvasCalendarSurface Surface(string view) => new() { InitialView = view };
 }

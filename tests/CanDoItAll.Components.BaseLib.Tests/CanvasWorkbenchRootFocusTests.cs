@@ -30,8 +30,8 @@ public sealed class CanvasWorkbenchRootFocusTests {
         if (expectedNodeId is null) {
             Assert.Empty(calls);
         } else {
-            Assert.NotEmpty(calls);
-            Assert.All(calls, call => Assert.Equal(expectedNodeId, call.Arguments[1]));
+            var focus = Assert.Single(calls);
+            Assert.Equal(expectedNodeId, focus.Arguments[1]);
         }
     }
 }

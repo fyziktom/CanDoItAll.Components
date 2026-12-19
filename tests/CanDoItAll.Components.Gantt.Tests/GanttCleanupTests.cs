@@ -65,6 +65,20 @@ public sealed class GanttCleanupTests {
     }
 
     [Fact]
+    public async Task Canceled_canvas_release_still_retires_the_callback_once() {
+        using var context = new BunitContext();
+        var runtime = new ControlledRuntime { CleanupFailure = new TaskCanceledException() };
+        context.Services.AddSingleton<IJSRuntime>(runtime);
+        var cut = Render(context);
+
+        await cut.Instance.DisposeAsync();
+        await cut.Instance.DisposeAsync();
+
+        Assert.Equal(1, runtime.DisposeCalls);
+        Assert.Null(Callback(cut.Instance));
+    }
+
+    [Fact]
     public async Task Both_failures_remain_observable_and_the_callback_is_released() {
         using var context = new BunitContext();
         var runtime = new ControlledRuntime { CleanupFailure = new JSException("cleanup failed") };
@@ -96,7 +110,7 @@ public sealed class GanttCleanupTests {
         await runtime.Entered.Task.WaitAsync(TimeSpan.FromSeconds(3));
         var disposal = first.InvokeAsync(() => first.Instance.DisposeAsync().AsTask());
         runtime.Release.SetResult(Completion.OperationCanceled);
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => disposal);
+        await disposal.WaitAsync(TimeSpan.FromSeconds(3));
         Assert.Single(runtime.Resources);
         Assert.Null(Callback(first.Instance));
         Assert.NotNull(Callback(second.Instance));
@@ -121,10 +135,8 @@ public sealed class GanttCleanupTests {
     private static void AssertCompletion(Completion completion, Exception? error) {
         switch (completion) {
             case Completion.TaskCanceled:
-                Assert.IsAssignableFrom<TaskCanceledException>(error);
-                break;
             case Completion.OperationCanceled:
-                Assert.IsAssignableFrom<OperationCanceledException>(error);
+                Assert.Null(error);
                 break;
             case Completion.Fault:
                 Assert.IsType<InvalidOperationException>(error);

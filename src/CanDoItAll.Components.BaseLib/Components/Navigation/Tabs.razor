@@ -293,9 +293,8 @@
         {
             await module.DisposeAsync();
         }
-        catch (JSDisconnectedException)
-        {
-            // The circuit is gone and the browser already released the module.
+        catch (Exception exception) when (exception is JSDisconnectedException or OperationCanceledException) {
+            // The circuit can cancel the last module release before reporting disconnection.
         }
     }
 
