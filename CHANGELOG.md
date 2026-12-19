@@ -16,6 +16,7 @@ All notable changes to this repository's packages are recorded here, per the cha
 - Refresh Mermaid 13, three.js r187, Material Symbols, Tailwind CSS and the test and build dependencies.
   Verify the committed browser modules and font against the npm lockfile.
 - Use asynchronous form validation in the native inputs sample.
+- Pin the color palette and asset preview tools to updated Culori, color-name-list and Vue distributions.
 - Exercise Mermaid diagrams, OrbitControls and a glTF scene offline in Chromium.
 
 #### Public interface
