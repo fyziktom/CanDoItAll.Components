@@ -88,8 +88,8 @@
             pendingFields.Remove(field);
         }
     }
-    private void Submit() {
-        if (pendingFields.Count == 0 && context.Validate()) {
+    private async Task Submit() {
+        if (pendingFields.Count == 0 && await context.ValidateAsync()) {
             saves++;
         }
     }

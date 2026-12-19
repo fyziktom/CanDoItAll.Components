@@ -1,18 +1,17 @@
 # Third-Party Notices
 
-## Mermaid 11.14.0
+## Mermaid 13.0.0
 
 - Upstream: [Mermaid](https://github.com/mermaid-js/mermaid)
 - Use: the official ESM distribution is vendored by
   `CanDoItAll.Components.Mermaid` and redistributed as static web assets.
 - License: MIT
-- Copyright: Copyright (c) 2014-2022 Knut Sveidqvist
+- Copyright: Copyright (c) 2014-2026 Knut Sveidqvist
 - License text: `src/CanDoItAll.Components.Mermaid/LICENSE.mermaid`
 
-The vendored bundle retains its upstream bundled-license comments for Mermaid's
-transitive browser dependencies.
+Additional notices for Mermaid dependencies ship in `licenses/NOTICES.mermaid`.
 
-## three.js 0.184.0
+## three.js 0.187.0
 
 - Upstream: [three.js](https://github.com/mrdoob/three.js)
 - Use: selected runtime modules and add-ons are vendored by
@@ -21,7 +20,7 @@ transitive browser dependencies.
 - Copyright: Copyright (c) 2010-2026 three.js authors
 - License text: `src/CanDoItAll.Components.WebGlLib/LICENSE.three`
 
-## Tailwind CSS 4.2.1
+## Tailwind CSS 4.3.5
 
 - Upstream: [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss)
 - Use: generates `CanDoItAll.Components.BaseLib/wwwroot/css/output.css`, which is
@@ -34,7 +33,7 @@ The generated CSS retains its upstream Tailwind license banner.
 
 ## Material Symbols Rounded
 
-BaseLib distributes the Material Symbols Rounded web font (version 2.962)
+BaseLib distributes the Material Symbols Rounded web font (version 2.989)
 from [Google Fonts](https://developers.google.com/fonts/docs/material_symbols).
 Copyright 2026 Google LLC. The package includes the
 [Apache License 2.0](https://github.com/google/material-design-icons/blob/master/LICENSE)

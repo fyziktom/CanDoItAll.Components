@@ -38,7 +38,7 @@ Each group page has its own coverage notes — the areas the default/dense/empty
 ## Project Type
 
 - SDK: `Microsoft.NET.Sdk.Web`
-- Target framework(s): `net10.0`
+- Target framework(s): `net11.0`
 - Validation command:
 
 ```powershell

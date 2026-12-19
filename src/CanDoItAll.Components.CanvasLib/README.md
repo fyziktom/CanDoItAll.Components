@@ -165,7 +165,7 @@ The [Sandbox Canvas route](../../samples/CanDoItAll.Components.Sandbox/README.md
 
 ## Development and package checks
 
-CanvasLib targets `net10.0` and has no npm runtime dependency. Node tooling is used only to generate or verify assets, style components, and run browser proof.
+CanvasLib targets `net11.0` and has no npm runtime dependency. Node tooling is used only to generate or verify assets, style components, and run browser proof.
 
 ```powershell
 npm run canvaslib:verify-assets

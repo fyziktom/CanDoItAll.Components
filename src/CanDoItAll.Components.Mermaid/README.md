@@ -32,7 +32,7 @@ Use the `Rendered` and `Error` callbacks when a page needs to react to diagram l
 ## Project Type
 
 - SDK: `Microsoft.NET.Sdk.Razor`
-- Target framework(s): `net10.0`
+- Target framework(s): `net11.0`
 - Validation command:
 
 ```powershell
@@ -51,7 +51,7 @@ Framework references:
 
 Direct package references:
 
-- `Microsoft.AspNetCore.Components.Web (10.0.10)`
+- `Microsoft.AspNetCore.Components.Web (11.0.1)`
 
 ## Architecture Notes
 

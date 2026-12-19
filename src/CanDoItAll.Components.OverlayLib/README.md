@@ -120,4 +120,4 @@ dotnet build src/CanDoItAll.Components.OverlayLib/CanDoItAll.Components.OverlayL
 dotnet test tests/CanDoItAll.Components.BaseLib.Tests/CanDoItAll.Components.BaseLib.Tests.csproj --filter FullyQualifiedName~CanvasOverlayPublishingApprovalTests --no-restore
 ```
 
-Targets `net10.0`. The package references BaseLib and `Microsoft.AspNetCore.Components.Web`; it requires no npm runtime package.
+Targets `net11.0`. The package references BaseLib and `Microsoft.AspNetCore.Components.Web`; it requires no npm runtime package.

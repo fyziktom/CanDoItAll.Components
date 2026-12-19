@@ -6,7 +6,8 @@
   "scripts": {
     "baselib:test-theme-lifetime": "node --test tools/baselib/theme-lifetime.test.cjs",
     "assets:test-generated-text": "node --test tools/assets/generated-text.test.cjs",
-    "assets:verify": "npm run assets:test-generated-text && npm run baselib:test-theme-lifetime && npm run canvaslib:test-readonly-drag && npm run canvaslib:test-drag-intent && npm run canvaslib:test-composer && npm run canvaslib:test-collapse-state && npm run canvaslib:test-layout && npm run canvaslib:test-node-toolbar && npm run overlaylib:test-resize && npm run canvaslib:verify-assets && npm run webgllib:verify-assets",
+    "assets:vendor": "node tools/assets/vendor.cjs --write",
+    "assets:verify": "node tools/assets/vendor.cjs && node --test tools/assets/vendor-browser.test.cjs && npm run assets:test-generated-text && npm run baselib:test-theme-lifetime && npm run canvaslib:test-readonly-drag && npm run canvaslib:test-drag-intent && npm run canvaslib:test-composer && npm run canvaslib:test-collapse-state && npm run canvaslib:test-layout && npm run canvaslib:test-node-toolbar && npm run overlaylib:test-resize && npm run canvaslib:verify-assets && npm run webgllib:verify-assets",
     "overlaylib:test-resize": "node --test tools/overlaylib/resize.test.cjs",
     "canvaslib:test-readonly-drag": "node --test tools/canvaslib/readonly-drag.test.cjs",
     "canvaslib:test-drag-intent": "node --test tools/canvaslib/drag-activation.test.cjs tools/canvaslib/visual-links-browser.test.cjs",
@@ -60,14 +61,24 @@
   "type": "commonjs",
   "license": "MIT",
   "devDependencies": {
+    "esbuild": "0.28.2",
     "gh-pages": "^6.3.0",
-    "material-symbols": "^0.45.10",
+    "material-symbols": "^0.51.0",
+    "mermaid": "13.0.0",
     "mustache": "^4.2.0",
-    "odiff-bin": "^4.5.0",
-    "playwright": "^1.60.0",
-    "three": "^0.184.0"
+    "odiff-bin": "^4.5.1",
+    "playwright": "^1.66.1",
+    "svgo": "^4.1.0",
+    "three": "0.187.0"
   },
   "allowScripts": {
+    "esbuild@0.28.2": false,
     "fsevents@2.3.2": true
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0",
+      "css-select": "7.0.0"
+    }
   }
 }

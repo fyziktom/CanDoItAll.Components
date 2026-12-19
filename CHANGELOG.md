@@ -8,6 +8,18 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 #### Public interface
 
+- The 0.5.0 packages target .NET 11. Update the target framework and all Components references together.
+- Charts now uses Blazor-ApexCharts 8.0.0.
+
+#### Internal
+
+- Refresh Mermaid 13, three.js r187, Material Symbols, Tailwind CSS and the test and build dependencies.
+  Verify the committed browser modules and font against the npm lockfile.
+- Use asynchronous form validation in the native inputs sample.
+- Exercise Mermaid diagrams, OrbitControls and a glTF scene offline in Chromium.
+
+#### Public interface
+
 - Changed the NuGet version to 0.4.0 for .NET 10. Update direct Components references together and align
   explicitly pinned ASP.NET Core dependencies with 10.0.16.
 
