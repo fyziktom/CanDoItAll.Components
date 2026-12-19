@@ -11,6 +11,12 @@ All notable changes to this repository's packages are recorded here, per the cha
 - Changed the NuGet version to 0.4.0 for .NET 10. Update direct Components references together and align
   explicitly pinned ASP.NET Core dependencies with 10.0.16.
 
+### CanvasLib and OverlayLib
+
+#### Internal
+
+- Updated the package approval for 0.4.0. The approved dependency list is unchanged.
+
 ### BaseLib
 
 #### Internal
