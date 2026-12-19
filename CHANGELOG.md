@@ -17,6 +17,7 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 - Added license texts for the bundled Material Symbols and Noto fonts to the NuGet package. The font files
   are unchanged. No application changes are required.
+- Kept the font licenses outside Tailwind's source folders to preserve the published utility classes.
 
 ### BaseLib, CanvasLib, Charts, Gantt, Mermaid, OverlayLib, QRCode and WebGlLib
 
