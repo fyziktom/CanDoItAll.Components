@@ -11,6 +11,7 @@ namespace CanDoItAll.Components.BaseLib.Tests;
 // closed dialog must never reach the browser: its element is gone and its .NET reference is disposed, and serializing
 // that reference fails the whole Blazor Server circuit. The open requests resume on the renderer's dispatcher, so each
 // test waits for an observable outcome that only the latest request can produce before it asserts the complete record.
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
 public sealed class DialogModuleLoadRaceTests
 {
     private const string ModulePath = "./_content/CanDoItAll.Components.BaseLib/Components/Modals/Dialog.razor.js";

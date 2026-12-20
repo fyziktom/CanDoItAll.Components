@@ -153,8 +153,8 @@
     {
         if (firstRender)
         {
-            var module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./js/sandbox-toolbar.js");
-            await module.InvokeVoidAsync("observeToolbarHeight", ".sandbox-toolbar");
+            var module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JSRuntime, "import", "./js/sandbox-toolbar.js");
+            await BrowserInterop.InvokeVoidAsync(module, "observeToolbarHeight", ".sandbox-toolbar");
         }
     }
 

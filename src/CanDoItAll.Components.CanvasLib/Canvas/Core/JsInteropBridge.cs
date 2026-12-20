@@ -1,3 +1,4 @@
+using CanDoItAll.Components.BaseLib;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
@@ -6,7 +7,7 @@ namespace CanDoItAll.Components.CanvasLib;
 public sealed class JsInteropBridge(IJSRuntime jsRuntime)
 {
     public ValueTask InvokeVoidAsync(string identifier, params object?[] args)
-        => jsRuntime.InvokeVoidAsync(identifier, args);
+        => BrowserInterop.InvokeVoidAsync(jsRuntime, identifier, args);
 
     internal async ValueTask DisposeHostAsync(string identifier, ElementReference host) {
         try {
@@ -17,7 +18,7 @@ public sealed class JsInteropBridge(IJSRuntime jsRuntime)
     }
 
     public ValueTask<TValue> InvokeAsync<TValue>(string identifier, params object?[] args)
-        => jsRuntime.InvokeAsync<TValue>(identifier, args);
+        => BrowserInterop.InvokeAsync<TValue>(jsRuntime, identifier, args);
 }
 
 public sealed class JsInteropBridgePreviewSnapshot

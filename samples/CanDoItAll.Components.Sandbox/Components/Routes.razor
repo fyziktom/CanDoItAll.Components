@@ -97,9 +97,9 @@ else
     {
         if (firstRender && SandboxQueryLinks.UseHashRouting)
         {
-            toolbarModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./js/sandbox-toolbar.js");
+            toolbarModule = await BrowserInterop.InvokeAsync<IJSObjectReference>(JSRuntime, "import", "./js/sandbox-toolbar.js");
             dotNetReference = DotNetObjectReference.Create(this);
-            await toolbarModule.InvokeVoidAsync("observeHashChanges", dotNetReference);
+            await BrowserInterop.InvokeVoidAsync(toolbarModule, "observeHashChanges", dotNetReference);
         }
 
         if (!SandboxQueryLinks.UseHashRouting || !pendingScroll)
@@ -111,11 +111,11 @@ else
         {
             if (string.IsNullOrWhiteSpace(pendingAnchor))
             {
-                await toolbarModule.InvokeVoidAsync("scrollToTop");
+                await BrowserInterop.InvokeVoidAsync(toolbarModule, "scrollToTop");
             }
             else
             {
-                await toolbarModule.InvokeVoidAsync("scrollToAnchor", pendingAnchor);
+                await BrowserInterop.InvokeVoidAsync(toolbarModule, "scrollToAnchor", pendingAnchor);
             }
         }
         pendingAnchor = null;
@@ -135,7 +135,7 @@ else
     {
         if (toolbarModule is not null)
         {
-            await toolbarModule.InvokeVoidAsync("stopObservingHashChanges");
+            await BrowserInterop.InvokeVoidAsync(toolbarModule, "stopObservingHashChanges");
             await toolbarModule.DisposeAsync();
         }
 

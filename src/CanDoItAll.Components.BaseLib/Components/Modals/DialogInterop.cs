@@ -17,7 +17,7 @@ internal sealed class DialogInterop(IJSRuntime js) : IAsyncDisposable
     public void Retire() => disposed = true;
 
     private Task<IJSObjectReference> GetModuleAsync()
-        => moduleTask ??= js.InvokeAsync<IJSObjectReference>("import", ModulePath).AsTask();
+        => moduleTask ??= BrowserInterop.InvokeAsync<IJSObjectReference>(js, "import", ModulePath).AsTask();
 
     // Opens the browser dialog once the module is loaded, unless the dialog was closed, reopened or removed while the
     // import was pending: such a request would bind a removed element and a disposed .NET reference.
@@ -61,7 +61,7 @@ internal sealed class DialogInterop(IJSRuntime js) : IAsyncDisposable
 
     private async Task CloseCoreAsync(string instanceId) {
         if (moduleTask is { IsCompletedSuccessfully: true } loaded) {
-            await loaded.Result.InvokeVoidAsync(CloseMethod, instanceId);
+            await BrowserInterop.InvokeVoidAsync(loaded.Result, CloseMethod, instanceId);
         }
     }
 

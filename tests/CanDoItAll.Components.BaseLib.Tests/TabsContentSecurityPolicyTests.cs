@@ -37,6 +37,7 @@ public sealed class TabsContentSecurityPolicyTests {
         Assert.Equal(1, module.Disposals);
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class ImportRuntime(IJSObjectReference module) : IJSRuntime {
         public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => InvokeAsync<T>(identifier, default, args);
 
@@ -47,6 +48,7 @@ public sealed class TabsContentSecurityPolicyTests {
         }
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class ClosingModule(bool canceled) : IJSObjectReference {
         public bool Guarded { get; private set; }
         public int Disposals { get; private set; }

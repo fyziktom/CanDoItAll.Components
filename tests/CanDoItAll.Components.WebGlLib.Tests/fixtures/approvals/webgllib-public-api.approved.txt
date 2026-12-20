@@ -1,87 +1,87 @@
 src/CanDoItAll.Components.WebGlLib/ComponentNamespaceMarker.cs:3: public static class ComponentNamespaceMarker
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:15: public partial class WebGlFloatImageView : IAsyncDisposable
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:37: public string? Id { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:41: public WebGlImageSource? Source { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:45: public WebGlImageWindow? Window { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:49: public double Gamma { get; set; } = 1;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:53: public bool Invert { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:56: public WebGlImageDisplayMode Mode { get; set; } = WebGlImageDisplayMode.Linear;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:60: public bool Smooth { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:64: public WebGlImageRegion? Region { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:68: public double? ProfileRow { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:71: public string AriaLabel { get; set; } = "Image";
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:74: public string? Class { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:78: public string? InvalidColor { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:82: public string? RegionColor { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:86: public string? ProfileColor { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:90: public bool ShowStatus { get; set; } = true;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:94: public EventCallback<WebGlImageProbe?> OnProbe { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:98: public EventCallback<WebGlImageLoadResult> OnLoaded { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:101: public EventCallback<WebGlImageViewStatusEventArgs> OnStatusChanged { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:104: public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:107: public string ElementId => string.IsNullOrWhiteSpace(Id) ? generatedId : Id;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:110: public WebGlImageViewStatus Status { get; private set; } = WebGlImageViewStatus.Ready;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:113: public WebGlImageLoadResult? Loaded { get; private set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:116: public WebGlImageWindow? EffectiveWindow => Window ?? automaticWindow;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:124: public async ValueTask<WebGlImageWindow?> SuggestWindowAsync(double lowQuantile = 0.005, double highQuantile = 0.995)
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:134: public async ValueTask ResetViewAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:203: public Task NotifyProbe(WebGlImageProbe? probe) => OnProbe.InvokeAsync(probe);
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:207: public async Task NotifyStatus(string kind, string message)
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:222: public async ValueTask DisposeAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:14: public partial class WebGlImageWindowHistogram : IAsyncDisposable
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:28: public string ViewId { get; set; } = "";
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:32: public IReadOnlyList<string>? LinkedViewIds { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:36: public WebGlImageWindow? Window { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:40: public EventCallback<WebGlImageWindow?> WindowChanged { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:44: public EventCallback<WebGlImageWindow> WindowInput { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:48: public EventCallback<WebGlImageWindowStats> StatsChanged { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:52: public int ScaleRevision { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:56: public int Bins { get; set; } = 64;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:60: public string? Label { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:64: public string CountLabel { get; set; } = "pixels";
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:67: public string AriaLabel { get; set; } = "Histogram of the displayed values with the display window: drag an edge of the window or the window itself";
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:70: public int ViewBoxWidth { get; set; } = 400;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:73: public int ViewBoxHeight { get; set; } = 80;
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:76: public string? Class { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:79: public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:86: public async ValueTask<WebGlImageWindowStats?> GetStatsAsync() =>
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:135: public Task NotifyWindowChanged(double low, double high)
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:144: public Task NotifyWindowInput(double low, double high) => WindowInput.InvokeAsync(new WebGlImageWindow(low, high));
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:148: public Task NotifyStats(WebGlImageWindowStats stats) => StatsChanged.InvokeAsync(stats);
-src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:150: public async ValueTask DisposeAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:16: public partial class WebGlFloatImageView : IAsyncDisposable
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:38: public string? Id { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:42: public WebGlImageSource? Source { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:46: public WebGlImageWindow? Window { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:50: public double Gamma { get; set; } = 1;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:54: public bool Invert { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:57: public WebGlImageDisplayMode Mode { get; set; } = WebGlImageDisplayMode.Linear;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:61: public bool Smooth { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:65: public WebGlImageRegion? Region { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:69: public double? ProfileRow { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:72: public string AriaLabel { get; set; } = "Image";
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:75: public string? Class { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:79: public string? InvalidColor { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:83: public string? RegionColor { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:87: public string? ProfileColor { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:91: public bool ShowStatus { get; set; } = true;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:95: public EventCallback<WebGlImageProbe?> OnProbe { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:99: public EventCallback<WebGlImageLoadResult> OnLoaded { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:102: public EventCallback<WebGlImageViewStatusEventArgs> OnStatusChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:105: public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:108: public string ElementId => string.IsNullOrWhiteSpace(Id) ? generatedId : Id;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:111: public WebGlImageViewStatus Status { get; private set; } = WebGlImageViewStatus.Ready;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:114: public WebGlImageLoadResult? Loaded { get; private set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:117: public WebGlImageWindow? EffectiveWindow => Window ?? automaticWindow;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:125: public async ValueTask<WebGlImageWindow?> SuggestWindowAsync(double lowQuantile = 0.005, double highQuantile = 0.995)
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:135: public async ValueTask ResetViewAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:204: public Task NotifyProbe(WebGlImageProbe? probe) => OnProbe.InvokeAsync(probe);
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:208: public async Task NotifyStatus(string kind, string message)
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlFloatImageView.razor.cs:223: public async ValueTask DisposeAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:15: public partial class WebGlImageWindowHistogram : IAsyncDisposable
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:29: public string ViewId { get; set; } = "";
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:33: public IReadOnlyList<string>? LinkedViewIds { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:37: public WebGlImageWindow? Window { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:41: public EventCallback<WebGlImageWindow?> WindowChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:45: public EventCallback<WebGlImageWindow> WindowInput { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:49: public EventCallback<WebGlImageWindowStats> StatsChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:53: public int ScaleRevision { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:57: public int Bins { get; set; } = 64;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:61: public string? Label { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:65: public string CountLabel { get; set; } = "pixels";
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:68: public string AriaLabel { get; set; } = "Histogram of the displayed values with the display window: drag an edge of the window or the window itself";
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:71: public int ViewBoxWidth { get; set; } = 400;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:74: public int ViewBoxHeight { get; set; } = 80;
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:77: public string? Class { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:80: public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:87: public async ValueTask<WebGlImageWindowStats?> GetStatsAsync() =>
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:136: public Task NotifyWindowChanged(double low, double high)
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:145: public Task NotifyWindowInput(double low, double high) => WindowInput.InvokeAsync(new WebGlImageWindow(low, high));
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:149: public Task NotifyStats(WebGlImageWindowStats stats) => StatsChanged.InvokeAsync(stats);
+src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:151: public async ValueTask DisposeAsync()
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.CommandResults.cs:5: public partial class WebGlSceneView
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:5: public partial class WebGlSceneView
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:7: public Task FitViewAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:10: public Task FocusObjectAsync(string objectId)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:13: public Task ResetCameraAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:16: public Task<bool> SetLinkVisibilityAsync(bool isVisible)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:19: public Task<string?> CaptureImageAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:22: public Task<WebGlSceneProofSnapshot?> GetProofSnapshotAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:25: public Task<WebGlRuntimeDiagnostics?> GetDiagnosticsAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:28: public Task<WebGlSceneModel?> ExportSceneAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:31: public async Task<bool> ImportSceneAsync(WebGlSceneModel sceneModel)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:47: public async Task<WebGlSceneCommandResult?> ImportSceneDetailedAsync(WebGlSceneModel sceneModel)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:63: public async Task<bool> ImportSceneDocumentAsync(WebGlSceneDocument sceneDocument)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:80: public async Task<WebGlSceneCommandResult?> ImportSceneDocumentDetailedAsync(WebGlSceneDocument sceneDocument)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:97: public Task<bool> ApplyPatchAsync(WebGlScenePatch patch)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:100: public Task<WebGlSceneCommandResult?> ApplyPatchDetailedAsync(WebGlScenePatch patch)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:103: public Task<WebGlSceneCommandBatchResult?> ApplyCommandBatchAsync(WebGlSceneCommandBatch batch)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:106: public Task<WebGlSceneCommandBatchResult?> ApplyCommandBatchAndWaitAsync(
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:127: public Task<bool> SignalCommandStageEventAsync(string eventId)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:130: public Task<bool> RequestCommandStageManualStepAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:133: public Task<bool> TriggerSelectObjectAsync(string objectId)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:136: public Task<bool> SetObjectTransformAsync(string objectId, WebGlSceneObjectPatch transform)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:139: public Task<bool> MoveObjectAsync(string objectId, WebGlVector3 position)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:142: public Task<bool> EnqueueMotionAsync(WebGlObjectMotionCommand command)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:145: public Task<WebGlSceneCommandResult?> EnqueueMotionDetailedAsync(WebGlObjectMotionCommand command)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:148: public Task<WebGlSceneCommandResult?> CancelCommandStagesAsync(string reason = "cancelled")
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:151: public async Task<WebGlSceneCommandResult?> StopRuntimeActivityAsync(
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:179: public Task<WebGlRuntimeIdleResult?> WaitForRuntimeIdleAsync(
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:195: public Task<WebGlRuntimeIdleResult?> WaitForRuntimeIdleAsync(WebGlRuntimeIdleOptions options)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:204: public Task<bool> ClearMotionsAsync(string? objectId = null)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:207: public Task<WebGlSceneCommandResult?> ClearMotionsDetailedAsync(string? objectId = null)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:210: public Task<bool> CancelMotionAsync(string motionId)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:213: public Task<WebGlSceneCommandResult?> CancelMotionDetailedAsync(string motionId)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:6: public partial class WebGlSceneView
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:8: public Task FitViewAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:11: public Task FocusObjectAsync(string objectId)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:14: public Task ResetCameraAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:17: public Task<bool> SetLinkVisibilityAsync(bool isVisible)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:20: public Task<string?> CaptureImageAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:23: public Task<WebGlSceneProofSnapshot?> GetProofSnapshotAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:26: public Task<WebGlRuntimeDiagnostics?> GetDiagnosticsAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:29: public Task<WebGlSceneModel?> ExportSceneAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:32: public async Task<bool> ImportSceneAsync(WebGlSceneModel sceneModel)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:48: public async Task<WebGlSceneCommandResult?> ImportSceneDetailedAsync(WebGlSceneModel sceneModel)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:64: public async Task<bool> ImportSceneDocumentAsync(WebGlSceneDocument sceneDocument)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:81: public async Task<WebGlSceneCommandResult?> ImportSceneDocumentDetailedAsync(WebGlSceneDocument sceneDocument)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:98: public Task<bool> ApplyPatchAsync(WebGlScenePatch patch)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:101: public Task<WebGlSceneCommandResult?> ApplyPatchDetailedAsync(WebGlScenePatch patch)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:104: public Task<WebGlSceneCommandBatchResult?> ApplyCommandBatchAsync(WebGlSceneCommandBatch batch)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:107: public Task<WebGlSceneCommandBatchResult?> ApplyCommandBatchAndWaitAsync(
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:128: public Task<bool> SignalCommandStageEventAsync(string eventId)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:131: public Task<bool> RequestCommandStageManualStepAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:134: public Task<bool> TriggerSelectObjectAsync(string objectId)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:137: public Task<bool> SetObjectTransformAsync(string objectId, WebGlSceneObjectPatch transform)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:140: public Task<bool> MoveObjectAsync(string objectId, WebGlVector3 position)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:143: public Task<bool> EnqueueMotionAsync(WebGlObjectMotionCommand command)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:146: public Task<WebGlSceneCommandResult?> EnqueueMotionDetailedAsync(WebGlObjectMotionCommand command)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:149: public Task<WebGlSceneCommandResult?> CancelCommandStagesAsync(string reason = "cancelled")
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:152: public async Task<WebGlSceneCommandResult?> StopRuntimeActivityAsync(
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:180: public Task<WebGlRuntimeIdleResult?> WaitForRuntimeIdleAsync(
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:196: public Task<WebGlRuntimeIdleResult?> WaitForRuntimeIdleAsync(WebGlRuntimeIdleOptions options)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:205: public Task<bool> ClearMotionsAsync(string? objectId = null)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:208: public Task<WebGlSceneCommandResult?> ClearMotionsDetailedAsync(string? objectId = null)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:211: public Task<bool> CancelMotionAsync(string motionId)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:214: public Task<WebGlSceneCommandResult?> CancelMotionDetailedAsync(string motionId)
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Lifecycle.cs:5: public partial class WebGlSceneView
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:26: public WebGlSceneModel Scene { get; set; } = default!;
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:29: public WebGlRuntimeOptions Options { get; set; } = new();
@@ -108,31 +108,31 @@ src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:186: pu
 src/CanDoItAll.Components.WebGlLib/Components/Shared/Assets/WebGlLibBodyAssets.razor:24: public bool IncludeRuntimeAssets { get; set; } = true;
 src/CanDoItAll.Components.WebGlLib/Components/Shared/Assets/WebGlLibBodyAssets.razor:27: public bool? IncludeWorkbenchRuntimeAssets { get; set; }
 src/CanDoItAll.Components.WebGlLib/Components/Shared/Assets/WebGlLibBodyAssets.razor:30: public bool IncludeSceneRuntimeAssets { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:30: public WebGlWorkbenchSurface Surface { get; set; } = default!;
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:33: public EventCallback<WebGlSelectionChangedEventArgs> SelectionChanged { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:36: public EventCallback<WebGlNodeMovedEventArgs> NodesMoved { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:39: public EventCallback<WebGlConnectionChangeRequest> ConnectionChangeRequested { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:42: public EventCallback<WebGlDeleteRequest> DeleteRequested { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:45: public EventCallback<string> StateChanged { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:48: public EventCallback<string> ChromeActionRequested { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:89: public Task OnSelectionChanged(string? primaryNodeId, string selectedNodeIdsJson)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:97: public Task OnNodesMoved(string positionsJson)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:104: public Task OnConnectionChangeRequested(string requestJson)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:113: public Task OnDeleteRequested(string requestJson)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:122: public Task OnStateChanged(string stateJson)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:126: public Task OnChromeActionRequested(string actionId)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:131: public Task FitViewToSceneAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:134: public Task FocusNodeAsync(string nodeId)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:137: public Task<string?> CaptureImageAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:140: public Task<int> CaptureImageLengthAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:143: public Task OrbitAsync(double deltaAzimuth, double deltaPolar)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:146: public Task PanAsync(double deltaX, double deltaY)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:149: public Task ZoomAsync(double factor)
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:152: public Task TriggerPrimaryClickAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:155: public Task TriggerDoubleClickAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:158: public Task TriggerContextMenuAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:161: public Task ResetCameraAsync()
-src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:164: public async ValueTask DisposeAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:31: public WebGlWorkbenchSurface Surface { get; set; } = default!;
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:34: public EventCallback<WebGlSelectionChangedEventArgs> SelectionChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:37: public EventCallback<WebGlNodeMovedEventArgs> NodesMoved { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:40: public EventCallback<WebGlConnectionChangeRequest> ConnectionChangeRequested { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:43: public EventCallback<WebGlDeleteRequest> DeleteRequested { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:46: public EventCallback<string> StateChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:49: public EventCallback<string> ChromeActionRequested { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:90: public Task OnSelectionChanged(string? primaryNodeId, string selectedNodeIdsJson)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:98: public Task OnNodesMoved(string positionsJson)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:105: public Task OnConnectionChangeRequested(string requestJson)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:114: public Task OnDeleteRequested(string requestJson)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:123: public Task OnStateChanged(string stateJson)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:127: public Task OnChromeActionRequested(string actionId)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:132: public Task FitViewToSceneAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:135: public Task FocusNodeAsync(string nodeId)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:138: public Task<string?> CaptureImageAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:141: public Task<int> CaptureImageLengthAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:144: public Task OrbitAsync(double deltaAzimuth, double deltaPolar)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:147: public Task PanAsync(double deltaX, double deltaY)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:150: public Task ZoomAsync(double factor)
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:153: public Task TriggerPrimaryClickAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:156: public Task TriggerDoubleClickAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:159: public Task TriggerContextMenuAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:162: public Task ResetCameraAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Workbench/WebGlWorkbench.razor:165: public async ValueTask DisposeAsync()
 src/CanDoItAll.Components.WebGlLib/WebGl/Assets/IWebGlAssetCatalogProvider.cs:3: public interface IWebGlAssetCatalogProvider
 src/CanDoItAll.Components.WebGlLib/WebGl/Assets/InMemoryWebGlAssetCatalogProvider.cs:3: public sealed class InMemoryWebGlAssetCatalogProvider(WebGlAssetCatalog catalog) : IWebGlAssetCatalogProvider
 src/CanDoItAll.Components.WebGlLib/WebGl/Assets/InMemoryWebGlAssetCatalogProvider.cs:7: public ValueTask<WebGlAssetCatalog> GetCatalogAsync(CancellationToken cancellationToken = default)

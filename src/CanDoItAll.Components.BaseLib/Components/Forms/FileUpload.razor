@@ -120,10 +120,10 @@
             return;
         }
 
-        module = await JS.InvokeAsync<IJSObjectReference>(
+        module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JS,
             "import",
             "./_content/CanDoItAll.Components.BaseLib/js/fileUpload.js");
-        await module.InvokeVoidAsync("initializeFileUpload", rootElement, inputId);
+        await BrowserInterop.InvokeVoidAsync(module, "initializeFileUpload", rootElement, inputId);
     }
 
     private Task HandleChangeAsync(InputFileChangeEventArgs args)

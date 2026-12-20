@@ -67,7 +67,7 @@ public partial class RunPlayback
         }
 
         proofBridgeReference = DotNetObjectReference.Create(this);
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.webglSandbox.runPlayback.register", proofBridgeReference).ConfigureAwait(false);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglSandbox.runPlayback.register", proofBridgeReference).ConfigureAwait(false);
     }
 
     private long CurrentFrameIndex => documentRunner?.State.CurrentFrameIndex ?? 0;

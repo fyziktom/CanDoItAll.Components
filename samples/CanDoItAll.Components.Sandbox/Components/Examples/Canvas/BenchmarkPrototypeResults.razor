@@ -72,13 +72,13 @@
     {
         if (firstRender)
         {
-            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/canvasBenchmarkPage.js");
+            module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JS, "import", "./js/canvasBenchmarkPage.js");
         }
 
         if (module is not null && !string.Equals(renderedTierKey, BenchmarkState.SelectedTierKey, StringComparison.Ordinal))
         {
             renderedTierKey = BenchmarkState.SelectedTierKey;
-            await module.InvokeVoidAsync("renderPrototype", prototypeCanvas, CanvasBenchmarkSamples.GetDefinition(renderedTierKey));
+            await BrowserInterop.InvokeVoidAsync(module, "renderPrototype", prototypeCanvas, CanvasBenchmarkSamples.GetDefinition(renderedTierKey));
         }
     }
 
@@ -89,7 +89,7 @@
             return false;
         }
 
-        var result = await module.InvokeAsync<CanvasBenchmarkRunResult>("runBenchmarkSuite", prototypeCanvas, definitions, 4);
+        var result = await BrowserInterop.InvokeAsync<CanvasBenchmarkRunResult>(module, "runBenchmarkSuite", prototypeCanvas, definitions, 4);
         BenchmarkState.SetResult(result);
         return true;
     }

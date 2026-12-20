@@ -76,7 +76,7 @@
                 return;
             }
             var registrationKey = (Payload: payload, DataFormat: DragDataFormat);
-            registration = await JsRuntime.InvokeAsync<IJSObjectReference>(
+            registration = await BrowserInterop.InvokeAsync<IJSObjectReference>(JsRuntime,
                 "CanDoItAll.ganttChart.registerDragSource",
                 dragElement,
                 registrationKey.Payload,

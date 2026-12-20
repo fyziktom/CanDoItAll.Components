@@ -6,6 +6,7 @@ src/CanDoItAll.Components.Common/LayoutPrimitives.cs | bytes=315 | sha256=95cf28
 src/CanDoItAll.Components.Common/README.md | bytes=1242 | sha256=674ba0baff695f605d5409ac46e11f874c320f8f5f288d7f762aba3ca8d818d0
 src/CanDoItAll.Components.Common/Requests/CHANGE-REQUEST-TEMPLATE.md | bytes=751 | sha256=46dc8cd5bce99aa335bf3bfa0aff63b39dc6f21ec65895b47a201281335ddbf6
 src/CanDoItAll.Components.Common/Requests/README.md | bytes=397 | sha256=dbfc13876394bfd5cb65683e86e9841a2a2d20393e073de1d23d29b12f6708a2
+src/CanDoItAll.Components.BaseLib/BrowserInterop.cs | bytes=4266 | sha256=46901c21ce6669e3e94945bab640781a2aac939c2d86f7b94fce899b4f59f8bb
 src/CanDoItAll.Components.BaseLib/CadThemes.cs | bytes=365 | sha256=5588ac6682647425da9f17f23f335b153f3d0bafffe7f5ce97728d58d565bee6
 src/CanDoItAll.Components.BaseLib/CanDoItAll.Components.BaseLib.csproj | bytes=952 | sha256=927c464bfccb66161f42a931ad0d02aa93dafd7e5944f789d5bf74e3b6cd6932
 src/CanDoItAll.Components.BaseLib/ComponentNamespaceMarker.cs | bytes=91 | sha256=87e99885d2fd1a294d1fd1d57d2e61e8b9b6e112deb55a610f1950c0f9c868b2
@@ -21,7 +22,7 @@ src/CanDoItAll.Components.BaseLib/Components/Badges/PillList.razor | bytes=356 |
 src/CanDoItAll.Components.BaseLib/Components/Badges/StatusBadge.razor | bytes=2056 | sha256=2d505613b5710b88b505fbcfa4846c87fd776d1024349d66e3fa21e04774e26f
 src/CanDoItAll.Components.BaseLib/Components/Buttons/Button.razor | bytes=9329 | sha256=15a8f5c463822055bca47db1e8ebca96c4cd86d9d12cfefa479bcb5848ecc70a
 src/CanDoItAll.Components.BaseLib/Components/Buttons/ButtonPrimitives.cs | bytes=518 | sha256=1d56c97d8a33ae9495052f929943419000b296363476a1a752e0dd13206f0b96
-src/CanDoItAll.Components.BaseLib/Components/Buttons/CopyButton.razor | bytes=11903 | sha256=f168d26fa71b3a9b9364af116071a10b775bfc683cd0bf773622eabbc0379f91
+src/CanDoItAll.Components.BaseLib/Components/Buttons/CopyButton.razor | bytes=11949 | sha256=0048f1cee40ca765edff710b09804c579159657310370fdcde03292808c76a3a
 src/CanDoItAll.Components.BaseLib/Components/Buttons/CopyButtonPrimitives.cs | bytes=218 | sha256=28a0796184a45605a57672a1b03f09c211f27373dfe30f7fdc7f87390e7d8c27
 src/CanDoItAll.Components.BaseLib/Components/Cards/ActionCard.razor | bytes=441 | sha256=8a0907c76d67598e87c6d10f9f8b983800ebfa95bdc2b87c6ac80013dfe91d4c
 src/CanDoItAll.Components.BaseLib/Components/Cards/ActionReviewPanel.razor | bytes=1552 | sha256=ff088424baf3155b45355c336997a0d240cf95f87a05bbe1ed1aa65b2e0a83d9
@@ -73,7 +74,7 @@ src/CanDoItAll.Components.BaseLib/Components/Feedback/Notification.razor.js | by
 src/CanDoItAll.Components.BaseLib/Components/Feedback/StatusCheckList.razor | bytes=2567 | sha256=b12ad48f2a034fdf2e29b44309698631531105638b64062a548af8b44f5b6a05
 src/CanDoItAll.Components.BaseLib/Components/Feedback/Tooltip.razor | bytes=4669 | sha256=1d0babe2e64f9d2f3e527d35f38992b0b4dd7f72e783d3ceef3cae37f3d2e5c7
 src/CanDoItAll.Components.BaseLib/Components/Feedback/Tooltip.razor.js | bytes=2036 | sha256=8f8f9ae61e40eba02ba68b7d5e473d221433177a05b26d006f2b5099e535b657
-src/CanDoItAll.Components.BaseLib/Components/Feedback/TooltipInterop.cs | bytes=4034 | sha256=efaba7df1c1a4eb1e45923adcc6f910abfc18cb9bd73543c81370d12d2186852
+src/CanDoItAll.Components.BaseLib/Components/Feedback/TooltipInterop.cs | bytes=4050 | sha256=0095347d97c21fcac469c5895c199988c326109f1e944e94d76d2fecae5a1bcf
 src/CanDoItAll.Components.BaseLib/Components/Feedback/TooltipService.cs | bytes=5117 | sha256=3643f172f9c70a216858ed3368b2397fbb54877ae3c4c8f2e3b1099923633dc5
 src/CanDoItAll.Components.BaseLib/Components/Feedback/TooltipTarget.razor | bytes=5413 | sha256=b52d98e832dd9cf2b3af702a31e539e66e6a9ccf496f71c9d313bef7b2d46d92
 src/CanDoItAll.Components.BaseLib/Components/Feedback/VerificationList.razor | bytes=1091 | sha256=aa1bbc30fa9930dd69c4b3e314fbbbca37af554dce7a5f8a11c730bc21367ea4
@@ -84,14 +85,14 @@ src/CanDoItAll.Components.BaseLib/Components/Forms/Editable.razor | bytes=12787 
 src/CanDoItAll.Components.BaseLib/Components/Forms/EntityPicker.razor | bytes=4518 | sha256=8a816617a1d11404946ff627f0cb10d6cc05840b9965ef63f439b5d7de9ffa1d
 src/CanDoItAll.Components.BaseLib/Components/Forms/Fieldset.razor | bytes=1932 | sha256=eb89609ec430f0b09ebca3478c7052dcbb39b83b0b3a8b284f2f38e87544af90
 src/CanDoItAll.Components.BaseLib/Components/Forms/FileInput.razor | bytes=3232 | sha256=b198bd39ecb468d5d82c7bf0c0d05613cb58f411bef976abb9360994dbb5cc19
-src/CanDoItAll.Components.BaseLib/Components/Forms/FileUpload.razor | bytes=7021 | sha256=703cd01c7fb641ce35ddbc991d5ef52bbebe2588fb1a445fc727124e52c45f40
+src/CanDoItAll.Components.BaseLib/Components/Forms/FileUpload.razor | bytes=7052 | sha256=f4c2420803b0b9e972d4afd2284a2ee5aa1f1bf12b0dfc2152a8fe3d339cc3c3
 src/CanDoItAll.Components.BaseLib/Components/Forms/FormField.razor | bytes=1491 | sha256=b0206d22d68ac2b8a7a95735367258fc687a757aa02c7524221e83dec0d0aec9
 src/CanDoItAll.Components.BaseLib/Components/Forms/FormPrimitives.cs | bytes=372 | sha256=a042292d8ff29b624c90b03e1a0cf596a0c3699e1d13cf72f9c49bd1278712a9
 src/CanDoItAll.Components.BaseLib/Components/Forms/FormRow.razor | bytes=383 | sha256=cda9911c1a80e78ee6a2445f189186d2215a019f1aa7ee87dee2ebbe4e4f2e06
 src/CanDoItAll.Components.BaseLib/Components/Forms/FormSection.razor | bytes=2672 | sha256=4e7a9a8e89c589ff746d4573daee9bc81bb42647a82b6078103ae6ac7899665c
 src/CanDoItAll.Components.BaseLib/Components/Forms/FormStack.razor | bytes=232 | sha256=314255cde25702b8daaaddf177155570c488b364fba20c9899c9b369f2a57dff
 src/CanDoItAll.Components.BaseLib/Components/Forms/InlineActions.razor | bytes=251 | sha256=84de962b6e062bc710b1eef7b04765556098ab57d4be7614217a3f75570057fd
-src/CanDoItAll.Components.BaseLib/Components/Forms/NativeFormInspector.razor | bytes=2243 | sha256=e017e7e6c28bc61180727cf6295acfb738ffe3a9a7a255f60f36c01733f8d8b9
+src/CanDoItAll.Components.BaseLib/Components/Forms/NativeFormInspector.razor | bytes=2291 | sha256=622b90c8212db243553280ca0707f5ca92b012fb701a9b04f379f15512ec091b
 src/CanDoItAll.Components.BaseLib/Components/Forms/NativeFormInspector.razor.js | bytes=1328 | sha256=fef8551c7f4a085062cb913f11ca0a19a6a49d10bd7e95a641945e7764fd7b9f
 src/CanDoItAll.Components.BaseLib/Components/Forms/NativeFormValidity.cs | bytes=132 | sha256=88f922e74356bcdca76d55973d703459cf4f89af6854a5aac514319ea4e1b1b0
 src/CanDoItAll.Components.BaseLib/Components/Forms/NativeInputEventArgs.cs | bytes=333 | sha256=276c2a5623e7207bfc9cec98e08bb2cbb37f974531fa6cf9ba4ee2c1f97f8507
@@ -143,7 +144,7 @@ src/CanDoItAll.Components.BaseLib/Components/Layout/ThemeHost.razor | bytes=761 
 src/CanDoItAll.Components.BaseLib/Components/Layout/WorkspacePanel.razor | bytes=835 | sha256=b2f7c2241dae912763752033bc537d6411a6d64e8973140d2d1c87116a7df2b1
 src/CanDoItAll.Components.BaseLib/Components/Layout/WorkspaceSplit.razor | bytes=236 | sha256=e3e937e8bb83b285f279d59ac839a2f1341b2ebc641f50f4297c7cac01696e03
 src/CanDoItAll.Components.BaseLib/Components/Layout/WorkspaceSplit.razor.css | bytes=192 | sha256=9adb4ac2b8615ccf491611339e14e91e6da293adf1b5bc2c928f5a644b52f046
-src/CanDoItAll.Components.BaseLib/Components/Layout/ZoomPanFrame.razor | bytes=10496 | sha256=072ea9c652446ff1272998def5fd6fdcf1e2ff23955ac93be7f0418776a2a9c0
+src/CanDoItAll.Components.BaseLib/Components/Layout/ZoomPanFrame.razor | bytes=10576 | sha256=746497e744784f430dff8a61f2e92edc4bdac2c944c28d800864e00e35fa2d90
 src/CanDoItAll.Components.BaseLib/Components/Layout/ZoomPanFrame.razor.css | bytes=3036 | sha256=1fc0b0d2c9bc19a92ed72f2e2f884b4ef30be21e1664779d944c0baafca3cc7b
 src/CanDoItAll.Components.BaseLib/Components/Layout/ZoomPanFrame.razor.js | bytes=10834 | sha256=12b6eea871aa4fe0440ff55ee716890185018a8d32be816a3c9e6df8caaa6c0c
 src/CanDoItAll.Components.BaseLib/Components/Layout/ZoomPanWheelMode.cs | bytes=126 | sha256=874b9f20393f9a417389302cbb8fdd5faf11c0096eb87f0d16b122067ade827c
@@ -160,14 +161,14 @@ src/CanDoItAll.Components.BaseLib/Components/Modals/DangerActionDialog.razor | b
 src/CanDoItAll.Components.BaseLib/Components/Modals/Dialog.razor | bytes=12447 | sha256=e3d0a78b402feb94400ee6c2931e9b7c56bec3fc02704e01029fb0ac50d9a45b
 src/CanDoItAll.Components.BaseLib/Components/Modals/Dialog.razor.js | bytes=5907 | sha256=741468684cbdbec8a0e4f6675003776d7d5b4cad14e2e9126be42d174e27ae64
 src/CanDoItAll.Components.BaseLib/Components/Modals/DialogHost.razor | bytes=2300 | sha256=1e1ff9ef2fae1f43a3cb3ba5fd3c760cb249f0f40e807e5d8fe5ec39f0560fff
-src/CanDoItAll.Components.BaseLib/Components/Modals/DialogInterop.cs | bytes=3094 | sha256=cb28defba21114a8c589863dc2877cbdf5a2578629744f9f8ace242211166e34
+src/CanDoItAll.Components.BaseLib/Components/Modals/DialogInterop.cs | bytes=3126 | sha256=fe9b67fecfb78c778dccb95970066e0d4d7a26a376d89b2429c413528b443c0e
 src/CanDoItAll.Components.BaseLib/Components/Modals/DialogScaffold.razor | bytes=2783 | sha256=49e364295022ff0b0774f4e5851a47921a9788b51fb56beee50b2461091d2933
 src/CanDoItAll.Components.BaseLib/Components/Modals/DialogService.cs | bytes=10042 | sha256=fa76a0416bf12760c5ae2eb2712963b0538aec9db6f0ef5b610256fdcc4a0446
 src/CanDoItAll.Components.BaseLib/Components/Modals/InspectorDialogLayout.razor | bytes=1208 | sha256=5d05e737e3011a202767daaba5ae7087ae392f866cb408b171b9e2a98843a9be
 src/CanDoItAll.Components.BaseLib/Components/Modals/PickerDialogShell.razor | bytes=1424 | sha256=1d0a932677c2482aaef72f436d752b267fc7657490761e6a02e06a0c4d84c981
 src/CanDoItAll.Components.BaseLib/Components/Navigation/ContextMenu.razor | bytes=8590 | sha256=f0ca53048e049c242754ba5c5d30bbadd3318e96fd79d8ca0e00ec8bdc125edb
 src/CanDoItAll.Components.BaseLib/Components/Navigation/ContextMenu.razor.js | bytes=1365 | sha256=8c311c74a6fc10fc7c3e5bd8a0c096ec714bfa535d2cf88349b954d2844c6543
-src/CanDoItAll.Components.BaseLib/Components/Navigation/ContextMenuInterop.cs | bytes=1690 | sha256=de30aef038453a338f9543c0a5bd749aba66c2c2289bdbb64674d8ee0f4748b1
+src/CanDoItAll.Components.BaseLib/Components/Navigation/ContextMenuInterop.cs | bytes=1738 | sha256=a471c59bf57cfbcb4456b7b0f97db61787bfaecf776774038780259225eb82e7
 src/CanDoItAll.Components.BaseLib/Components/Navigation/ContextMenuPrimitives.cs | bytes=421 | sha256=c4465adb2f43b225995508b03a369c0474e180e84b4fba5211c3da2bdde9be50
 src/CanDoItAll.Components.BaseLib/Components/Navigation/FilterBar.razor | bytes=1124 | sha256=6e3f554b492de338ce5b4cc69181dd889d93503af30cf1c0509624b9a5c27db9
 src/CanDoItAll.Components.BaseLib/Components/Navigation/IPageHeaderOutlet.cs | bytes=405 | sha256=fad9e528e3c4e4416f528c73330423c13dbc4c62a16238c3a9046605e419cfe4
@@ -181,7 +182,7 @@ src/CanDoItAll.Components.BaseLib/Components/Navigation/SecondaryTabs.razor | by
 src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenu.razor | bytes=32916 | sha256=f7d0e95327869d7d8dad8a7b4d93eebb16b346ef7f7a9e5f6fcabbc10bc74760
 src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenu.razor.cs | bytes=24854 | sha256=73b10e5d55f21bd97cfb8dda76c968417c7a1985d9e26549ea29acea857f9f93
 src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenu.razor.js | bytes=5391 | sha256=966bbfee560a9a5f3f4a9d999683b82fcbbd04936a270d3dfb8ff0c0587a0370
-src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenuInterop.cs | bytes=2675 | sha256=b9257a60494914b86e5f160976ddc06b40eabc3710f5c7fd87fbff33847f11b1
+src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenuInterop.cs | bytes=2754 | sha256=aaefc0491e33970524486a153ed1396011fb05bef0dfca4ee7fc96bc059128ed
 src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenuItem.razor | bytes=4777 | sha256=3bacd859ff9ceed3d84316ee6b1d6279c2a3bafab5be5a072f17902db00dc874
 src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenuPrimitives.cs | bytes=2886 | sha256=355e5200f81cf1d92f9eade7f2463b1f032efdf72c0278d0e26a87931000e304
 src/CanDoItAll.Components.BaseLib/Components/Navigation/SideMenuService.cs | bytes=13408 | sha256=09d3823a9311132a238ea984b1f37e219ca7626b5f371925204fd3d4dd7eebda
@@ -274,7 +275,7 @@ src/CanDoItAll.Components.Charts/_Imports.razor | bytes=145 | sha256=1451a49d5ac
 src/CanDoItAll.Components.Charts/wwwroot/js/charts-theme.js | bytes=3588 | sha256=0908173939eff4b501137be33b5787ca4b2bc974b6e564a36ebf324d4455be3e
 src/CanDoItAll.Components.OverlayLib/CanDoItAll.Components.OverlayLib.csproj | bytes=760 | sha256=c025b037bd170cd709590884b838c5e1fae4558053a0095c1ccb32c54786b7a2
 src/CanDoItAll.Components.OverlayLib/Components/Core/OverlayComponentToolbox.razor | bytes=13051 | sha256=ee03dde26b18cea344fb92535f1dd78500012c23a33946fe2367115c00e9a0c8
-src/CanDoItAll.Components.OverlayLib/Components/Core/OverlayWindow.razor | bytes=12512 | sha256=0fae1aceaf56ddf3d5126dc6737c965684db6384a15a8bd1ce15dfa862d683e4
+src/CanDoItAll.Components.OverlayLib/Components/Core/OverlayWindow.razor | bytes=12544 | sha256=5a6176c09481afab68f4817483074b49ff8623230cb3719216fc89e91f269031
 src/CanDoItAll.Components.OverlayLib/Components/Shared/Assets/OverlayLibBodyAssets.razor | bytes=271 | sha256=7f4878b650ea8157be9418f06442285cd6abe6bb6c640de667059006d65139e9
 src/CanDoItAll.Components.OverlayLib/Components/Shared/Assets/OverlayLibHeadAssets.razor | bytes=153 | sha256=99b54cb5bb0330fa8b1b2e4162c82233e77e6cab9a1a443d50b1cc415a30462b
 src/CanDoItAll.Components.OverlayLib/Models/OverlayToolboxModels.cs | bytes=968 | sha256=711fa97867c6792971dcf739ea08d2223aaa1414e7076a303e5ef1cfc4a4882c
@@ -285,7 +286,7 @@ src/CanDoItAll.Components.OverlayLib/wwwroot/css/overlay-window.css | bytes=1658
 src/CanDoItAll.Components.OverlayLib/wwwroot/js/runtime/overlay-window.js | bytes=25143 | sha256=05005cef540755c476dfce3066313f4b3b6d7676625477203f3285ee6c5fd0be
 src/CanDoItAll.Components.Mermaid/CanDoItAll.Components.Mermaid.csproj | bytes=1027 | sha256=45a2c2d25206c02c6e81064418db7ee36c34327b516682f7345b2b0c084360eb
 src/CanDoItAll.Components.Mermaid/ComponentNamespaceMarker.cs | bytes=88 | sha256=9e8f0c48ac6cf01b0a655bbf8ce4a2abbabdd5fcfb79f874c937c779b1c4d37d
-src/CanDoItAll.Components.Mermaid/Components/MermaidDiagram.razor | bytes=14642 | sha256=9ba34b64898cd4a347957ae53df6ccbb235aea7a6f645e0c2352888017ee9305
+src/CanDoItAll.Components.Mermaid/Components/MermaidDiagram.razor | bytes=14657 | sha256=9df1a61fbc6ce56c86180a167af5fd4326de2bac33d1b4ba242029eb8643c1e3
 src/CanDoItAll.Components.Mermaid/Components/MermaidDiagram.razor.css | bytes=4590 | sha256=d698850bbfbe17f4131bd261c9be936f1843bedc4f66624024fed3e2b52eb045
 src/CanDoItAll.Components.Mermaid/Components/Shared/Assets/MermaidBodyAssets.razor | bytes=258 | sha256=8bb1818c3bcdc3917566c7a95cfdb39a75c156b5c3fee5fcb2874911dbc09494
 src/CanDoItAll.Components.Mermaid/Components/Shared/Assets/MermaidHeadAssets.razor | bytes=419 | sha256=5335df811f4f46766379be5be0ec298a67f8ebf8c0bea69b477c64287d2b74ee
@@ -575,7 +576,7 @@ src/CanDoItAll.Components.Gantt/Components/GanttChart.razor | bytes=13781 | sha2
 src/CanDoItAll.Components.Gantt/Components/GanttChart.razor.cs | bytes=55036 | sha256=9ba4b1171575e703bb744cd3fd08fdd57f6043c42f9ba92f5389d294d2d3cc52
 src/CanDoItAll.Components.Gantt/Components/GanttChart.razor.css | bytes=11386 | sha256=7619bebacf71928edb0150a64239a5d9368d6e5024c0877b6c7b1d2b0dae96c0
 src/CanDoItAll.Components.Gantt/Components/GanttTaskDragSerialization.cs | bytes=1954 | sha256=548f2707359ef7c477e11e08ba3a28bd741d75b543ee5f52e0b1fdc2710d5a2b
-src/CanDoItAll.Components.Gantt/Components/GanttTaskDragSource.razor | bytes=4113 | sha256=1b3dc9a6d6b48e2973500ed8fcc33f4f67d65c86c651896d688bd2819f64c6c1
+src/CanDoItAll.Components.Gantt/Components/GanttTaskDragSource.razor | bytes=4128 | sha256=4496d483be8b311e4ef003372cb7aac2473078ef70be1ef71619cfa7e5cb6976
 src/CanDoItAll.Components.Gantt/Components/GanttTaskDragSource.razor.css | bytes=209 | sha256=cff61a9f9d6f66d845671bb9bfd22af482301df73b9a5dda33c43099a703f9ff
 src/CanDoItAll.Components.Gantt/Contracts/GanttEnums.cs | bytes=508 | sha256=e05083284b5be68f89570833d74c9c46d0b98eb4829fb91a03b702684aa10c5b
 src/CanDoItAll.Components.Gantt/Contracts/GanttIdentifiers.cs | bytes=1428 | sha256=17e6bf0efab73513ccd5261311229d65e4e942ad9ba696ff681a7b1420a44811

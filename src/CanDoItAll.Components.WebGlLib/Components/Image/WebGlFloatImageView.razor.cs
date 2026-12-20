@@ -1,3 +1,4 @@
+using CanDoItAll.Components.BaseLib;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
@@ -126,14 +127,14 @@ public partial class WebGlFloatImageView : IAsyncDisposable
         if (instance is null || disposed) return null;
         // The displayed quantity is the one the parameters name now, even before this view's next render.
         await ApplyDisplayAsync();
-        var window = await instance.InvokeAsync<JsWindow?>("suggestWindow", lowQuantile, highQuantile);
+        var window = await BrowserInterop.InvokeAsync<JsWindow?>(instance, "suggestWindow", lowQuantile, highQuantile);
         return window is { } w ? new WebGlImageWindow(w.Low, w.High) : null;
     }
 
     /// <summary>Fits the whole image into the view again (after panning or zooming).</summary>
     public async ValueTask ResetViewAsync()
     {
-        if (instance is not null && !disposed) await instance.InvokeVoidAsync("resetView");
+        if (instance is not null && !disposed) await BrowserInterop.InvokeVoidAsync(instance, "resetView");
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -141,9 +142,9 @@ public partial class WebGlFloatImageView : IAsyncDisposable
         if (disposed) return;
         if (firstRender)
         {
-            module = await JsRuntime.InvokeAsync<IJSObjectReference>("import", ModulePath);
+            module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JsRuntime, "import", ModulePath);
             reference = DotNetObjectReference.Create(this);
-            instance = await module.InvokeAsync<IJSObjectReference>("createImageView", host, canvas, reference, new
+            instance = await BrowserInterop.InvokeAsync<IJSObjectReference>(module, "createImageView", host, canvas, reference, new
             {
                 id = ElementId,
                 probe = OnProbe.HasDelegate,
@@ -165,8 +166,8 @@ public partial class WebGlFloatImageView : IAsyncDisposable
         {
             // Another displayed quantity: the automatic window follows it.
             appliedMode = Mode;
-            await instance.InvokeVoidAsync("setDisplay", new { mode = WebGlImageDisplayState.ModeName(Mode) });
-            var suggested = await instance.InvokeAsync<JsWindow?>("suggestWindow", 0.005, 0.995);
+            await BrowserInterop.InvokeVoidAsync(instance, "setDisplay", new { mode = WebGlImageDisplayState.ModeName(Mode) });
+            var suggested = await BrowserInterop.InvokeAsync<JsWindow?>(instance, "suggestWindow", 0.005, 0.995);
             automaticWindow = suggested is { } s ? new WebGlImageWindow(s.Low, s.High) : null;
         }
 
@@ -174,7 +175,7 @@ public partial class WebGlFloatImageView : IAsyncDisposable
         var display = WebGlImageDisplayState.From(EffectiveWindow, Gamma, Invert, Mode, Smooth, Region, ProfileRow);
         if (display == appliedDisplay) return;
         appliedDisplay = display;
-        await instance.InvokeVoidAsync("setDisplay", display.ToJs());
+        await BrowserInterop.InvokeVoidAsync(instance, "setDisplay", display.ToJs());
     }
 
     private async Task LoadAsync()
@@ -184,13 +185,13 @@ public partial class WebGlFloatImageView : IAsyncDisposable
         requestedKey = key;
         if (Source is null)
         {
-            await instance.InvokeVoidAsync("clear");
+            await BrowserInterop.InvokeVoidAsync(instance, "clear");
             Loaded = null;
             automaticWindow = null;
             return;
         }
 
-        var result = await instance.InvokeAsync<WebGlImageLoadResult>("load", WebGlImageDisplayState.SourceToJs(Source));
+        var result = await BrowserInterop.InvokeAsync<WebGlImageLoadResult>(instance, "load", WebGlImageDisplayState.SourceToJs(Source));
         if (disposed || result.Superseded || result.Key != requestedKey) return;
         Loaded = result;
         automaticWindow = result.SuggestedWindow;

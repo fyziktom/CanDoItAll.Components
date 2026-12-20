@@ -1,3 +1,4 @@
+using CanDoItAll.Components.BaseLib;
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -84,7 +85,7 @@ public partial class WebGlImageWindowHistogram : IAsyncDisposable
 
     /// <summary>The values against the window now (null before the histogram runs in the browser).</summary>
     public async ValueTask<WebGlImageWindowStats?> GetStatsAsync() =>
-        instance is null || disposed ? null : await instance.InvokeAsync<WebGlImageWindowStats>("stats");
+        instance is null || disposed ? null : await BrowserInterop.InvokeAsync<WebGlImageWindowStats>(instance, "stats");
 
     protected override void OnParametersSet()
     {
@@ -100,9 +101,9 @@ public partial class WebGlImageWindowHistogram : IAsyncDisposable
         if (disposed) return;
         if (firstRender)
         {
-            module = await JsRuntime.InvokeAsync<IJSObjectReference>("import", WebGlFloatImageView.ModulePath);
+            module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JsRuntime, "import", WebGlFloatImageView.ModulePath);
             reference = DotNetObjectReference.Create(this);
-            instance = await module.InvokeAsync<IJSObjectReference>("createWindowHistogram", svg, reference, new
+            instance = await BrowserInterop.InvokeAsync<IJSObjectReference>(module, "createWindowHistogram", svg, reference, new
             {
                 bins = Bins,
                 label = Label,
@@ -118,7 +119,7 @@ public partial class WebGlImageWindowHistogram : IAsyncDisposable
         if (key != linkedKey)
         {
             linkedKey = key;
-            await instance.InvokeVoidAsync("link", (object)ids);   // one argument, not params
+            await BrowserInterop.InvokeVoidAsync(instance, "link", (object)ids);   // one argument, not params
         }
 
         if (Window != appliedWindow || scaleFitPending)
@@ -126,7 +127,7 @@ public partial class WebGlImageWindowHistogram : IAsyncDisposable
             bool fit = scaleFitPending;
             scaleFitPending = false;
             appliedWindow = Window;
-            await instance.InvokeVoidAsync("setWindow", Window?.Low, Window?.High, fit);
+            await BrowserInterop.InvokeVoidAsync(instance, "setWindow", Window?.Low, Window?.High, fit);
         }
     }
 

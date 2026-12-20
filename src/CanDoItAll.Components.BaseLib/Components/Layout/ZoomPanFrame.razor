@@ -147,7 +147,7 @@
             ZoomPanOptionsSnapshot options = CurrentOptions();
             if (!initialized)
             {
-                var importedModule = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
+                var importedModule = await BrowserInterop.InvokeAsync<IJSObjectReference>(JS, "import", ModulePath);
                 if (disposed)
                 {
                     await DisposeModuleAsync(importedModule);
@@ -155,7 +155,7 @@
                 }
 
                 module = importedModule;
-                await module.InvokeVoidAsync("initialize", viewport, content, ToInteropOptions(options));
+                await BrowserInterop.InvokeVoidAsync(module, "initialize", viewport, content, ToInteropOptions(options));
                 appliedOptions = options;
                 initialized = true;
                 resetRequested = false;
@@ -164,14 +164,14 @@
 
             if (appliedOptions != options)
             {
-                await module!.InvokeVoidAsync("configure", viewport, ToInteropOptions(options));
+                await BrowserInterop.InvokeVoidAsync(module!, "configure", viewport, ToInteropOptions(options));
                 appliedOptions = options;
             }
 
             if (resetRequested)
             {
                 resetRequested = false;
-                await module!.InvokeVoidAsync("reset", viewport);
+                await BrowserInterop.InvokeVoidAsync(module!, "reset", viewport);
             }
         }
         finally
@@ -207,7 +207,7 @@
             }
 
             object?[] invocationArguments = [viewport, .. arguments];
-            await module.InvokeVoidAsync(identifier, invocationArguments);
+            await BrowserInterop.InvokeVoidAsync(module, identifier, invocationArguments);
         }
         finally
         {

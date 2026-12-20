@@ -13,18 +13,18 @@ internal sealed class ContextMenuInterop(IJSRuntime js) : IAsyncDisposable
     private IJSObjectReference? module;
 
     private async ValueTask<IJSObjectReference> GetModuleAsync()
-        => module ??= await js.InvokeAsync<IJSObjectReference>("import", ModulePath);
+        => module ??= await BrowserInterop.InvokeAsync<IJSObjectReference>(js, "import", ModulePath);
 
     public async ValueTask OpenAsync(ElementReference menu, string instanceId, double x, double y)
     {
         var currentModule = await GetModuleAsync();
-        await currentModule.InvokeVoidAsync(OpenMethod, menu, instanceId, x, y);
+        await BrowserInterop.InvokeVoidAsync(currentModule, OpenMethod, menu, instanceId, x, y);
     }
 
     public async ValueTask PositionAsync(ElementReference menu, double x, double y)
     {
         var currentModule = await GetModuleAsync();
-        await currentModule.InvokeVoidAsync(PositionMethod, menu, x, y);
+        await BrowserInterop.InvokeVoidAsync(currentModule, PositionMethod, menu, x, y);
     }
 
     public async ValueTask CloseAsync(string instanceId)

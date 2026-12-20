@@ -7,6 +7,7 @@ using Microsoft.JSInterop;
 
 namespace CanDoItAll.Components.BaseLib.Tests;
 
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
 public sealed class TooltipLifecycleBehaviorTests {
     private static readonly Type InteropType = typeof(Tooltip).Assembly.GetType(
         "CanDoItAll.Components.BaseLib.TooltipInterop",

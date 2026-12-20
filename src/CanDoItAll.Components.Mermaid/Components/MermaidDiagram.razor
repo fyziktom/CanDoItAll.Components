@@ -180,7 +180,7 @@
 
             if (firstRender)
             {
-                var importedModule = await JS.InvokeAsync<IJSObjectReference>(
+                var importedModule = await BrowserInterop.InvokeAsync<IJSObjectReference>(JS,
                     "import",
                     "./_content/CanDoItAll.Components.Mermaid/js/mermaidDiagram.js");
                 if (_disposed)

@@ -45,6 +45,7 @@ public sealed class GanttInteropLifetimeTests {
     private static GanttTask[] Tasks(int count) => Enumerable.Range(1, count)
         .Select(index => new GanttTask(new($"task-{index}"), $"Task {index}", DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch.AddHours(index))).ToArray();
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class ControlledRuntime : IJSRuntime {
         public bool HoldNext { get; set; }
         public int DisplayedTaskCount { get; private set; }

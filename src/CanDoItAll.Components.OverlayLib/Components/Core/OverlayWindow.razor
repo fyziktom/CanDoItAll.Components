@@ -202,7 +202,7 @@
         objectReference ??= DotNetObjectReference.Create(this);
         if (string.IsNullOrWhiteSpace(appliedStateKey))
         {
-            await JsRuntime.InvokeVoidAsync($"{InteropApiRoot}.create", host, objectReference, BuildInteropPayload());
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, $"{InteropApiRoot}.create", host, objectReference, BuildInteropPayload());
             appliedStateKey = pendingStateKey;
             return;
         }
@@ -212,7 +212,7 @@
             return;
         }
 
-        await JsRuntime.InvokeVoidAsync($"{InteropApiRoot}.update", host, BuildInteropPayload());
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, $"{InteropApiRoot}.update", host, BuildInteropPayload());
         appliedStateKey = pendingStateKey;
     }
 

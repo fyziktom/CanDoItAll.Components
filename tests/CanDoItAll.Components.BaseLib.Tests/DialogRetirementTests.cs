@@ -79,6 +79,7 @@ public sealed class DialogRetirementTests {
         Assert.Throws<ObjectDisposedException>(() => module.Callback!.Value);
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class Runtime(ControlledModule module) : IJSRuntime {
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) {
             Assert.Equal("import", identifier);
@@ -88,6 +89,7 @@ public sealed class DialogRetirementTests {
             => InvokeAsync<TValue>(identifier, args);
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class ControlledModule : IJSObjectReference {
         public Exception? CloseFailure { get; set; }
         public Exception? DisposeFailure { get; init; }

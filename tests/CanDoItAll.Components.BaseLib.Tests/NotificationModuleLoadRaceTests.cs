@@ -77,6 +77,7 @@ public sealed class NotificationModuleLoadRaceTests {
         }
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class PendingRuntime : IJSRuntime {
         public TaskCompletionSource<IJSObjectReference> Import { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -89,6 +90,7 @@ public sealed class NotificationModuleLoadRaceTests {
         }
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class Module : IJSObjectReference {
         public int Disposals { get; private set; }
         public int Connects { get; private set; }

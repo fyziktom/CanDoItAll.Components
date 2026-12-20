@@ -1,3 +1,4 @@
+using CanDoItAll.Components.BaseLib;
 using Microsoft.JSInterop;
 
 namespace CanDoItAll.Components.WebGlLib;
@@ -5,33 +6,33 @@ namespace CanDoItAll.Components.WebGlLib;
 public partial class WebGlSceneView
 {
     public Task FitViewAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglScene.fitView", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglScene.fitView", host).AsTask();
 
     public Task FocusObjectAsync(string objectId)
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglScene.focusObject", host, objectId).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglScene.focusObject", host, objectId).AsTask();
 
     public Task ResetCameraAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglScene.resetCamera", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglScene.resetCamera", host).AsTask();
 
     public Task<bool> SetLinkVisibilityAsync(bool isVisible)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.setLinkVisibility", host, isVisible).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.setLinkVisibility", host, isVisible).AsTask();
 
     public Task<string?> CaptureImageAsync()
-        => JsRuntime.InvokeAsync<string?>("CanDoItAll.webglScene.exportImageData", host).AsTask();
+        => BrowserInterop.InvokeAsync<string?>(JsRuntime, "CanDoItAll.webglScene.exportImageData", host).AsTask();
 
     public Task<WebGlSceneProofSnapshot?> GetProofSnapshotAsync()
-        => JsRuntime.InvokeAsync<WebGlSceneProofSnapshot?>("CanDoItAll.webglScene.getProofSnapshot", host).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneProofSnapshot?>(JsRuntime, "CanDoItAll.webglScene.getProofSnapshot", host).AsTask();
 
     public Task<WebGlRuntimeDiagnostics?> GetDiagnosticsAsync()
-        => JsRuntime.InvokeAsync<WebGlRuntimeDiagnostics?>("CanDoItAll.webglScene.getDiagnostics", host).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlRuntimeDiagnostics?>(JsRuntime, "CanDoItAll.webglScene.getDiagnostics", host).AsTask();
 
     public Task<WebGlSceneModel?> ExportSceneAsync()
-        => JsRuntime.InvokeAsync<WebGlSceneModel?>("CanDoItAll.webglScene.exportScene", host).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneModel?>(JsRuntime, "CanDoItAll.webglScene.exportScene", host).AsTask();
 
     public async Task<bool> ImportSceneAsync(WebGlSceneModel sceneModel)
     {
         ArgumentNullException.ThrowIfNull(sceneModel);
-        bool imported = await JsRuntime.InvokeAsync<bool>(
+        bool imported = await BrowserInterop.InvokeAsync<bool>(JsRuntime,
             "CanDoItAll.webglScene.importScene",
             host,
             sceneModel,
@@ -47,7 +48,7 @@ public partial class WebGlSceneView
     public async Task<WebGlSceneCommandResult?> ImportSceneDetailedAsync(WebGlSceneModel sceneModel)
     {
         ArgumentNullException.ThrowIfNull(sceneModel);
-        WebGlSceneCommandResult? result = await JsRuntime.InvokeAsync<WebGlSceneCommandResult?>(
+        WebGlSceneCommandResult? result = await BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime,
             "CanDoItAll.webglScene.importSceneDetailed",
             host,
             sceneModel,
@@ -64,7 +65,7 @@ public partial class WebGlSceneView
     {
         ArgumentNullException.ThrowIfNull(sceneDocument);
         WebGlRuntimeOptions importOptions = sceneDocument.RuntimeOptions ?? Options;
-        bool imported = await JsRuntime.InvokeAsync<bool>(
+        bool imported = await BrowserInterop.InvokeAsync<bool>(JsRuntime,
             "CanDoItAll.webglScene.importScene",
             host,
             sceneDocument.Scene,
@@ -81,7 +82,7 @@ public partial class WebGlSceneView
     {
         ArgumentNullException.ThrowIfNull(sceneDocument);
         WebGlRuntimeOptions importOptions = sceneDocument.RuntimeOptions ?? Options;
-        WebGlSceneCommandResult? result = await JsRuntime.InvokeAsync<WebGlSceneCommandResult?>(
+        WebGlSceneCommandResult? result = await BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime,
             "CanDoItAll.webglScene.importSceneDetailed",
             host,
             sceneDocument.Scene,
@@ -95,13 +96,13 @@ public partial class WebGlSceneView
     }
 
     public Task<bool> ApplyPatchAsync(WebGlScenePatch patch)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.applyPatch", host, patch).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.applyPatch", host, patch).AsTask();
 
     public Task<WebGlSceneCommandResult?> ApplyPatchDetailedAsync(WebGlScenePatch patch)
-        => JsRuntime.InvokeAsync<WebGlSceneCommandResult?>("CanDoItAll.webglScene.applyPatchDetailed", host, patch).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime, "CanDoItAll.webglScene.applyPatchDetailed", host, patch).AsTask();
 
     public Task<WebGlSceneCommandBatchResult?> ApplyCommandBatchAsync(WebGlSceneCommandBatch batch)
-        => JsRuntime.InvokeAsync<WebGlSceneCommandBatchResult?>("CanDoItAll.webglScene.applyCommandBatch", host, batch).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandBatchResult?>(JsRuntime, "CanDoItAll.webglScene.applyCommandBatch", host, batch).AsTask();
 
     public Task<WebGlSceneCommandBatchResult?> ApplyCommandBatchAndWaitAsync(
         WebGlSceneCommandBatch batch,
@@ -110,7 +111,7 @@ public partial class WebGlSceneView
         string reason = "command-batch-settled",
         bool requireRuntimeIdle = true,
         string runtimeIdlePolicyMode = WebGlRuntimeIdlePolicyModes.VisualStrict)
-        => JsRuntime.InvokeAsync<WebGlSceneCommandBatchResult?>(
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandBatchResult?>(JsRuntime,
             "CanDoItAll.webglScene.applyCommandBatchAndWait",
             host,
             batch,
@@ -125,28 +126,28 @@ public partial class WebGlSceneView
             }).AsTask();
 
     public Task<bool> SignalCommandStageEventAsync(string eventId)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.signalCommandStageEvent", host, eventId).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.signalCommandStageEvent", host, eventId).AsTask();
 
     public Task<bool> RequestCommandStageManualStepAsync()
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.requestCommandStageManualStep", host).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.requestCommandStageManualStep", host).AsTask();
 
     public Task<bool> TriggerSelectObjectAsync(string objectId)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.triggerSelectObject", host, objectId).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.triggerSelectObject", host, objectId).AsTask();
 
     public Task<bool> SetObjectTransformAsync(string objectId, WebGlSceneObjectPatch transform)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.setObjectTransform", host, objectId, transform).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.setObjectTransform", host, objectId, transform).AsTask();
 
     public Task<bool> MoveObjectAsync(string objectId, WebGlVector3 position)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.moveObject", host, objectId, position).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.moveObject", host, objectId, position).AsTask();
 
     public Task<bool> EnqueueMotionAsync(WebGlObjectMotionCommand command)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.enqueueMotion", host, command).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.enqueueMotion", host, command).AsTask();
 
     public Task<WebGlSceneCommandResult?> EnqueueMotionDetailedAsync(WebGlObjectMotionCommand command)
-        => JsRuntime.InvokeAsync<WebGlSceneCommandResult?>("CanDoItAll.webglScene.enqueueMotionDetailed", host, command).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime, "CanDoItAll.webglScene.enqueueMotionDetailed", host, command).AsTask();
 
     public Task<WebGlSceneCommandResult?> CancelCommandStagesAsync(string reason = "cancelled")
-        => JsRuntime.InvokeAsync<WebGlSceneCommandResult?>("CanDoItAll.webglScene.cancelCommandStages", host, reason).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime, "CanDoItAll.webglScene.cancelCommandStages", host, reason).AsTask();
 
     public async Task<WebGlSceneCommandResult?> StopRuntimeActivityAsync(
         string reason = "runtime-stop",
@@ -156,7 +157,7 @@ public partial class WebGlSceneView
         bool requireIdle = true,
         string runtimeIdlePolicyMode = WebGlRuntimeIdlePolicyModes.VisualStrict)
     {
-        WebGlSceneCommandResult? result = await JsRuntime.InvokeAsync<WebGlSceneCommandResult?>(
+        WebGlSceneCommandResult? result = await BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime,
             "CanDoItAll.webglScene.stopRuntimeActivity",
             host,
             reason);
@@ -181,7 +182,7 @@ public partial class WebGlSceneView
         int pollIntervalMs = 16,
         string reason = "runtime-idle",
         string policyMode = WebGlRuntimeIdlePolicyModes.AllowFinalRenderDrain)
-        => JsRuntime.InvokeAsync<WebGlRuntimeIdleResult?>(
+        => BrowserInterop.InvokeAsync<WebGlRuntimeIdleResult?>(JsRuntime,
             "CanDoItAll.webglScene.waitForRuntimeIdle",
             host,
             new
@@ -195,21 +196,21 @@ public partial class WebGlSceneView
     public Task<WebGlRuntimeIdleResult?> WaitForRuntimeIdleAsync(WebGlRuntimeIdleOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
-        return JsRuntime.InvokeAsync<WebGlRuntimeIdleResult?>(
+        return BrowserInterop.InvokeAsync<WebGlRuntimeIdleResult?>(JsRuntime,
             "CanDoItAll.webglScene.waitForRuntimeIdle",
             host,
             options).AsTask();
     }
 
     public Task<bool> ClearMotionsAsync(string? objectId = null)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.clearMotions", host, objectId).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.clearMotions", host, objectId).AsTask();
 
     public Task<WebGlSceneCommandResult?> ClearMotionsDetailedAsync(string? objectId = null)
-        => JsRuntime.InvokeAsync<WebGlSceneCommandResult?>("CanDoItAll.webglScene.clearMotionsDetailed", host, objectId).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime, "CanDoItAll.webglScene.clearMotionsDetailed", host, objectId).AsTask();
 
     public Task<bool> CancelMotionAsync(string motionId)
-        => JsRuntime.InvokeAsync<bool>("CanDoItAll.webglScene.cancelMotion", host, motionId).AsTask();
+        => BrowserInterop.InvokeAsync<bool>(JsRuntime, "CanDoItAll.webglScene.cancelMotion", host, motionId).AsTask();
 
     public Task<WebGlSceneCommandResult?> CancelMotionDetailedAsync(string motionId)
-        => JsRuntime.InvokeAsync<WebGlSceneCommandResult?>("CanDoItAll.webglScene.cancelMotionDetailed", host, motionId).AsTask();
+        => BrowserInterop.InvokeAsync<WebGlSceneCommandResult?>(JsRuntime, "CanDoItAll.webglScene.cancelMotionDetailed", host, motionId).AsTask();
 }

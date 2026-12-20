@@ -19,7 +19,7 @@
         moduleLoad ??= LoadAsync();
         var module = await moduleLoad;
         ObjectDisposedException.ThrowIf(disposed, this);
-        var validity = await module.InvokeAsync<NativeFormValidity>("inspect", id, section, panels);
+        var validity = await BrowserInterop.InvokeAsync<NativeFormValidity>(module, "inspect", id, section, panels);
         ObjectDisposedException.ThrowIf(disposed, this);
         return validity;
     }
@@ -31,11 +31,11 @@
         moduleLoad ??= LoadAsync();
         var module = await moduleLoad;
         ObjectDisposedException.ThrowIf(disposed, this);
-        await module.InvokeVoidAsync("focusInvalid", id);
+        await BrowserInterop.InvokeVoidAsync(module, "focusInvalid", id);
     }
 
     private async Task<IJSObjectReference> LoadAsync() {
-        var module = await JS.InvokeAsync<IJSObjectReference>("import",
+        var module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JS, "import",
             "./_content/CanDoItAll.Components.BaseLib/Components/Forms/NativeFormInspector.razor.js");
         if (disposed) {
             await module.DisposeAsync();

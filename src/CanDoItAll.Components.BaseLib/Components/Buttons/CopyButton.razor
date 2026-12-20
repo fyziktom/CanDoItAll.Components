@@ -164,10 +164,10 @@ else
         var jsModule = await EnsureModuleAsync();
         if (Value is not null)
         {
-            return await jsModule.InvokeAsync<string>("copyText", Value);
+            return await BrowserInterop.InvokeAsync<string>(jsModule, "copyText", Value);
         }
 
-        return await jsModule.InvokeAsync<string>(
+        return await BrowserInterop.InvokeAsync<string>(jsModule,
             "copyFromTarget",
             TargetElementId,
             TargetSelector);
@@ -180,7 +180,7 @@ else
             return module;
         }
 
-        module = await JS.InvokeAsync<IJSObjectReference>(
+        module = await BrowserInterop.InvokeAsync<IJSObjectReference>(JS,
             "import",
             "./_content/CanDoItAll.Components.BaseLib/js/copyButton.js");
         return module;

@@ -73,7 +73,7 @@ internal sealed class TooltipInterop : IAsyncDisposable {
             return module;
         }
 
-        var imported = await js.InvokeAsync<IJSObjectReference>("import", ModulePath);
+        var imported = await BrowserInterop.InvokeAsync<IJSObjectReference>(js, "import", ModulePath);
         if (IsDisposalStarted) {
             await DisposeModuleAsync(imported);
             return null;

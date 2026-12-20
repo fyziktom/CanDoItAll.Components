@@ -1,3 +1,4 @@
+@using CanDoItAll.Components.BaseLib
 @namespace CanDoItAll.Components.WebGlLib
 @implements IAsyncDisposable
 @inject IJSRuntime JsRuntime
@@ -57,7 +58,7 @@
         objectReference ??= DotNetObjectReference.Create(this);
         if (string.IsNullOrWhiteSpace(appliedSurfaceKey))
         {
-            var created = await JsRuntime.InvokeAsync<bool>(
+            var created = await BrowserInterop.InvokeAsync<bool>(JsRuntime,
                 "CanDoItAll.webglWorkbench.create",
                 host,
                 objectReference,
@@ -75,7 +76,7 @@
             return;
         }
 
-        var updated = await JsRuntime.InvokeAsync<bool>(
+        var updated = await BrowserInterop.InvokeAsync<bool>(JsRuntime,
             "CanDoItAll.webglWorkbench.update",
             host,
             Surface);
@@ -129,37 +130,37 @@
             : ChromeActionRequested.InvokeAsync(actionId);
 
     public Task FitViewToSceneAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.fitView", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.fitView", host).AsTask();
 
     public Task FocusNodeAsync(string nodeId)
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.focusNode", host, nodeId).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.focusNode", host, nodeId).AsTask();
 
     public Task<string?> CaptureImageAsync()
-        => JsRuntime.InvokeAsync<string?>("CanDoItAll.webglWorkbench.exportImageData", host).AsTask();
+        => BrowserInterop.InvokeAsync<string?>(JsRuntime, "CanDoItAll.webglWorkbench.exportImageData", host).AsTask();
 
     public Task<int> CaptureImageLengthAsync()
-        => JsRuntime.InvokeAsync<int>("CanDoItAll.webglWorkbench.exportImageLength", host).AsTask();
+        => BrowserInterop.InvokeAsync<int>(JsRuntime, "CanDoItAll.webglWorkbench.exportImageLength", host).AsTask();
 
     public Task OrbitAsync(double deltaAzimuth, double deltaPolar)
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.orbitView", host, deltaAzimuth, deltaPolar).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.orbitView", host, deltaAzimuth, deltaPolar).AsTask();
 
     public Task PanAsync(double deltaX, double deltaY)
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.panView", host, deltaX, deltaY).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.panView", host, deltaX, deltaY).AsTask();
 
     public Task ZoomAsync(double factor)
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.zoomView", host, factor).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.zoomView", host, factor).AsTask();
 
     public Task TriggerPrimaryClickAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.triggerPrimaryClick", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.triggerPrimaryClick", host).AsTask();
 
     public Task TriggerDoubleClickAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.triggerDoubleClick", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.triggerDoubleClick", host).AsTask();
 
     public Task TriggerContextMenuAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.triggerContextMenu", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.triggerContextMenu", host).AsTask();
 
     public Task ResetCameraAsync()
-        => JsRuntime.InvokeVoidAsync("CanDoItAll.webglWorkbench.resetView", host).AsTask();
+        => BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.webglWorkbench.resetView", host).AsTask();
 
     public async ValueTask DisposeAsync()
     {

@@ -104,6 +104,7 @@ public sealed class GanttDragSourceLifetimeTests {
         Assert.Equal(1, registration.ProxyDisposals);
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class ControlledRuntime : IJSRuntime {
         public bool HoldRegistration { get; set; }
         public List<Registration> Registrations { get; } = [];
@@ -129,6 +130,7 @@ public sealed class GanttDragSourceLifetimeTests {
         }
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class Registration(string payload) : IJSObjectReference {
         public string Payload { get; } = payload;
         public bool HoldCleanup { get; set; }

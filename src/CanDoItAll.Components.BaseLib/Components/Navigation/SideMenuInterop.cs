@@ -24,7 +24,7 @@ internal sealed class SideMenuInterop(IJSRuntime js) : IAsyncDisposable
         bool readStoredExpanded)
     {
         var currentModule = await GetModuleAsync();
-        return await currentModule.InvokeAsync<SideMenuInteropInitialization>(
+        return await BrowserInterop.InvokeAsync<SideMenuInteropInitialization>(currentModule,
             InitializeMethod,
             instanceId,
             root,
@@ -39,20 +39,20 @@ internal sealed class SideMenuInterop(IJSRuntime js) : IAsyncDisposable
     {
         if (module is not null)
         {
-            await module.InvokeVoidAsync(RefreshMethod, instanceId);
+            await BrowserInterop.InvokeVoidAsync(module, RefreshMethod, instanceId);
         }
     }
 
     public async ValueTask SaveExpandedAsync(string storageKey, bool isExpanded)
     {
         var currentModule = await GetModuleAsync();
-        await currentModule.InvokeVoidAsync(SaveExpandedMethod, storageKey, isExpanded);
+        await BrowserInterop.InvokeVoidAsync(currentModule, SaveExpandedMethod, storageKey, isExpanded);
     }
 
     public async ValueTask PositionPanelAsync(ElementReference panel)
     {
         var currentModule = await GetModuleAsync();
-        await currentModule.InvokeVoidAsync(PositionPanelMethod, panel);
+        await BrowserInterop.InvokeVoidAsync(currentModule, PositionPanelMethod, panel);
     }
 
     public async ValueTask DisposeInstanceAsync(string instanceId)
@@ -70,7 +70,7 @@ internal sealed class SideMenuInterop(IJSRuntime js) : IAsyncDisposable
     }
 
     private async ValueTask<IJSObjectReference> GetModuleAsync()
-        => module ??= await js.InvokeAsync<IJSObjectReference>("import", ModulePath);
+        => module ??= await BrowserInterop.InvokeAsync<IJSObjectReference>(js, "import", ModulePath);
 
     public async ValueTask DisposeAsync()
     {

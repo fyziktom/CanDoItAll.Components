@@ -147,6 +147,7 @@ public sealed class GanttCleanupTests {
         }
     }
 
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "BL0016", Justification = "In-memory JS test double. Calls simulate browser completion and must propagate failures to the test.")]
     private sealed class ControlledRuntime : IJSRuntime {
         public bool HoldNext { get; set; }
         public HashSet<string> Resources { get; } = [];

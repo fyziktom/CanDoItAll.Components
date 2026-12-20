@@ -700,14 +700,14 @@
         await InvokeAsync(StateHasChanged);
         if (sceneHost.IsInitialized)
         {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.setMaximized", host, isMaximized);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.setMaximized", host, isMaximized);
         }
 
         await PublishUiStateAsync();
         await Task.Yield();
         if (sceneHost.IsInitialized)
         {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.resize", host);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.resize", host);
         }
     }
 
@@ -718,7 +718,7 @@
             return;
         }
 
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.fitView", host);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.fitView", host);
     }
 
     public Task FitViewToSceneAsync()
@@ -736,7 +736,7 @@
             return;
         }
 
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.focusNode", host, targetNodeId);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.focusNode", host, targetNodeId);
     }
 
     private Task ZoomInAsync() => SetZoomPercentAsync(Math.Min(MaxZoomPercent, zoomPercent + 10));
@@ -762,7 +762,7 @@
         zoomPercent = Math.Clamp(value, MinZoomPercent, MaxZoomPercent);
         if (sceneHost.IsInitialized)
         {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.setZoomPercent", host, zoomPercent);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.setZoomPercent", host, zoomPercent);
         }
     }
 
@@ -781,7 +781,7 @@
         menuScalePercent = Math.Clamp(value, 80, 140);
         if (sceneHost.IsInitialized)
         {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.setMenuScalePercent", host, menuScalePercent);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.setMenuScalePercent", host, menuScalePercent);
         }
     }
 
@@ -792,7 +792,7 @@
             return;
         }
 
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.openQuickCreateMenu", host, quickCreateButton);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.openQuickCreateMenu", host, quickCreateButton);
     }
 
     private async Task ToggleMinimapAsync()
@@ -802,7 +802,7 @@
             return;
         }
 
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.toggleMinimap", host);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.toggleMinimap", host);
     }
 
     private bool CanOpenNodeToolbar
@@ -810,7 +810,7 @@
 
     private async Task ToggleNodeToolbarAsync() {
         if (sceneHost.IsInitialized && CanOpenNodeToolbar) {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.toggleNodeToolbar", host);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.toggleNodeToolbar", host);
         }
     }
 
@@ -821,13 +821,13 @@
             return;
         }
 
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.toggleDiagnostics", host);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.toggleDiagnostics", host);
     }
 
     private async Task PublishUiStateAsync()
     {
         var json = sceneHost.IsInitialized
-            ? await JsRuntime.InvokeAsync<string>("CanDoItAll.canvasWorkbench.getState", host)
+            ? await BrowserInterop.InvokeAsync<string>(JsRuntime, "CanDoItAll.canvasWorkbench.getState", host)
             : Surface.UiState.ToJson();
 
         var state = CanvasWorkbenchUiState.Parse(json);
@@ -988,20 +988,20 @@
 
     public async Task AcknowledgeComposerAsync(CanvasWorkbenchComposerResult result) {
         if (sceneHost.IsInitialized) {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.acknowledgeComposer", host, result);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.acknowledgeComposer", host, result);
         }
     }
 
     public async Task<CanvasWorkbenchComposerCloseRequest?> ReadComposerCloseRequestAsync() => sceneHost.IsInitialized
-        ? await JsRuntime.InvokeAsync<CanvasWorkbenchComposerCloseRequest?>("CanDoItAll.canvasWorkbench.readComposerCloseRequest", host)
+        ? await BrowserInterop.InvokeAsync<CanvasWorkbenchComposerCloseRequest?>(JsRuntime, "CanDoItAll.canvasWorkbench.readComposerCloseRequest", host)
         : null;
 
     public async Task<CanvasWorkbenchComposerDraft?> ReadComposerDraftAsync() => sceneHost.IsInitialized
-        ? await JsRuntime.InvokeAsync<CanvasWorkbenchComposerDraft?>("CanDoItAll.canvasWorkbench.readComposerDraft", host)
+        ? await BrowserInterop.InvokeAsync<CanvasWorkbenchComposerDraft?>(JsRuntime, "CanDoItAll.canvasWorkbench.readComposerDraft", host)
         : null;
 
     public async Task<CanvasWorkbenchComposerApplyResult> ApplyComposerDraftAsync(CanvasWorkbenchComposerApplyRequest request) => sceneHost.IsInitialized
-        ? await JsRuntime.InvokeAsync<CanvasWorkbenchComposerApplyResult>("CanDoItAll.canvasWorkbench.applyComposerDraft", host, request)
+        ? await BrowserInterop.InvokeAsync<CanvasWorkbenchComposerApplyResult>(JsRuntime, "CanDoItAll.canvasWorkbench.applyComposerDraft", host, request)
         : new(CanvasWorkbenchComposerApplyStatus.Retired, 0);
 
     public async Task OpenCreateDialogAsync(CanvasWorkbenchAction action, CanvasWorkbenchCreateActionRequest request)
@@ -1017,7 +1017,7 @@
 
         if (action.RequiresInput)
         {
-            await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.openCreateComposer", host, action, request);
+            await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.openCreateComposer", host, action, request);
             return;
         }
 
@@ -1034,7 +1034,7 @@
         var resolvedPrimaryNodeId = string.IsNullOrWhiteSpace(primaryNodeId)
             ? nodeIds[0]
             : primaryNodeId;
-        await JsRuntime.InvokeVoidAsync("CanDoItAll.canvasWorkbench.selectNodes", host, nodeIds, resolvedPrimaryNodeId);
+        await BrowserInterop.InvokeVoidAsync(JsRuntime, "CanDoItAll.canvasWorkbench.selectNodes", host, nodeIds, resolvedPrimaryNodeId);
     }
 
     public async Task<IReadOnlyList<string>> GetSelectedNodeIdsAsync()
@@ -1044,7 +1044,7 @@
             return Surface.UiState.SelectedNodeIds;
         }
 
-        var stateJson = await JsRuntime.InvokeAsync<string>("CanDoItAll.canvasWorkbench.getState", host);
+        var stateJson = await BrowserInterop.InvokeAsync<string>(JsRuntime, "CanDoItAll.canvasWorkbench.getState", host);
         return CanvasWorkbenchUiState.Parse(stateJson).SelectedNodeIds;
     }
 
@@ -1055,7 +1055,7 @@
             return Surface.UiState.ToJson();
         }
 
-        return await JsRuntime.InvokeAsync<string>("CanDoItAll.canvasWorkbench.getState", host);
+        return await BrowserInterop.InvokeAsync<string>(JsRuntime, "CanDoItAll.canvasWorkbench.getState", host);
     }
 
     public async Task<string?> CaptureImageAsync()
@@ -1065,7 +1065,7 @@
             return null;
         }
 
-        return await JsRuntime.InvokeAsync<string?>("CanDoItAll.canvasWorkbench.exportImageData", host);
+        return await BrowserInterop.InvokeAsync<string?>(JsRuntime, "CanDoItAll.canvasWorkbench.exportImageData", host);
     }
 
     public async ValueTask DisposeAsync()
