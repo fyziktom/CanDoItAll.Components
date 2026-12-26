@@ -4,6 +4,18 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 ## [Unreleased] — 2.0.1
 
+### Charts
+
+#### Public interface
+
+- Changed the Blazor-ApexCharts dependency to 8.1.0. Update any direct pins to 8.1.0 or later.
+
+### BaseLib and Gantt
+
+#### Internal
+
+- Changed the test dependencies to bUnit 2.16.3 and AngleSharp 1.11.4. No application changes are required.
+
 ### All packages
 
 #### Public interface
