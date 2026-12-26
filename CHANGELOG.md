@@ -10,6 +10,10 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 - Changed the Blazor-ApexCharts dependency to 8.1.0. Update any direct pins to 8.1.0 or later.
 
+#### Internal
+
+- Updated the Charts project checksum for the new dependency. The public component API is unchanged.
+
 ### BaseLib and Gantt
 
 #### Internal
