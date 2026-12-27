@@ -49,6 +49,20 @@ src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.ra
 src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:145: public Task NotifyWindowInput(double low, double high) => WindowInput.InvokeAsync(new WebGlImageWindow(low, high));
 src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:149: public Task NotifyStats(WebGlImageWindowStats stats) => StatsChanged.InvokeAsync(stats);
 src/CanDoItAll.Components.WebGlLib/Components/Image/WebGlImageWindowHistogram.razor.cs:151: public async ValueTask DisposeAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:8: public partial class WebGlSceneView {
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:16: public WebGlSceneBindings? Bindings { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:19: public EventCallback<WebGlBindingEventArgs> BindingChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:22: public EventCallback<WebGlControlEventArgs> ControlChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:25: public EventCallback<WebGlPointerEventArgs> PointerChanged { get; set; }
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:28: public Task OnBindingChanged(WebGlBindingEventArgs args) => BindingChanged.InvokeAsync(args);
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:31: public Task OnControlChanged(WebGlControlEventArgs args) => ControlChanged.InvokeAsync(args);
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:34: public Task OnPointerChanged(WebGlPointerEventArgs args) => PointerChanged.InvokeAsync(args);
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:78: public Task<WebGlModelInfo?> GetModelInfoAsync(string objectId, CancellationToken cancellationToken = default) {
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:84: public Task<WebGlHit?> HitTestAsync(double xCss, double yCss, CancellationToken cancellationToken = default) {
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:91: public Task<WebGlBindingDiagnostics?> GetBindingDiagnosticsAsync(CancellationToken cancellationToken = default)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:95: public Task<WebGlBindingResult?> ApplyBindingBatchAsync(WebGlBindingBatch batch, CancellationToken cancellationToken = default) {
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:101: public Task<WebGlBindingResult?> AcknowledgeControlAsync(
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Bindings.cs:108: public async Task<WebGlBindingResult?> WriteSurfaceAsync(
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.CommandResults.cs:5: public partial class WebGlSceneView
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:6: public partial class WebGlSceneView
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.Interop.cs:8: public Task FitViewAsync()
@@ -95,16 +109,16 @@ src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:50: pub
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:53: public EventCallback<WebGlSceneCommandResult> MotionCompleted { get; set; }
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:56: public EventCallback<WebGlSceneCommandResult> CommandCompleted { get; set; }
 src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:59: public EventCallback<WebGlSceneCommandResult> CommandFailed { get; set; }
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:127: public Task OnSceneSelectionChanged(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:134: public Task OnSceneHoverChanged(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:141: public Task OnObjectsMoved(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:148: public Task OnSceneStateChanged(string stateJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:152: public Task OnRuntimeReady(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:159: public Task OnRuntimeError(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:166: public Task OnMotionCompleted(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:173: public Task OnCommandCompleted(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:180: public Task OnCommandFailed(string eventJson)
-src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:186: public async ValueTask DisposeAsync()
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:130: public Task OnSceneSelectionChanged(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:137: public Task OnSceneHoverChanged(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:144: public Task OnObjectsMoved(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:151: public Task OnSceneStateChanged(string stateJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:155: public Task OnRuntimeReady(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:162: public Task OnRuntimeError(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:169: public Task OnMotionCompleted(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:176: public Task OnCommandCompleted(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:183: public Task OnCommandFailed(string eventJson)
+src/CanDoItAll.Components.WebGlLib/Components/Scene/WebGlSceneView.razor:189: public async ValueTask DisposeAsync()
 src/CanDoItAll.Components.WebGlLib/Components/Shared/Assets/WebGlLibBodyAssets.razor:24: public bool IncludeRuntimeAssets { get; set; } = true;
 src/CanDoItAll.Components.WebGlLib/Components/Shared/Assets/WebGlLibBodyAssets.razor:27: public bool? IncludeWorkbenchRuntimeAssets { get; set; }
 src/CanDoItAll.Components.WebGlLib/Components/Shared/Assets/WebGlLibBodyAssets.razor:30: public bool IncludeSceneRuntimeAssets { get; set; }
@@ -301,6 +315,83 @@ src/CanDoItAll.Components.WebGlLib/WebGl/Assets/WebGlModelImportOptions.cs:50: p
 src/CanDoItAll.Components.WebGlLib/WebGl/Assets/WebGlModelImportOptions.cs:52: public Dictionary<string, string> Metadata { get; set; } = [];
 src/CanDoItAll.Components.WebGlLib/WebGl/Assets/WebGlModelImportOptions.cs:55: public sealed class WebGlModelImportRecipeResolver
 src/CanDoItAll.Components.WebGlLib/WebGl/Assets/WebGlModelImportOptions.cs:57: public WebGlModelImportOptions Resolve(WebGlAssetCatalog catalog, WebGlAssetDefinition asset, WebGlAssetVariant? variant = null)
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:7: public enum WebGlControlKind {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:19: public enum WebGlPreviewKind {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:26: public enum WebGlControlInput {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:32: public enum WebGlControlPhase {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:40: public enum WebGlControlButton {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:46: public sealed record WebGlControlValue(bool? Active = null, double? Scalar = null, WebGlVector2? Point = null);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:48: public sealed record WebGlControlPreview(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:56: public sealed record WebGlControl(string Id, WebGlNodeRef Target, WebGlControlKind Kind) {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:57: public WebGlControlValue? Value { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:58: public WebGlControlPreview? Preview { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:59: public WebGlVector3 Axis { get; init; } = Kind == WebGlControlKind.LinearSlider ? new(1, 0, 0) : new(0, 0, 1);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:60: public WebGlVector3 Pivot { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:61: public double Minimum { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:62: public double Maximum { get; init; } = 1;
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:63: public double Gain { get; init; } = 1;
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:64: public double? Step { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:65: public int? Count { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:66: public bool Wrap { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:67: public bool Reverse { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:68: public bool Spring { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:69: public double Neutral { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:70: public bool CancelOutside { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:71: public bool Disabled { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:72: public bool LocalOnly { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:73: public WebGlControlButton Button { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:74: public ElementReference? KeyboardElement { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:75: public int ChangesPerSecond { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:76: public int AcknowledgementTimeoutMs { get; init; } = 3_000;
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:79: public sealed record WebGlControlEventArgs(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlControl.cs:90: public sealed record WebGlControlAcknowledgement(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:6: public enum WebGlNodeSpace {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:13: public enum WebGlNodeReset {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:29: public sealed record WebGlNodeMaterial(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:37: public sealed record WebGlNodeChange(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:48: public sealed record WebGlNodePose(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:53: public sealed record WebGlAttachment(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:61: public enum WebGlClipAction {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlNodeChange.cs:70: public sealed record WebGlClipCommand(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlPointerEventArgs.cs:6: public enum WebGlPointerPhase {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlPointerEventArgs.cs:15: public sealed record WebGlPointerEventArgs(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:5: public sealed record WebGlSceneBindings(long Revision) {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:6: public IReadOnlyList<WebGlPickBinding> Picks { get; init; } = [];
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:7: public IReadOnlyList<WebGlNodeChange> Nodes { get; init; } = [];
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:8: public IReadOnlyList<WebGlAttachment> Attachments { get; init; } = [];
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:9: public IReadOnlyList<WebGlControl> Controls { get; init; } = [];
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:10: public IReadOnlyList<WebGlSurfaceBinding> Surfaces { get; init; } = [];
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:11: public WebGlInspectionLimits? Inspection { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:12: public bool NotifyNodeHover { get; init; }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:15: public sealed record WebGlInspectionLimits(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:19: public readonly record struct WebGlQuaternion(double X, double Y, double Z, double W);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:20: public readonly record struct WebGlVector2(double X, double Y);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:21: public sealed record WebGlNodeRef(string ObjectId, int? Index = null, string? Path = null, string? Name = null, bool Root = false);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:22: public sealed record WebGlMaterialRef(WebGlNodeRef Node, int Primitive = 0, int Slot = 0);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:23: public sealed record WebGlBindingIdentity(string Epoch, long Revision, long Generation, long Sequence);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:26: public enum WebGlBindingEventKind { Ready, Invalidated, Failed, ClipFinished, Surface, Applied, Presented, ReplayRequired }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:28: public sealed record WebGlBindingEventArgs(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:31: public sealed record WebGlBindingOperation(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:34: public sealed record WebGlBindingBatch(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:38: public sealed record WebGlBindingOperationResult(int Index, string Code, string? Target);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:40: public sealed record WebGlBindingResult(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:44: public sealed record WebGlBindingDiagnostics(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:49: public sealed record WebGlModelInfo(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:53: public sealed record WebGlModelNode(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:57: public sealed record WebGlModelClip(int Index, string? Name, double Duration, IReadOnlyList<WebGlClipChannel> Channels);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:58: public sealed record WebGlClipChannel(int Index, string Property);
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:61: public enum WebGlPickPolicy { BoundingBox, None, Mesh, NamedNodes, CustomColliders }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:64: public enum WebGlColliderShape { Box, Sphere, Mesh }
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:66: public sealed record WebGlCollider(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:70: public sealed record WebGlPickBinding(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSceneBindings.cs:74: public sealed record WebGlHit(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:7: public enum WebGlSurfaceSource {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:16: public enum WebGlSurfaceChannel {
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:21: public sealed record WebGlSurfaceDestination(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:25: public sealed record WebGlSurfaceBinding(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:34: public sealed record WebGlSurfaceFrame(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:42: public sealed record WebGlSurfaceStatus(
+src/CanDoItAll.Components.WebGlLib/WebGl/Bindings/WebGlSurfaceBinding.cs:54: public sealed record WebGlSurfaceDiagnostics(
 src/CanDoItAll.Components.WebGlLib/WebGl/Image/WebGlImageDisplayMode.cs:4: public enum WebGlImageDisplayMode
 src/CanDoItAll.Components.WebGlLib/WebGl/Image/WebGlImageDisplayState.cs:10: public static WebGlImageDisplayState From(
 src/CanDoItAll.Components.WebGlLib/WebGl/Image/WebGlImageDisplayState.cs:16: public object ToJs() => new

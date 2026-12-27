@@ -29,6 +29,9 @@ export function cancelCommandStages(state, reason = "cancelled") {
 export function stopRuntimeActivity(state, reason = "runtime-stop") {
     const normalizedReason = normalizeReason(reason);
     const result = createCommandResult(state, "runtime-stop", normalizedReason);
+    const repaint = state.bindings && (state.bindings.stats().activeClips ||
+        state.bindings.input?.active || state.bindings.input?.pending.size);
+    state.bindings?.stop("Stop");
     state.runtimeStopGeneration = (state.runtimeStopGeneration || 0) + 1;
     const activeMotionCountBefore = state.motions?.size || 0;
     const queuedMotionCountBefore = countQueuedMotions(state);
@@ -81,6 +84,7 @@ export function stopRuntimeActivity(state, reason = "runtime-stop") {
     state.renderRequested = false;
     state.renderReason = "";
     state.renderScheduler?.cancel?.();
+    if (repaint && state.options.renderMode !== "continuous") state.scheduleRender("bindings-stop");
     return completeCommandResult(state, result);
 }
 

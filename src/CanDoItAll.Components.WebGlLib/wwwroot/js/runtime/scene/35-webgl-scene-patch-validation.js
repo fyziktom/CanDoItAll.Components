@@ -38,6 +38,9 @@ export function validatePatchForApply(state, normalized) {
             continue;
         }
 
+        if (state.bindings?.attached(objectPatch.objectId) && (objectPatch.position || objectPatch.rotation || objectPatch.scale)) {
+            errors.push("Attached objects require an explicit detach before changing their transform.");
+        }
         if (!availableObjectIds.has(objectPatch.objectId)) {
             errors.push(`Object patch target '${objectPatch.objectId}' was not found.`);
         }

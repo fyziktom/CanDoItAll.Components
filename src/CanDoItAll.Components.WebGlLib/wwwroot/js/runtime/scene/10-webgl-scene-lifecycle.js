@@ -1,3 +1,6 @@
+import { addLights } from "./49-webgl-scene-lighting.js";
+import { releaseBindings } from "./45-webgl-scene-bindings.js";
+import { validateInspection } from "./48-webgl-scene-inspection.js";
 import {
     THREE,
     buildDiagnosticsSnapshot,
@@ -70,6 +73,7 @@ export function createState(host, dotNetRef, scene, options) {
     addLights(threeScene, environment);
 
     const state = buildState(host, dotNetRef, sceneModel, runtimeOptions, shell, threeScene, renderer, camera, controls, viewport);
+    state.applyInspectionCamera = camera => applyCameraState(state, camera);
     state.scheduleRender = () => {};
     state.notifyRuntimeError = (message, error) => notifyRuntimeError(state, message, error);
     state.focusObject = objectId => {
@@ -93,6 +97,7 @@ export function createState(host, dotNetRef, scene, options) {
 }
 
 export function updateState(state, scene, options) {
+    validateInspection(scene?.camera, state.bindings?.desired?.inspection);
     cancelCommandStageRunner(state, "scene-update");
     state.sceneModel = normalizeScene(scene);
     state.options = normalizeOptions(options);
@@ -182,6 +187,7 @@ export function dispose(state) {
     }
 
     state.disposed = true;
+    releaseBindings(state);
     if (state.animationHandle) {
         cancelAnimationFrame(state.animationHandle);
     }
@@ -205,20 +211,12 @@ export function dispose(state) {
         disposeSceneObjectTree(decoration, state.diagnostics);
     }
 
+    const context = state.renderer.getContext();
     state.renderer.dispose();
+    if (!context.isContextLost()) context.getExtension("WEBGL_lose_context")?.loseContext();
     state.diagnostics.disposeCount += 1;
     state.host.replaceChildren();
     delete state.host.__webglSceneState;
-}
-
-function addLights(scene, environment) {
-    scene.add(new THREE.AmbientLight("#f8fafc", environment.ambientLightIntensity || 0.62));
-    scene.add(new THREE.HemisphereLight("#dbeafe", "#111827", 0.9));
-    const directional = new THREE.DirectionalLight("#ffffff", environment.directionalLightIntensity || 1.2);
-    directional.position.set(22, 38, 18);
-    const rim = new THREE.DirectionalLight("#38bdf8", 0.32);
-    rim.position.set(-18, 18, -24);
-    scene.add(directional, rim);
 }
 
 function buildState(host, dotNetRef, sceneModel, options, shell, scene, renderer, camera, controls, viewport) {

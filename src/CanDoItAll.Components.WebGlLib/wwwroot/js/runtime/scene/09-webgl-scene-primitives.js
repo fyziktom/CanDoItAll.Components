@@ -1,6 +1,6 @@
+import { createMaterial } from "./49-webgl-scene-lighting.js";
 import {
     THREE,
-    createMaterial,
     primitiveKinds,
     resolveObjectSize,
     resolveString

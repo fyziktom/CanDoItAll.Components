@@ -1,0 +1,69 @@
+@namespace CanDoItAll.Components.WebGlSandbox.Components.Pages
+@page "/bindings"
+@implements IAsyncDisposable
+@inject Microsoft.JSInterop.IJSRuntime JS
+
+<PageTitle>Scene bindings</PageTitle>
+<div class="webgl-page">
+    <PageScaffold MaxWidthClass="max-w-full">
+        <Header>
+            <PageHeader Eyebrow="WebGL" Title="Scene bindings"
+                        Description="Compare two instances of the same assembly. Drag the left shapes or focus a control and use the keyboard." />
+        </Header>
+        <ChildContent>
+            <section class="binding-board">
+                <div>
+                    <div class="binding-stage">
+                        @if (bindings is not null && !unavailable) {
+                            <WebGlSceneView @ref="view" Scene="scene" Options="options" Bindings="bindings"
+                                BindingChanged="Binding" ControlChanged="Control" PointerChanged="Pointer"
+                                RuntimeError="OnError" AriaLabel="Two assemblies and an insert" />
+                        }
+                    </div>
+                    <div class="binding-actions">
+                        <Button Size="ButtonSize.Small" Text="Rotate and tint" Click="ChangePose" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="Attach" Click="Attach" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="Detach" Click="Detach" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="Play clip" Click="Play" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="Inspect" Click="Focus" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="Reset camera" Click="ResetCamera" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="Invalid node" Click="Invalid" Disabled="@(!ready)" />
+                        <Button Size="ButtonSize.Small" Text="@(enabled ? "Clear bindings" : "Enable bindings")" Click="Toggle" />
+                    </div>
+                </div>
+                <aside>
+                    <output aria-live="polite" id="binding-status" data-control-changes="@controlChanges"
+                            data-pointer-moves="@pointerMoves" data-ready="@ready.ToString().ToLowerInvariant()">@status</output>
+                    <p>Use Space or Enter for buttons and arrow keys for values.</p>
+                    <div class="binding-controls">
+                        @foreach (var kind in kinds) {
+                            <button @ref="buttons[(int)kind]" type="button" disabled="@(!enabled || (!ready && !unavailable))"
+                                    data-control="@kind" aria-valuetext="@Value(kind)" aria-label="@($"{kind} {Value(kind)}")"
+                                    @onclick="() => ActivateFallback(kind)">
+                                @kind <strong>@Value(kind)</strong>
+                            </button>
+                        }
+                    </div>
+                    <div class="binding-actions">
+                        <label><input id="delay" type="checkbox" @bind="delay" /> Delay 200 ms</label>
+                        <label><input id="reject" type="checkbox" @bind="reject" /> Reject</label>
+                    </div>
+                    <h2>Tile source</h2>
+                    <div class="binding-actions">
+                        @foreach (var type in Enum.GetValues<WebGlSurfaceSource>()) {
+                            <Button Size="ButtonSize.Small" Text="@type.ToString()" Click="() => Switch(type)" Disabled="@(!ready)" />
+                        }
+                        <canvas @ref="canvas" width="16" height="16" hidden></canvas>
+                        <video @ref="video" muted playsinline hidden></video>
+                    </div>
+                    <h2>Recent events</h2>
+                    <ol class="binding-events">
+                        @foreach (var item in events) {
+                            <li data-event="@item.Name" data-gesture="@item.Gesture">@item.Name @item.Detail</li>
+                        }
+                    </ol>
+                </aside>
+            </section>
+        </ChildContent>
+    </PageScaffold>
+</div>

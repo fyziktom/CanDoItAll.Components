@@ -24,8 +24,10 @@ export function getOrLoadTemplate(state, key, loader) {
     cache.missCount += 1;
     const promise = loader()
         .catch(error => {
-            cache.entries.delete(key);
-            syncAssetCacheDiagnostics(state);
+            if (cache.entries.get(key) === promise) {
+                cache.entries.delete(key);
+                syncAssetCacheDiagnostics(state);
+            }
             throw error;
         });
     cache.entries.set(key, promise);

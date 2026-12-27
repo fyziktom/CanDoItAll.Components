@@ -1,3 +1,4 @@
+import { buildObjectBounds, setInspection, visualBounds } from "./48-webgl-scene-inspection.js";
 import { OrbitControls } from "../../../vendor/OrbitControls.js";
 import {
     THREE,
@@ -63,7 +64,9 @@ export function createControls(camera, domElement, keyTarget, sceneModel) {
 
 export function syncViewport(state, force = false) {
     const viewport = resolveViewport(state.host);
-    const changed = force ||
+    const rect = state.bindings && state.camera.isPerspectiveCamera && state.renderer.domElement.getBoundingClientRect();
+    const aspect = rect?.width && rect.height ? rect.width / rect.height : viewport.width / viewport.height;
+    const changed = force || (state.camera.isPerspectiveCamera && state.camera.aspect !== aspect) ||
         viewport.width !== state.viewport.width ||
         viewport.height !== state.viewport.height;
     if (!changed) {
@@ -72,7 +75,7 @@ export function syncViewport(state, force = false) {
 
     state.viewport = viewport;
     if (state.camera.isPerspectiveCamera) {
-        state.camera.aspect = viewport.width / Math.max(viewport.height, 1);
+        state.camera.aspect = aspect;
     } else {
         state.camera.left = -viewport.width / 2;
         state.camera.right = viewport.width / 2;
@@ -86,10 +89,23 @@ export function syncViewport(state, force = false) {
 }
 
 export function applyCameraState(state, cameraState = state.sceneModel.camera || {}) {
+    const limits = state.bindings?.desired?.inspection;
+    const ortho = cameraState.projectionMode === projectionModes.orthographic;
+    if (ortho !== !!state.camera.isOrthographicCamera) {
+        cameraState = { ...cameraState };
+        state.scene.remove(state.camera);
+        state.camera = createCamera({ camera: cameraState }, state.viewport);
+        state.scene.add(state.camera);
+        state.controls.object = state.camera;
+        if (limits) setInspection(state, limits);
+    }
+    if (ortho && limits) {
+        state.camera.zoom = clamp(resolveFiniteNumber(cameraState.zoom, 1), limits.minZoom, limits.maxZoom);
+    }
     const target = toThreeVector(cameraState.target, { x: 0, y: 0, z: 0 });
-    const distance = clamp(resolveFiniteNumber(cameraState.distance, 32), 4, 160);
+    const distance = clamp(resolveFiniteNumber(cameraState.distance, 32), limits?.minDistance ?? 4, limits?.maxDistance ?? 160);
     const azimuth = resolveFiniteNumber(cameraState.azimuth, -0.78);
-    const polar = clamp(resolveFiniteNumber(cameraState.polar, 1.02), 0.22, Math.PI / 2.08);
+    const polar = clamp(resolveFiniteNumber(cameraState.polar, 1.02), limits?.minPolarAngle ?? 0.22, limits?.maxPolarAngle ?? Math.PI / 2.08);
     const offset = new THREE.Vector3().setFromSpherical(new THREE.Spherical(distance, polar, azimuth));
 
     state.controls.target.copy(target);
@@ -110,9 +126,14 @@ export function updateCameraModel(state) {
         y: round(target.y),
         z: round(target.z)
     };
-    camera.distance = round(spherical.radius);
+    if (state.bindings?.desired?.inspection) {
+        camera.zoom = state.camera.zoom;
+        camera.distance = spherical.radius;
+    } else {
+        camera.distance = round(spherical.radius);
+    }
     camera.azimuth = round(spherical.theta, 4);
-    camera.polar = round(spherical.phi, 4);
+    camera.polar = state.bindings?.desired?.inspection ? spherical.phi : round(spherical.phi, 4);
     camera.projectionMode = state.camera.isOrthographicCamera
         ? projectionModes.orthographic
         : projectionModes.perspective;
@@ -126,7 +147,8 @@ export function fitView(state) {
 
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
-    const radius = Math.max(size.x, size.y, size.z, 4);
+    const limits = state.bindings?.desired?.inspection;
+    const radius = Math.max(size.x, size.y, size.z, limits ? 0.001 : 4);
     state.sceneModel.camera = {
         ...(state.sceneModel.camera || {}),
         target: {
@@ -134,7 +156,8 @@ export function fitView(state) {
             y: round(center.y),
             z: round(center.z)
         },
-        distance: clamp(radius * 1.58, 12, 120),
+        distance: limits ? radius * 1.58 : clamp(radius * 1.58, 12, 120),
+        ...(limits && state.camera.isOrthographicCamera ? { zoom: Math.min(state.viewport.width, state.viewport.height) / (radius * 1.2) } : {}),
         azimuth: resolveFiniteNumber(state.sceneModel.camera?.azimuth, -0.78),
         polar: resolveFiniteNumber(state.sceneModel.camera?.polar, 1.02)
     };
@@ -148,44 +171,33 @@ export function focusObject(state, objectId) {
         return;
     }
 
-    const position = resolveObjectPosition(sceneObject);
-    const size = resolveObjectSize(sceneObject);
+    const bounds = visualBounds(state, objectId);
+    const size = bounds?.getSize(new THREE.Vector3()) ?? resolveObjectSize(sceneObject);
+    const position = bounds?.getCenter(new THREE.Vector3()) ?? resolveObjectPosition(sceneObject);
+    const radius = Math.max(size.x, size.y, size.z);
+    const limits = state.bindings?.desired?.inspection;
     state.sceneModel.camera = {
         ...(state.sceneModel.camera || {}),
         target: {
             x: round(position.x),
-            y: round(position.y + (size.y / 2)),
+            y: round(position.y + (bounds ? 0 : size.y / 2)),
             z: round(position.z)
         },
-        distance: clamp(Math.max(size.x, size.y, size.z) * 4.6, 8, 46)
+        distance: limits ? radius * 2 : clamp(radius * 4.6, 8, 46),
+        ...(limits && state.camera.isOrthographicCamera ? { zoom: Math.min(state.viewport.width, state.viewport.height) / (radius * 1.2) } : {})
     };
     applyCameraState(state, state.sceneModel.camera);
 }
 
 export function resetCamera(state) {
     const original = state.initialCamera || {};
-    state.sceneModel.camera = {
-        ...original
-    };
+    if (state.bindings?.desired?.inspection && state.camera.isOrthographicCamera) {
+        state.sceneModel.camera = { ...original, projectionMode: projectionModes.orthographic };
+    } else {
+        state.sceneModel.camera = { ...original };
+    }
     applyCameraState(state, state.sceneModel.camera);
     if (state.sceneModel.interaction?.fitViewOnCreate !== false) {
         fitView(state);
     }
 }
-
-function buildObjectBounds(state) {
-    if (!state.sceneModel.objects?.length) {
-        return null;
-    }
-
-    const bounds = new THREE.Box3();
-    for (const sceneObject of state.sceneModel.objects) {
-        const position = resolveObjectPosition(sceneObject);
-        const size = resolveObjectSize(sceneObject);
-        bounds.expandByPoint(new THREE.Vector3(position.x - size.x / 2, position.y, position.z - size.z / 2));
-        bounds.expandByPoint(new THREE.Vector3(position.x + size.x / 2, position.y + size.y, position.z + size.z / 2));
-    }
-
-    return bounds;
-}
-

@@ -21,6 +21,12 @@ application-specific workflows or the file-provider and editor packages maintain
 
 ## Start here
 
+Use version `0.6.0` for all direct CanDoItAll.Components package references in .NET 11 projects.
+If you pin Blazor-ApexCharts directly, update it to 8.1.0 or later alongside Charts.
+The new [WebGL scene bindings](docs/webgl/scene-bindings.md) are optional. Explore picking, node controls,
+animation and material surfaces at `/bindings` in the [WebGL sandbox](samples/CanDoItAll.Components.WebGlSandbox).
+Existing scene documents need no migration. See the [changelog](CHANGELOG.md) for details.
+
 Choose the smallest library that fits the surface you are building. Most applications begin with `BaseLib`; add a specialised library only when the workflow calls for it.
 
 | Need | Start with | What it provides |
@@ -148,7 +154,7 @@ the shared base version for one invocation without editing
 `Directory.Build.props`:
 
 ```powershell
-.\tools\deployment\nugets\Build-NuGets.ps1 -Version "0.2.0"
+.\tools\deployment\nugets\Build-NuGets.ps1 -Version "0.6.0"
 ```
 
 Use the committed `Directory.Build.props` value for public releases so the
@@ -163,7 +169,7 @@ runs `npm run build:tailwind` so BaseLib's packaged `output.css` is current.
 
 Every invocation creates a new run folder under `artifacts/packages`. Its name
 contains the effective version and local date and time, for example
-`artifacts/packages/0.2.0_20260724-153045123`. Previous package runs are kept.
+`artifacts/packages/0.6.0_20261227-153045123`. Previous package runs are kept.
 The resulting `.nupkg` and `.snupkg` files are ready for manual upload through
 the [fyziktom NuGet profile](https://www.nuget.org/profiles/fyziktom).
 When cross-repository automation supplies `-OutputDirectory`, packages are
@@ -174,7 +180,7 @@ For a prerelease, append a suffix to either the committed base version or a
 temporary `-Version` override:
 
 ```powershell
-.\tools\deployment\nugets\Build-NuGets.ps1 -Version "0.2.0" -PrereleaseSuffix "-preview.1"
+.\tools\deployment\nugets\Build-NuGets.ps1 -Version "0.6.0" -PrereleaseSuffix "-preview.1"
 ```
 
 For a consumer-validation build using the committed base version, pass a

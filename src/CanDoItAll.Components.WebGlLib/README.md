@@ -21,6 +21,34 @@ Import the library, include its generated assets once, and render a `WebGlSceneM
 
 Start with an application-owned `WebGlSceneModel` containing logical objects, links, and an asset catalog. The [WebGlLib-only sample](../../samples/CanDoItAll.Components.WebGlLibOnlyViewer/README.md) contains the smallest working primitive scene.
 
+## Optional scene bindings
+
+Set `Bindings` on the same `WebGlSceneView` to inspect and interact with a model. Omit the parameter to keep
+the original behavior. A snapshot is scoped to one view and stays outside the exported v1 document.
+
+```razor
+<WebGlSceneView @ref="view" Scene="scene" Bindings="bindings" AriaLabel="Assembly" />
+
+@code {
+    private WebGlSceneView? view;
+    private readonly WebGlSceneBindings bindings = new(1) {
+        Picks = [new("A", WebGlPickPolicy.Mesh)],
+        Inspection = new()
+    };
+}
+```
+
+Here `scene` contains an object with ID `A`. After `BindingChanged` reports `Applied`, use
+`GetModelInfoAsync("A")` for node indices and clips or `HitTestAsync(xCss, yCss)` for a canvas-local hit.
+Replace the snapshot with a higher revision to reconfigure it. Set it to null to release its resources.
+The view cancels gestures and releases owned resources on disposal. Keep borrowed media alive until unbound.
+
+See [scene bindings](../../docs/webgl/scene-bindings.md) for the identity and event contracts,
+[transactions](../../docs/webgl/scene-transactions.md), [controls](../../docs/webgl/scene-controls.md)
+and [material surfaces](../../docs/webgl/scene-surfaces.md). The
+[interactive sample](../../samples/CanDoItAll.Components.WebGlSandbox/Components/Pages/Bindings.razor)
+shows keyboard input, delayed acceptance, failure handling and cleanup.
+
 ## Project Type
 
 - SDK: `Microsoft.NET.Sdk.Razor`
@@ -43,7 +71,7 @@ Framework references:
 
 Direct package references:
 
-- `Microsoft.AspNetCore.Components.Web (10.0.4)`
+- `Microsoft.AspNetCore.Components.Web (11.0.1)`
 
 ## Architecture Notes
 
@@ -77,7 +105,7 @@ Minimal WebGlLib-only consumption is covered by `samples/CanDoItAll.Components.W
 
 ```powershell
 dotnet build samples/CanDoItAll.Components.WebGlLibOnlyViewer/CanDoItAll.Components.WebGlLibOnlyViewer.csproj
-dotnet build samples/CanDoItAll.Components.WebGlLibOnlyViewer/CanDoItAll.Components.WebGlLibOnlyViewer.csproj --no-restore /p:UseComponentsWebGlLibPackage=true /p:ComponentsWebGlLibPackageVersion=0.1.0
+dotnet build samples/CanDoItAll.Components.WebGlLibOnlyViewer/CanDoItAll.Components.WebGlLibOnlyViewer.csproj /p:UseComponentsWebGlLibPackage=true /p:ComponentsWebGlLibPackageVersion=0.6.0
 ```
 
 ## Image Display

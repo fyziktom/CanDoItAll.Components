@@ -15,6 +15,10 @@ builder.Services.AddCanDoItAllBaseLib();
 
 var app = builder.Build();
 
+if (app.Configuration["PathBase"] is { Length: > 0 } pathBase) {
+    app.UsePathBase(pathBase);
+    app.UseRouting();
+}
 app.UseHttpsRedirection();
 var externalModelRoot = FindExternalModelRoot(app.Environment.ContentRootPath);
 if (Directory.Exists(externalModelRoot))

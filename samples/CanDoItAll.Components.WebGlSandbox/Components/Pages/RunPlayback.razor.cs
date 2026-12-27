@@ -51,6 +51,7 @@ public partial class RunPlayback
     private int ignoredStaleRuntimeCallbackCount;
     private bool playbackStopRequested = true;
     private bool isPlaying;
+    private volatile bool disposed;
     private string lastPlaybackError = string.Empty;
     private string statusText = "Ready.";
 
@@ -221,15 +222,13 @@ public partial class RunPlayback
 
     private async Task PlayAsync()
     {
-        if (isPlaying || !await EnsureRunnerAsync().ConfigureAwait(false))
-        {
+        if (isPlaying || !await EnsureRunnerAsync().ConfigureAwait(false) || disposed) {
             return;
         }
 
-        playbackCancellation?.Cancel();
-        playbackCancellation?.Dispose();
-        playbackCancellation = new CancellationTokenSource();
-        CancellationTokenSource cancellationSource = playbackCancellation;
+        CancelPlayback(playbackCancellation);
+        var cancellationSource = new CancellationTokenSource();
+        playbackCancellation = cancellationSource;
         long generation = ++playbackGeneration;
         playbackStopRequested = false;
         isPlaying = true;
@@ -276,20 +275,26 @@ public partial class RunPlayback
                 statusText = ex.Message;
             }
         }
-        finally
-        {
-            if (playbackGeneration == generation)
-            {
+        finally {
+            lock (cancellationSource) {
+                Interlocked.CompareExchange(ref playbackCancellation, null, cancellationSource);
+                cancellationSource.Dispose();
+            }
+            if (!disposed && playbackGeneration == generation) {
                 isPlaying = false;
-                if (ReferenceEquals(playbackCancellation, cancellationSource))
-                {
-                    playbackCancellation = null;
-                }
-
                 await InvokeAsync(StateHasChanged).ConfigureAwait(false);
             }
+        }
+    }
 
-            cancellationSource.Dispose();
+    private void CancelPlayback(CancellationTokenSource? source) {
+        if (source is null) {
+            return;
+        }
+        lock (source) {
+            if (ReferenceEquals(Interlocked.CompareExchange(ref playbackCancellation, null, source), source)) {
+                source.Cancel();
+            }
         }
     }
 
@@ -317,7 +322,7 @@ public partial class RunPlayback
         playbackGeneration++;
         playbackStopRequested = true;
         isPlaying = false;
-        playbackCancellation?.Cancel();
+        CancelPlayback(playbackCancellation);
         if (sceneView is not null)
         {
             await sceneView.StopRuntimeActivityAsync("run-playback-load-document", waitForIdle: false).ConfigureAwait(false);
@@ -452,8 +457,7 @@ public partial class RunPlayback
     private async Task CaptureProofAsync()
     {
         WebGlSceneView? currentSceneView = sceneView;
-        if (currentSceneView is null)
-        {
+        if (disposed || currentSceneView is null) {
             latestSnapshot = null;
             latestRuntimeDiagnostics = null;
             return;
@@ -542,8 +546,10 @@ public partial class RunPlayback
             }
         }).ConfigureAwait(false);
 
-        if (cancellationToken.IsCancellationRequested)
-        {
+        if (disposed) {
+            return;
+        }
+        if (cancellationToken.IsCancellationRequested) {
             WebGlRuntimeIdleResult? idleResult = null;
             await InvokeAsync(async () =>
             {
@@ -586,15 +592,18 @@ public partial class RunPlayback
             WebGlRunPlaybackStopResult stopResult = await stopCoordinator.StopAsync(new()
             {
                 Reason = status,
-                StopRuntimeAsync = async (reason, waitForIdle) => await sceneView
+                StopRuntimeAsync = async (reason, waitForIdle) => disposed ? null : await sceneView
                     .StopRuntimeActivityAsync(reason, waitForIdle: waitForIdle)
                     .ConfigureAwait(false),
-                CancelPlayback = () => cancellationToStop?.Cancel(),
+                CancelPlayback = () => CancelPlayback(cancellationToStop),
                 PlaybackTask = taskToStop,
                 PlaybackDrainTimeout = TimeSpan.FromSeconds(2),
                 LateApplyDrainDelay = LatePlaybackApplyDrainDelay
             }).ConfigureAwait(false);
 
+            if (disposed) {
+                return;
+            }
             SyncRuntimeStopGeneration(stopResult.ImmediateStopResult);
             SyncRuntimeStopGeneration(stopResult.FinalStopResult);
             SyncRuntimeStopGeneration(stopResult.LateDrainStopResult);
@@ -610,23 +619,27 @@ public partial class RunPlayback
                 statusText = $"{status} Playback task did not settle before runtime stop.";
             }
 
-            await CaptureProofAsync().ConfigureAwait(false);
-            latestRuntimeIdleResult = await sceneView.WaitForRuntimeIdleAsync(reason: "run-playback-stop-drain").ConfigureAwait(false);
+            try {
+                await CaptureProofAsync().ConfigureAwait(false);
+                if (disposed) {
+                    return;
+                }
+                latestRuntimeIdleResult = await sceneView.WaitForRuntimeIdleAsync(reason: "run-playback-stop-drain").ConfigureAwait(false);
+            } catch (JSDisconnectedException) when (disposed) {
+                return;
+            }
             SyncRuntimeStopGeneration(latestRuntimeIdleResult?.Diagnostics);
         }
         else
         {
-            cancellationToStop?.Cancel();
+            CancelPlayback(cancellationToStop);
             await DrainPlaybackTaskWithoutRuntimeAsync(taskToStop, status).ConfigureAwait(false);
         }
 
-        if (taskToStop?.IsCompleted == true)
-        {
-            playbackTask = null;
-            playbackCancellation = null;
+        if (taskToStop?.IsCompleted == true) {
+            _ = Interlocked.CompareExchange(ref playbackTask, null, taskToStop);
         }
 
-        isPlaying = false;
         playbackStopRequested = true;
         isPlaying = false;
         statusText = statusText.Contains("Playback task did not settle", StringComparison.Ordinal)
@@ -701,12 +714,11 @@ public partial class RunPlayback
 
     public void Dispose()
     {
+        disposed = true;
         playbackGeneration++;
         playbackStopRequested = true;
         isPlaying = false;
-        playbackCancellation?.Cancel();
-        playbackCancellation?.Dispose();
-        playbackCancellation = null;
+        CancelPlayback(playbackCancellation);
         playbackTask = null;
         proofBridgeReference?.Dispose();
         proofBridgeReference = null;

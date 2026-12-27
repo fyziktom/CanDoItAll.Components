@@ -1,5 +1,23 @@
 [
   {
+    "method": "acknowledgeControl",
+    "parameterShape": "host, WebGlControlAcknowledgement",
+    "resultShape": "WebGlBindingResult|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Accepts, corrects or rejects a pending control proposal by identity.",
+    "idleSettledBehavior": "Resolves pending confirmation and schedules preview reconciliation.",
+    "failureBehavior": "Stale or mismatched replies cannot change the accepted value."
+  },
+  {
+    "method": "applyBindingBatch",
+    "parameterShape": "host, WebGlBindingBatch",
+    "resultShape": "WebGlBindingResult|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Validates generations and commits node, attachment and clip operations together.",
+    "idleSettledBehavior": "Schedules a draw after commit. Advancing clips participate in idle policy.",
+    "failureBehavior": "Reports the failed operation and rolled back peers without committing partial changes."
+  },
+  {
     "method": "applyCommandBatch",
     "parameterShape": "host, WebGlSceneCommandBatch",
     "resultShape": "WebGlSceneCommandBatchResult|null",
@@ -153,6 +171,15 @@
     "failureBehavior": "Missing runtime or missing object is ignored by the void facade."
   },
   {
+    "method": "getBindingDiagnostics",
+    "parameterShape": "host",
+    "resultShape": "WebGlBindingDiagnostics|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Reads per-view interaction, transaction and surface counters.",
+    "idleSettledBehavior": "A snapshot does not wait for a draw.",
+    "failureBehavior": "Returns null when the runtime or bindings are absent."
+  },
+  {
     "method": "getDiagnostics",
     "parameterShape": "host",
     "resultShape": "WebGlRuntimeDiagnostics|null",
@@ -160,6 +187,15 @@
     "lifecycleBehavior": "Reads a diagnostics snapshot from the current runtime state.",
     "idleSettledBehavior": "Read-only; does not wait for selected idle policy completion.",
     "failureBehavior": "Returns null when runtime is missing."
+  },
+  {
+    "method": "getModelInfo",
+    "parameterShape": "host, objectId",
+    "resultShape": "WebGlModelInfo|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Resolves current authored nodes, poses and clips for one object instance.",
+    "idleSettledBehavior": "Does not await asynchronous model loads.",
+    "failureBehavior": "Reports missing, pending and failed models through status."
   },
   {
     "method": "getProofSnapshot",
@@ -178,6 +214,15 @@
     "lifecycleBehavior": "Exports minimal serialized runtime state for diagnostics.",
     "idleSettledBehavior": "Read-only; does not wait for selected idle policy completion.",
     "failureBehavior": "Returns empty JSON object when runtime is missing."
+  },
+  {
+    "method": "hitTest",
+    "parameterShape": "host, xCss, yCss",
+    "resultShape": "WebGlHit|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Resolves a canvas-local CSS point under the current pick policy.",
+    "idleSettledBehavior": "Synchronous query without selection or rendering.",
+    "failureBehavior": "Returns null on a miss or zero area. Non-finite input is invalid."
   },
   {
     "method": "importScene",
@@ -223,6 +268,15 @@
     "lifecycleBehavior": "Resets camera to default scene framing.",
     "idleSettledBehavior": "Schedules visual work without waiting for selected idle policy completion.",
     "failureBehavior": "Missing runtime is ignored."
+  },
+  {
+    "method": "setBindings",
+    "parameterShape": "host, WebGlSceneBindings|null, initial",
+    "resultShape": "WebGlBindingResult|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Installs a revision independently of the scene document or releases bindings on null.",
+    "idleSettledBehavior": "Installation may await model readiness. Presentation follows a scheduled frame.",
+    "failureBehavior": "Conflicting or stale revisions are rejected. Deferred failures use BindingChanged."
   },
   {
     "method": "setLinkVisibility",
@@ -286,5 +340,14 @@
     "lifecycleBehavior": "Observes runtime state until idle criteria are satisfied or timeout expires.",
     "idleSettledBehavior": "Waits for the selected idle policy: semanticOnly, visualStrict, or allowFinalRenderDrain.",
     "failureBehavior": "Returns null when runtime is missing; timeout returns non-idle result with blockers."
+  },
+  {
+    "method": "writeSurface",
+    "parameterShape": "host, WebGlSurfaceFrame, rgba",
+    "resultShape": "WebGlBindingResult|null",
+    "missingRuntimeResult": "null",
+    "lifecycleBehavior": "Queues a frame for a declared material surface.",
+    "idleSettledBehavior": "Acceptance precedes upload. A later frame may supersede pending work.",
+    "failureBehavior": "Rejects invalid dimensions, payloads and stale identities."
   }
 ]

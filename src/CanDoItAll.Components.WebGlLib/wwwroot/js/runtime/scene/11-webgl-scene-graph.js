@@ -1,7 +1,7 @@
+import { createMaterial } from "./49-webgl-scene-lighting.js";
 import {
     THREE,
     applyObjectTransform,
-    createMaterial,
     resolveFiniteNumber,
     resolveObjectPosition,
     resolveObjectSize
@@ -102,12 +102,14 @@ export function addSceneObjectGroup(state, sceneObject) {
     const group = createSceneObjectGroup(state, sceneObject);
     state.objectGroups.set(sceneObject.id, group);
     state.scene.add(group);
+    state.bindings?.changed(sceneObject.id);
     return group;
 }
 
 export function createSceneObjectGroup(state, sceneObject) {
     const group = new THREE.Group();
-    group.userData = { objectId: sceneObject.id };
+    state.modelGeneration = (state.modelGeneration ?? 0) + 1;
+    group.userData = { objectId: sceneObject.id, generation: state.modelGeneration };
     applyObjectTransform(group, sceneObject);
     state.objectPositions.set(sceneObject.id, group.position.clone());
 
@@ -138,6 +140,7 @@ export function removeSceneObjectGroup(state, objectId) {
         return;
     }
 
+    state.bindings?.remove(objectId);
     state.scene.remove(group);
     group.userData.disposed = true;
     state.hitMeshes = state.hitMeshes.filter(mesh => mesh.userData?.objectId !== objectId);
@@ -228,6 +231,7 @@ export function syncObjectRings(state) {
 }
 
 export function clearDynamicScene(state) {
+    state.bindings?.remove();
     for (const group of state.objectGroups.values()) {
         state.scene.remove(group);
         group.userData.disposed = true;

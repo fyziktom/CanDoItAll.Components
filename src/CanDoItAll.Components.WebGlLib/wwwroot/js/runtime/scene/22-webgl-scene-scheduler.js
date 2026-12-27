@@ -28,6 +28,7 @@ export function createRenderScheduler(state, renderFrame) {
 export function resolveRenderReason(state) {
     const mode = state.options.renderMode || "auto";
     state.diagnostics.renderSchedulerMode = mode;
+    if (state.bindings?.stats().advancingClips) return "clip";
     if (mode === "continuous") {
         return "continuous";
     }

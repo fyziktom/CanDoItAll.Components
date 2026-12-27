@@ -113,6 +113,16 @@ export function disposeOwnedGeometry(geometry, diagnostics = null, disposedGeome
     geometry.dispose?.();
 }
 
+export function releaseLostContext(state) {
+    if (!state.bindings || state.bindings.contextReleased || !state.renderer.getContext().isContextLost()) {
+        return;
+    }
+    state.bindings.contextReleased = true;
+    // Three recreates its GL caches on restore. Unsubscribe obsolete buffer handles while retaining CPU attributes.
+    const geometries = new WeakSet();
+    state.scene.traverse(child => disposeOwnedGeometry(child.geometry, null, geometries));
+}
+
 function markResourceTree(object, ownership) {
     object?.traverse(child => {
         child.userData = {

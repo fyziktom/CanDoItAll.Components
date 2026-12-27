@@ -93,6 +93,7 @@
                 if (created)
                 {
                     appliedSceneKey = pendingSceneKey;
+                    await SyncBindingsAsync(initial: true);
                     return;
                 }
 
@@ -100,11 +101,12 @@
                 return;
             }
 
-            if (string.Equals(appliedSceneKey, pendingSceneKey, StringComparison.Ordinal))
-            {
+            if (string.Equals(appliedSceneKey, pendingSceneKey, StringComparison.Ordinal)) {
+                await SyncBindingsAsync();
                 return;
             }
 
+            await PrepareProjectionChangeAsync();
             var updated = await JsRuntime.InvokeAsync<bool>(
                 "CanDoItAll.webglScene.update",
                 host,
@@ -115,6 +117,7 @@
             {
                 appliedSceneKey = pendingSceneKey;
                 ClearExternalImportLifecycle();
+                await SyncBindingsAsync();
             }
         }
         catch (JSException ex)

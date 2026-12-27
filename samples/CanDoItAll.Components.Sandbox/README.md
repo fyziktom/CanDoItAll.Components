@@ -1,6 +1,6 @@
 # CanDoItAll.Components.Sandbox
 
-Package version: `0.1.0`.
+Package version: `0.6.0`.
 
 ## Purpose
 

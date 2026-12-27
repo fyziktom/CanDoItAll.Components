@@ -163,6 +163,11 @@ function normalizeCommand(state, command, result) {
         return null;
     }
 
+    if (state.bindings?.attached(objectId)) {
+        failMotion(state, result, "Motion target has an attachment.");
+        return null;
+    }
+
     const startPosition = vectorPayload(resolveObjectPosition(sceneObject));
     const startRotation = resolveObjectRotation(sceneObject);
     const startScale = resolveObjectScale(sceneObject);

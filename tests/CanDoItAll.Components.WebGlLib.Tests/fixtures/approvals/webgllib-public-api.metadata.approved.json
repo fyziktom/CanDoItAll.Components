@@ -283,6 +283,27 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlAttachment",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlNodeRef Child, CanDoItAll.Components.WebGlLib.WebGlNodeRef Parent = optional, CanDoItAll.Components.WebGlLib.WebGlNodePose Offset = optional, System.Boolean KeepWorld = optional, System.Boolean RestorePrior = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlAttachment \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlAttachment other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlNodeRef Child, out CanDoItAll.Components.WebGlLib.WebGlNodeRef Parent, out CanDoItAll.Components.WebGlLib.WebGlNodePose Offset, out System.Boolean KeepWorld, out System.Boolean RestorePrior)",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodePose Offset {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Child {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Parent {get;set;}",
+      "property System.Boolean KeepWorld {get;set;}",
+      "property System.Boolean RestorePrior {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlAutomationAnchorSnapshot",
     "kind": "class",
     "isAbstract": false,
@@ -380,6 +401,177 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingBatch",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String RequestId, System.String Epoch, System.Int64 Revision, System.Collections.Generic.IReadOnlyDictionary\u003CSystem.String,System.Int64\u003E Generations, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlBindingOperation\u003E Operations)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingBatch \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingBatch other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String RequestId, out System.String Epoch, out System.Int64 Revision, out System.Collections.Generic.IReadOnlyDictionary\u003CSystem.String,System.Int64\u003E Generations, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlBindingOperation\u003E Operations)",
+      "property System.Collections.Generic.IReadOnlyDictionary\u003CSystem.String,System.Int64\u003E Generations {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlBindingOperation\u003E Operations {get;set;}",
+      "property System.Int64 Revision {get;set;}",
+      "property System.String Epoch {get;set;}",
+      "property System.String RequestId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingDiagnostics",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, System.Int32 ActiveCaptures, System.Int32 PendingAcknowledgements, System.Int32 CoalescedMoves, System.Int32 QueuePeak, System.Int32 NodeOverrides, System.Int32 AttachmentCount, System.Int32 ActiveClips, System.Int32 AdvancingClips, System.Int32 FiniteClips, System.Int32 CreatedMixers, System.Int32 ReleasedMixers, CanDoItAll.Components.WebGlLib.WebGlSurfaceDiagnostics Surfaces, System.Int32 StaleCompletions, System.String LastError)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingDiagnostics \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingDiagnostics other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out System.Int32 ActiveCaptures, out System.Int32 PendingAcknowledgements, out System.Int32 CoalescedMoves, out System.Int32 QueuePeak, out System.Int32 NodeOverrides, out System.Int32 AttachmentCount, out System.Int32 ActiveClips, out System.Int32 AdvancingClips, out System.Int32 FiniteClips, out System.Int32 CreatedMixers, out System.Int32 ReleasedMixers, out CanDoItAll.Components.WebGlLib.WebGlSurfaceDiagnostics Surfaces, out System.Int32 StaleCompletions, out System.String LastError)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlSurfaceDiagnostics Surfaces {get;set;}",
+      "property System.Int32 ActiveCaptures {get;set;}",
+      "property System.Int32 ActiveClips {get;set;}",
+      "property System.Int32 AdvancingClips {get;set;}",
+      "property System.Int32 AttachmentCount {get;set;}",
+      "property System.Int32 CoalescedMoves {get;set;}",
+      "property System.Int32 CreatedMixers {get;set;}",
+      "property System.Int32 FiniteClips {get;set;}",
+      "property System.Int32 NodeOverrides {get;set;}",
+      "property System.Int32 PendingAcknowledgements {get;set;}",
+      "property System.Int32 QueuePeak {get;set;}",
+      "property System.Int32 ReleasedMixers {get;set;}",
+      "property System.Int32 StaleCompletions {get;set;}",
+      "property System.String LastError {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingEventArgs",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Kind, System.String ObjectId, System.String Id = optional, System.String Code = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingEventArgs \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingEventArgs other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Kind, out System.String ObjectId, out System.String Id, out System.String Code)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Kind {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property System.String Code {get;set;}",
+      "property System.String Id {get;set;}",
+      "property System.String ObjectId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingEventKind",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Applied",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind ClipFinished",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Failed",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Invalidated",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Presented",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Ready",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind ReplayRequired",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlBindingEventKind Surface"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingIdentity",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String Epoch, System.Int64 Revision, System.Int64 Generation, System.Int64 Sequence)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingIdentity \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingIdentity other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String Epoch, out System.Int64 Revision, out System.Int64 Generation, out System.Int64 Sequence)",
+      "property System.Int64 Generation {get;set;}",
+      "property System.Int64 Revision {get;set;}",
+      "property System.Int64 Sequence {get;set;}",
+      "property System.String Epoch {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingOperation",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlNodeChange Node = optional, CanDoItAll.Components.WebGlLib.WebGlAttachment Attachment = optional, CanDoItAll.Components.WebGlLib.WebGlClipCommand Clip = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingOperation \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingOperation other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlNodeChange Node, out CanDoItAll.Components.WebGlLib.WebGlAttachment Attachment, out CanDoItAll.Components.WebGlLib.WebGlClipCommand Clip)",
+      "property CanDoItAll.Components.WebGlLib.WebGlAttachment Attachment {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlClipCommand Clip {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeChange Node {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingOperationResult",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Int32 Index, System.String Code, System.String Target)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingOperationResult \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingOperationResult other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Int32 Index, out System.String Code, out System.String Target)",
+      "property System.Int32 Index {get;set;}",
+      "property System.String Code {get;set;}",
+      "property System.String Target {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlBindingResult",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Boolean Success, System.String Code, CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, System.String RequestId, System.String Target, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlBindingOperationResult\u003E Operations)",
+      "method CanDoItAll.Components.WebGlLib.WebGlBindingResult \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlBindingResult other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Boolean Success, out System.String Code, out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out System.String RequestId, out System.String Target, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlBindingOperationResult\u003E Operations)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property System.Boolean Success {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlBindingOperationResult\u003E Operations {get;set;}",
+      "property System.String Code {get;set;}",
+      "property System.String RequestId {get;set;}",
+      "property System.String Target {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlCameraCommand",
     "kind": "class",
     "isAbstract": false,
@@ -391,6 +583,100 @@
       "property System.String Action {get;set;}",
       "property System.String CommandId {get;set;}",
       "property System.String ObjectId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlClipAction",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlClipAction Pause",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlClipAction Play",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlClipAction Resume",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlClipAction Seek",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlClipAction Speed",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlClipAction Stop"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlClipChannel",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Int32 Index, System.String Property)",
+      "method CanDoItAll.Components.WebGlLib.WebGlClipChannel \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlClipChannel other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Int32 Index, out System.String Property)",
+      "property System.Int32 Index {get;set;}",
+      "property System.String Property {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlClipCommand",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String ObjectId, CanDoItAll.Components.WebGlLib.WebGlClipAction Action, System.Nullable\u003CSystem.Int32\u003E Index = optional, System.String Name = optional, System.Nullable\u003CSystem.Double\u003E Seconds = optional, System.Nullable\u003CSystem.Double\u003E Speed = optional, System.Boolean Loop = optional, System.Boolean Hold = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlClipCommand \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlClipCommand other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String ObjectId, out CanDoItAll.Components.WebGlLib.WebGlClipAction Action, out System.Nullable\u003CSystem.Int32\u003E Index, out System.String Name, out System.Nullable\u003CSystem.Double\u003E Seconds, out System.Nullable\u003CSystem.Double\u003E Speed, out System.Boolean Loop, out System.Boolean Hold)",
+      "property CanDoItAll.Components.WebGlLib.WebGlClipAction Action {get;set;}",
+      "property System.Boolean Hold {get;set;}",
+      "property System.Boolean Loop {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Seconds {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Speed {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Index {get;set;}",
+      "property System.String Name {get;set;}",
+      "property System.String ObjectId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlCollider",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, CanDoItAll.Components.WebGlLib.WebGlColliderShape Shape, CanDoItAll.Components.WebGlLib.WebGlVector3 Center = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Size = optional, System.Nullable\u003CSystem.Double\u003E Radius = optional, CanDoItAll.Components.WebGlLib.WebGlNodeRef Proxy = optional, System.Int32 Priority = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlCollider \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlCollider other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, out CanDoItAll.Components.WebGlLib.WebGlColliderShape Shape, out CanDoItAll.Components.WebGlLib.WebGlVector3 Center, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Size, out System.Nullable\u003CSystem.Double\u003E Radius, out CanDoItAll.Components.WebGlLib.WebGlNodeRef Proxy, out System.Int32 Priority)",
+      "property CanDoItAll.Components.WebGlLib.WebGlColliderShape Shape {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Proxy {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Target {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlVector3 Center {get;set;}",
+      "property System.Int32 Priority {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Size {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Radius {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlColliderShape",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlColliderShape Box",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlColliderShape Mesh",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlColliderShape Sphere"
     ]
   },
   {
@@ -417,6 +703,188 @@
       "property System.String TargetAnchorId {get;set;}",
       "property System.String TargetNodeId {get;set;}",
       "property System.String TargetPortId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControl",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String Id, CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, CanDoItAll.Components.WebGlLib.WebGlControlKind Kind)",
+      "method CanDoItAll.Components.WebGlLib.WebGlControl \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlControl other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String Id, out CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, out CanDoItAll.Components.WebGlLib.WebGlControlKind Kind)",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlButton Button {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlKind Kind {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlPreview Preview {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlValue Value {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Target {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlVector3 Axis {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlVector3 Pivot {get;set;}",
+      "property System.Boolean CancelOutside {get;set;}",
+      "property System.Boolean Disabled {get;set;}",
+      "property System.Boolean LocalOnly {get;set;}",
+      "property System.Boolean Reverse {get;set;}",
+      "property System.Boolean Spring {get;set;}",
+      "property System.Boolean Wrap {get;set;}",
+      "property System.Double Gain {get;set;}",
+      "property System.Double Maximum {get;set;}",
+      "property System.Double Minimum {get;set;}",
+      "property System.Double Neutral {get;set;}",
+      "property System.Int32 AcknowledgementTimeoutMs {get;set;}",
+      "property System.Int32 ChangesPerSecond {get;set;}",
+      "property System.Nullable\u003CMicrosoft.AspNetCore.Components.ElementReference\u003E KeyboardElement {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Step {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Count {get;set;}",
+      "property System.String Id {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlAcknowledgement",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String BindingId, System.Int64 GestureId, CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, System.Boolean Accepted)",
+      "method CanDoItAll.Components.WebGlLib.WebGlControlAcknowledgement \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlControlAcknowledgement other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String BindingId, out System.Int64 GestureId, out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out System.Boolean Accepted)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property System.Boolean Accepted {get;set;}",
+      "property System.Int64 GestureId {get;set;}",
+      "property System.String BindingId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlButton",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlButton Auxiliary",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlButton Primary",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlButton Secondary"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlEventArgs",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, System.String BindingId, System.Int64 GestureId, CanDoItAll.Components.WebGlLib.WebGlControlKind Kind, CanDoItAll.Components.WebGlLib.WebGlControlInput Input, CanDoItAll.Components.WebGlLib.WebGlControlPhase Phase, CanDoItAll.Components.WebGlLib.WebGlControlValue Previous, CanDoItAll.Components.WebGlLib.WebGlControlValue Proposed, System.Int64 StepDelta)",
+      "method CanDoItAll.Components.WebGlLib.WebGlControlEventArgs \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlControlEventArgs other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out System.String BindingId, out System.Int64 GestureId, out CanDoItAll.Components.WebGlLib.WebGlControlKind Kind, out CanDoItAll.Components.WebGlLib.WebGlControlInput Input, out CanDoItAll.Components.WebGlLib.WebGlControlPhase Phase, out CanDoItAll.Components.WebGlLib.WebGlControlValue Previous, out CanDoItAll.Components.WebGlLib.WebGlControlValue Proposed, out System.Int64 StepDelta)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlInput Input {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlKind Kind {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlPhase Phase {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlValue Previous {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlControlValue Proposed {get;set;}",
+      "property System.Int64 GestureId {get;set;}",
+      "property System.Int64 StepDelta {get;set;}",
+      "property System.String BindingId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlInput",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlInput Keyboard",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlInput Pointer"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlKind",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind Lever",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind LinearSlider",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind MomentaryButton",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind RotaryEncoder",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind RotaryKnob",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind SteppedSelector",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind ToggleSwitch",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlKind TouchSurface"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlPhase",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlPhase Begin",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlPhase Cancel",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlPhase Change",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlControlPhase End"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlPreview",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, CanDoItAll.Components.WebGlLib.WebGlPreviewKind Kind, CanDoItAll.Components.WebGlLib.WebGlVector3 Axis, System.Double Scale = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Pivot = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E SecondAxis = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlControlPreview \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlControlPreview other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, out CanDoItAll.Components.WebGlLib.WebGlPreviewKind Kind, out CanDoItAll.Components.WebGlLib.WebGlVector3 Axis, out System.Double Scale, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Pivot, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E SecondAxis)",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Target {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlPreviewKind Kind {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlVector3 Axis {get;set;}",
+      "property System.Double Scale {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Pivot {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E SecondAxis {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlControlValue",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Nullable\u003CSystem.Boolean\u003E Active = optional, System.Nullable\u003CSystem.Double\u003E Scalar = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector2\u003E Point = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlControlValue \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlControlValue other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Nullable\u003CSystem.Boolean\u003E Active, out System.Nullable\u003CSystem.Double\u003E Scalar, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector2\u003E Point)",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector2\u003E Point {get;set;}",
+      "property System.Nullable\u003CSystem.Boolean\u003E Active {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Scalar {get;set;}"
     ]
   },
   {
@@ -487,6 +955,40 @@
       "property System.String InvalidColor {get;set;}",
       "property System.String ProfileColor {get;set;}",
       "property System.String RegionColor {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlHit",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String ObjectId, CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, CanDoItAll.Components.WebGlLib.WebGlNodeRef Leaf, System.String Path, System.String Name, System.Nullable\u003CSystem.Int32\u003E Primitive, System.Nullable\u003CSystem.Int32\u003E Slot, CanDoItAll.Components.WebGlLib.WebGlVector3 Point, CanDoItAll.Components.WebGlLib.WebGlVector3 LocalPoint, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Normal, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E LocalNormal, System.Double Distance, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector2\u003E Uv, System.Double XCss, System.Double YCss, System.Nullable\u003CSystem.Int32\u003E Triangle, System.Nullable\u003CSystem.Int32\u003E InstanceId)",
+      "method CanDoItAll.Components.WebGlLib.WebGlHit \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlHit other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String ObjectId, out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, out CanDoItAll.Components.WebGlLib.WebGlNodeRef Leaf, out System.String Path, out System.String Name, out System.Nullable\u003CSystem.Int32\u003E Primitive, out System.Nullable\u003CSystem.Int32\u003E Slot, out CanDoItAll.Components.WebGlLib.WebGlVector3 Point, out CanDoItAll.Components.WebGlLib.WebGlVector3 LocalPoint, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Normal, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E LocalNormal, out System.Double Distance, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector2\u003E Uv, out System.Double XCss, out System.Double YCss, out System.Nullable\u003CSystem.Int32\u003E Triangle, out System.Nullable\u003CSystem.Int32\u003E InstanceId)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Leaf {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Target {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlVector3 LocalPoint {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlVector3 Point {get;set;}",
+      "property System.Double Distance {get;set;}",
+      "property System.Double XCss {get;set;}",
+      "property System.Double YCss {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector2\u003E Uv {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E LocalNormal {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Normal {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E InstanceId {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Primitive {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Slot {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Triangle {get;set;}",
+      "property System.String Name {get;set;}",
+      "property System.String ObjectId {get;set;}",
+      "property System.String Path {get;set;}"
     ]
   },
   {
@@ -750,6 +1252,30 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlInspectionLimits",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Double Near = optional, System.Double Far = optional, System.Double MinDistance = optional, System.Double MaxDistance = optional, System.Double MinPolarAngle = optional, System.Double MaxPolarAngle = optional, System.Double MinZoom = optional, System.Double MaxZoom = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlInspectionLimits \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlInspectionLimits other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Double Near, out System.Double Far, out System.Double MinDistance, out System.Double MaxDistance, out System.Double MinPolarAngle, out System.Double MaxPolarAngle, out System.Double MinZoom, out System.Double MaxZoom)",
+      "property System.Double Far {get;set;}",
+      "property System.Double MaxDistance {get;set;}",
+      "property System.Double MaxPolarAngle {get;set;}",
+      "property System.Double MaxZoom {get;set;}",
+      "property System.Double MinDistance {get;set;}",
+      "property System.Double MinPolarAngle {get;set;}",
+      "property System.Double MinZoom {get;set;}",
+      "property System.Double Near {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlInteractionOptions",
     "kind": "class",
     "isAbstract": false,
@@ -807,6 +1333,25 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlMaterialRef",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlNodeRef Node, System.Int32 Primitive = optional, System.Int32 Slot = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlMaterialRef \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlMaterialRef other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlNodeRef Node, out System.Int32 Primitive, out System.Int32 Slot)",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Node {get;set;}",
+      "property System.Int32 Primitive {get;set;}",
+      "property System.Int32 Slot {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlModelCenterModes",
     "kind": "class",
     "isAbstract": true,
@@ -816,6 +1361,26 @@
       "field static const System.String CenterBottom",
       "field static const System.String CenterBounds",
       "field static const System.String PreserveOrigin"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlModelClip",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Int32 Index, System.String Name, System.Double Duration, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlClipChannel\u003E Channels)",
+      "method CanDoItAll.Components.WebGlLib.WebGlModelClip \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlModelClip other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Int32 Index, out System.String Name, out System.Double Duration, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlClipChannel\u003E Channels)",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlClipChannel\u003E Channels {get;set;}",
+      "property System.Double Duration {get;set;}",
+      "property System.Int32 Index {get;set;}",
+      "property System.String Name {get;set;}"
     ]
   },
   {
@@ -903,6 +1468,50 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlModelInfo",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String ObjectId, CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, System.String Status, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlModelNode\u003E Nodes, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlModelClip\u003E Clips)",
+      "method CanDoItAll.Components.WebGlLib.WebGlModelInfo \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlModelInfo other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String ObjectId, out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out System.String Status, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlModelNode\u003E Nodes, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlModelClip\u003E Clips)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlModelClip\u003E Clips {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlModelNode\u003E Nodes {get;set;}",
+      "property System.String ObjectId {get;set;}",
+      "property System.String Status {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlModelNode",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Int32 Index, System.String Path, System.String Name, System.Nullable\u003CSystem.Int32\u003E Parent, CanDoItAll.Components.WebGlLib.WebGlNodePose Rest, CanDoItAll.Components.WebGlLib.WebGlNodePose Current, System.Collections.Generic.IReadOnlyList\u003CSystem.Int32\u003E MaterialSlotCounts)",
+      "method CanDoItAll.Components.WebGlLib.WebGlModelNode \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlModelNode other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Int32 Index, out System.String Path, out System.String Name, out System.Nullable\u003CSystem.Int32\u003E Parent, out CanDoItAll.Components.WebGlLib.WebGlNodePose Rest, out CanDoItAll.Components.WebGlLib.WebGlNodePose Current, out System.Collections.Generic.IReadOnlyList\u003CSystem.Int32\u003E MaterialSlotCounts)",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodePose Current {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodePose Rest {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CSystem.Int32\u003E MaterialSlotCounts {get;set;}",
+      "property System.Int32 Index {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Parent {get;set;}",
+      "property System.String Name {get;set;}",
+      "property System.String Path {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlMotionEasings",
     "kind": "class",
     "isAbstract": true,
@@ -929,6 +1538,53 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlNodeChange",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Position = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlQuaternion\u003E Rotation = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Scale = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Pivot = optional, CanDoItAll.Components.WebGlLib.WebGlNodeSpace Space = optional, System.Nullable\u003CSystem.Boolean\u003E Visible = optional, CanDoItAll.Components.WebGlLib.WebGlNodeMaterial Material = optional, CanDoItAll.Components.WebGlLib.WebGlNodeReset Reset = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlNodeChange \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlNodeChange other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlNodeRef Target, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Position, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlQuaternion\u003E Rotation, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Scale, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Pivot, out CanDoItAll.Components.WebGlLib.WebGlNodeSpace Space, out System.Nullable\u003CSystem.Boolean\u003E Visible, out CanDoItAll.Components.WebGlLib.WebGlNodeMaterial Material, out CanDoItAll.Components.WebGlLib.WebGlNodeReset Reset)",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeMaterial Material {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef Target {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeReset Reset {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeSpace Space {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlQuaternion\u003E Rotation {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Pivot {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Position {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Scale {get;set;}",
+      "property System.Nullable\u003CSystem.Boolean\u003E Visible {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlNodeMaterial",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Int32 Primitive = optional, System.Int32 Slot = optional, System.String Color = optional, System.String Emissive = optional, System.Nullable\u003CSystem.Double\u003E EmissiveIntensity = optional, System.Nullable\u003CSystem.Double\u003E Opacity = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlNodeMaterial \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlNodeMaterial other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Int32 Primitive, out System.Int32 Slot, out System.String Color, out System.String Emissive, out System.Nullable\u003CSystem.Double\u003E EmissiveIntensity, out System.Nullable\u003CSystem.Double\u003E Opacity)",
+      "property System.Int32 Primitive {get;set;}",
+      "property System.Int32 Slot {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E EmissiveIntensity {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Opacity {get;set;}",
+      "property System.String Color {get;set;}",
+      "property System.String Emissive {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlNodeMovedEventArgs",
     "kind": "class",
     "isAbstract": false,
@@ -943,6 +1599,25 @@
       "method System.String ToString()",
       "method System.Void Deconstruct(out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlNodePositionChange\u003E Positions)",
       "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlNodePositionChange\u003E Positions {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlNodePose",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Position = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlQuaternion\u003E Rotation = optional, System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Scale = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlNodePose \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlNodePose other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Position, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlQuaternion\u003E Rotation, out System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Scale)",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlQuaternion\u003E Rotation {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Position {get;set;}",
+      "property System.Nullable\u003CCanDoItAll.Components.WebGlLib.WebGlVector3\u003E Scale {get;set;}"
     ]
   },
   {
@@ -963,6 +1638,63 @@
       "property System.Double Y {get;set;}",
       "property System.Double Z {get;set;}",
       "property System.String NodeId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlNodeRef",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String ObjectId, System.Nullable\u003CSystem.Int32\u003E Index = optional, System.String Path = optional, System.String Name = optional, System.Boolean Root = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlNodeRef \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlNodeRef other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String ObjectId, out System.Nullable\u003CSystem.Int32\u003E Index, out System.String Path, out System.String Name, out System.Boolean Root)",
+      "property System.Boolean Root {get;set;}",
+      "property System.Nullable\u003CSystem.Int32\u003E Index {get;set;}",
+      "property System.String Name {get;set;}",
+      "property System.String ObjectId {get;set;}",
+      "property System.String Path {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlNodeReset",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Color",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Emissive",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset EmissiveIntensity",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Material",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Model",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Node",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset None",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Opacity",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Pose",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Position",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Rotation",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Scale",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeReset Visibility"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlNodeSpace",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeSpace Local",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeSpace Rest",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlNodeSpace World"
     ]
   },
   {
@@ -1006,6 +1738,108 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlPickBinding",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String ObjectId, CanDoItAll.Components.WebGlLib.WebGlPickPolicy Policy, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlNodeRef\u003E Targets = optional, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlCollider\u003E Colliders = optional, System.Boolean BlockOccluded = optional, System.Int32 Priority = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlPickBinding \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlPickBinding other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String ObjectId, out CanDoItAll.Components.WebGlLib.WebGlPickPolicy Policy, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlNodeRef\u003E Targets, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlCollider\u003E Colliders, out System.Boolean BlockOccluded, out System.Int32 Priority)",
+      "property CanDoItAll.Components.WebGlLib.WebGlPickPolicy Policy {get;set;}",
+      "property System.Boolean BlockOccluded {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlCollider\u003E Colliders {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlNodeRef\u003E Targets {get;set;}",
+      "property System.Int32 Priority {get;set;}",
+      "property System.String ObjectId {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlPickPolicy",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPickPolicy BoundingBox",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPickPolicy CustomColliders",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPickPolicy Mesh",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPickPolicy NamedNodes",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPickPolicy None"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlPointerEventArgs",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, CanDoItAll.Components.WebGlLib.WebGlPointerPhase Phase, System.Int64 GestureId, System.Int64 PointerId, System.String PointerType, System.Boolean IsPrimary, System.Int32 Button, System.Int32 Buttons, System.Boolean AltKey, System.Boolean CtrlKey, System.Boolean MetaKey, System.Boolean ShiftKey, System.Double XCss, System.Double YCss, System.Double MovementX, System.Double MovementY, System.Nullable\u003CSystem.Double\u003E Pressure, CanDoItAll.Components.WebGlLib.WebGlNodeRef CapturedTarget, CanDoItAll.Components.WebGlLib.WebGlHit Hit, System.String CancellationReason)",
+      "method CanDoItAll.Components.WebGlLib.WebGlPointerEventArgs \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlPointerEventArgs other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out CanDoItAll.Components.WebGlLib.WebGlPointerPhase Phase, out System.Int64 GestureId, out System.Int64 PointerId, out System.String PointerType, out System.Boolean IsPrimary, out System.Int32 Button, out System.Int32 Buttons, out System.Boolean AltKey, out System.Boolean CtrlKey, out System.Boolean MetaKey, out System.Boolean ShiftKey, out System.Double XCss, out System.Double YCss, out System.Double MovementX, out System.Double MovementY, out System.Nullable\u003CSystem.Double\u003E Pressure, out CanDoItAll.Components.WebGlLib.WebGlNodeRef CapturedTarget, out CanDoItAll.Components.WebGlLib.WebGlHit Hit, out System.String CancellationReason)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlHit Hit {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlNodeRef CapturedTarget {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlPointerPhase Phase {get;set;}",
+      "property System.Boolean AltKey {get;set;}",
+      "property System.Boolean CtrlKey {get;set;}",
+      "property System.Boolean IsPrimary {get;set;}",
+      "property System.Boolean MetaKey {get;set;}",
+      "property System.Boolean ShiftKey {get;set;}",
+      "property System.Double MovementX {get;set;}",
+      "property System.Double MovementY {get;set;}",
+      "property System.Double XCss {get;set;}",
+      "property System.Double YCss {get;set;}",
+      "property System.Int32 Button {get;set;}",
+      "property System.Int32 Buttons {get;set;}",
+      "property System.Int64 GestureId {get;set;}",
+      "property System.Int64 PointerId {get;set;}",
+      "property System.Nullable\u003CSystem.Double\u003E Pressure {get;set;}",
+      "property System.String CancellationReason {get;set;}",
+      "property System.String PointerType {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlPointerPhase",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPointerPhase Cancel",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPointerPhase Down",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPointerPhase Enter",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPointerPhase Leave",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPointerPhase Move",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPointerPhase Up"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlPreviewKind",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPreviewKind Point",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPreviewKind Rotate",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlPreviewKind Translate"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlPrimitiveKinds",
     "kind": "class",
     "isAbstract": true,
@@ -1021,6 +1855,25 @@
       "field static const System.String Person",
       "field static const System.String Sphere",
       "field static const System.String Tree"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlQuaternion",
+    "kind": "struct",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.ValueType",
+    "members": [
+      "ctor(System.Double X, System.Double Y, System.Double Z, System.Double W)",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlQuaternion other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Double X, out System.Double Y, out System.Double Z, out System.Double W)",
+      "property System.Double W {get;set;}",
+      "property System.Double X {get;set;}",
+      "property System.Double Y {get;set;}",
+      "property System.Double Z {get;set;}"
     ]
   },
   {
@@ -1462,6 +2315,30 @@
       "field static const System.String CoalesceWithinStage",
       "field static const System.String Parallel",
       "field static const System.String PreserveOrder"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSceneBindings",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Int64 Revision)",
+      "method CanDoItAll.Components.WebGlLib.WebGlSceneBindings \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlSceneBindings other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Int64 Revision)",
+      "property CanDoItAll.Components.WebGlLib.WebGlInspectionLimits Inspection {get;set;}",
+      "property System.Boolean NotifyNodeHover {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlAttachment\u003E Attachments {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlControl\u003E Controls {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlNodeChange\u003E Nodes {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlPickBinding\u003E Picks {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceBinding\u003E Surfaces {get;set;}",
+      "property System.Int64 Revision {get;set;}"
     ]
   },
   {
@@ -2195,16 +3072,25 @@
       "ctor()",
       "method System.Threading.Tasks.Task FitViewAsync()",
       "method System.Threading.Tasks.Task FocusObjectAsync(System.String objectId)",
+      "method System.Threading.Tasks.Task OnBindingChanged(CanDoItAll.Components.WebGlLib.WebGlBindingEventArgs args)",
       "method System.Threading.Tasks.Task OnCommandCompleted(System.String eventJson)",
       "method System.Threading.Tasks.Task OnCommandFailed(System.String eventJson)",
+      "method System.Threading.Tasks.Task OnControlChanged(CanDoItAll.Components.WebGlLib.WebGlControlEventArgs args)",
       "method System.Threading.Tasks.Task OnMotionCompleted(System.String eventJson)",
       "method System.Threading.Tasks.Task OnObjectsMoved(System.String eventJson)",
+      "method System.Threading.Tasks.Task OnPointerChanged(CanDoItAll.Components.WebGlLib.WebGlPointerEventArgs args)",
       "method System.Threading.Tasks.Task OnRuntimeError(System.String eventJson)",
       "method System.Threading.Tasks.Task OnRuntimeReady(System.String eventJson)",
       "method System.Threading.Tasks.Task OnSceneHoverChanged(System.String eventJson)",
       "method System.Threading.Tasks.Task OnSceneSelectionChanged(System.String eventJson)",
       "method System.Threading.Tasks.Task OnSceneStateChanged(System.String stateJson)",
       "method System.Threading.Tasks.Task ResetCameraAsync()",
+      "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlBindingDiagnostics\u003E GetBindingDiagnosticsAsync(System.Threading.CancellationToken cancellationToken = optional)",
+      "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlBindingResult\u003E AcknowledgeControlAsync(CanDoItAll.Components.WebGlLib.WebGlControlAcknowledgement acknowledgement, System.Threading.CancellationToken cancellationToken = optional)",
+      "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlBindingResult\u003E ApplyBindingBatchAsync(CanDoItAll.Components.WebGlLib.WebGlBindingBatch batch, System.Threading.CancellationToken cancellationToken = optional)",
+      "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlBindingResult\u003E WriteSurfaceAsync(CanDoItAll.Components.WebGlLib.WebGlSurfaceFrame frame, System.Byte[] rgba = optional, System.Threading.CancellationToken cancellationToken = optional)",
+      "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlHit\u003E HitTestAsync(System.Double xCss, System.Double yCss, System.Threading.CancellationToken cancellationToken = optional)",
+      "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlModelInfo\u003E GetModelInfoAsync(System.String objectId, System.Threading.CancellationToken cancellationToken = optional)",
       "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlRuntimeDiagnostics\u003E GetDiagnosticsAsync()",
       "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlRuntimeIdleResult\u003E WaitForRuntimeIdleAsync(CanDoItAll.Components.WebGlLib.WebGlRuntimeIdleOptions options)",
       "method System.Threading.Tasks.Task\u003CCanDoItAll.Components.WebGlLib.WebGlRuntimeIdleResult\u003E WaitForRuntimeIdleAsync(System.Int32 timeoutMs = optional, System.Int32 pollIntervalMs = optional, System.String reason = optional, System.String policyMode = optional)",
@@ -2235,8 +3121,12 @@
       "method System.Threading.Tasks.Task\u003CSystem.String\u003E CaptureImageAsync()",
       "method System.Threading.Tasks.ValueTask DisposeAsync()",
       "property CanDoItAll.Components.WebGlLib.WebGlRuntimeOptions Options {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlSceneBindings Bindings {get;set;}",
       "property CanDoItAll.Components.WebGlLib.WebGlSceneModel Scene {get;set;}",
+      "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlBindingEventArgs\u003E BindingChanged {get;set;}",
+      "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlControlEventArgs\u003E ControlChanged {get;set;}",
       "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlObjectMovedEventArgs\u003E ObjectsMoved {get;set;}",
+      "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlPointerEventArgs\u003E PointerChanged {get;set;}",
       "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlRuntimeErrorEventArgs\u003E RuntimeError {get;set;}",
       "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlRuntimeReadyEventArgs\u003E RuntimeReady {get;set;}",
       "property Microsoft.AspNetCore.Components.EventCallback\u003CCanDoItAll.Components.WebGlLib.WebGlSceneCommandResult\u003E CommandCompleted {get;set;}",
@@ -2316,6 +3206,153 @@
     ]
   },
   {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceBinding",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String Id, CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Source, System.Int32 Width, System.Int32 Height, System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceDestination\u003E Destinations, System.Collections.Generic.IReadOnlyList\u003CSystem.String\u003E IncludedObjectIds = optional, System.Int32 ByteLimit = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlSurfaceBinding \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlSurfaceBinding other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String Id, out CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Source, out System.Int32 Width, out System.Int32 Height, out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceDestination\u003E Destinations, out System.Collections.Generic.IReadOnlyList\u003CSystem.String\u003E IncludedObjectIds, out System.Int32 ByteLimit)",
+      "property CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Source {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceDestination\u003E Destinations {get;set;}",
+      "property System.Collections.Generic.IReadOnlyList\u003CSystem.String\u003E IncludedObjectIds {get;set;}",
+      "property System.Int32 ByteLimit {get;set;}",
+      "property System.Int32 Height {get;set;}",
+      "property System.Int32 Width {get;set;}",
+      "property System.String Id {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceChannel",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceChannel EmissiveMap",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceChannel Map"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceDestination",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(CanDoItAll.Components.WebGlLib.WebGlMaterialRef Target, CanDoItAll.Components.WebGlLib.WebGlSurfaceChannel Channel = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlSurfaceDestination \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlSurfaceDestination other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out CanDoItAll.Components.WebGlLib.WebGlMaterialRef Target, out CanDoItAll.Components.WebGlLib.WebGlSurfaceChannel Channel)",
+      "property CanDoItAll.Components.WebGlLib.WebGlMaterialRef Target {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlSurfaceChannel Channel {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceDiagnostics",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceStatus\u003E Surfaces, System.Int32 ActiveBytes, System.Int32 PendingUploads, System.Int32 PeakPendingUploads, System.Int32 VideoListeners, System.Int64 AcceptedBytes, System.Int64 DroppedFrames, System.Int64 StaleFrames, System.Int64 TexturesCreated, System.Int64 TexturesReleased, System.Int64 TargetsCreated, System.Int64 TargetsReleased, System.Int64 DecodesStarted, System.Int64 DecodesReleased, System.Int32 BorrowedTextures)",
+      "method CanDoItAll.Components.WebGlLib.WebGlSurfaceDiagnostics \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlSurfaceDiagnostics other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceStatus\u003E Surfaces, out System.Int32 ActiveBytes, out System.Int32 PendingUploads, out System.Int32 PeakPendingUploads, out System.Int32 VideoListeners, out System.Int64 AcceptedBytes, out System.Int64 DroppedFrames, out System.Int64 StaleFrames, out System.Int64 TexturesCreated, out System.Int64 TexturesReleased, out System.Int64 TargetsCreated, out System.Int64 TargetsReleased, out System.Int64 DecodesStarted, out System.Int64 DecodesReleased, out System.Int32 BorrowedTextures)",
+      "property System.Collections.Generic.IReadOnlyList\u003CCanDoItAll.Components.WebGlLib.WebGlSurfaceStatus\u003E Surfaces {get;set;}",
+      "property System.Int32 ActiveBytes {get;set;}",
+      "property System.Int32 BorrowedTextures {get;set;}",
+      "property System.Int32 PeakPendingUploads {get;set;}",
+      "property System.Int32 PendingUploads {get;set;}",
+      "property System.Int32 VideoListeners {get;set;}",
+      "property System.Int64 AcceptedBytes {get;set;}",
+      "property System.Int64 DecodesReleased {get;set;}",
+      "property System.Int64 DecodesStarted {get;set;}",
+      "property System.Int64 DroppedFrames {get;set;}",
+      "property System.Int64 StaleFrames {get;set;}",
+      "property System.Int64 TargetsCreated {get;set;}",
+      "property System.Int64 TargetsReleased {get;set;}",
+      "property System.Int64 TexturesCreated {get;set;}",
+      "property System.Int64 TexturesReleased {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceFrame",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String Id, CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, System.Int32 Width, System.Int32 Height, System.String Svg = optional, System.Nullable\u003CMicrosoft.AspNetCore.Components.ElementReference\u003E Element = optional)",
+      "method CanDoItAll.Components.WebGlLib.WebGlSurfaceFrame \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlSurfaceFrame other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String Id, out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out System.Int32 Width, out System.Int32 Height, out System.String Svg, out System.Nullable\u003CMicrosoft.AspNetCore.Components.ElementReference\u003E Element)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property System.Int32 Height {get;set;}",
+      "property System.Int32 Width {get;set;}",
+      "property System.Nullable\u003CMicrosoft.AspNetCore.Components.ElementReference\u003E Element {get;set;}",
+      "property System.String Id {get;set;}",
+      "property System.String Svg {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceSource",
+    "kind": "enum",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.Enum",
+    "members": [
+      "field System.Int32 value__",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Canvas2D",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Pixels",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceSource RenderTarget",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Svg",
+      "field static const CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Video"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlSurfaceStatus",
+    "kind": "class",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "",
+    "members": [
+      "ctor(System.String Id, CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Source, System.Int32 Width, System.Int32 Height, System.Int64 PresentedSequence, System.Int32 Destinations, System.Boolean Dirty, System.Boolean Playing, System.String Code)",
+      "method CanDoItAll.Components.WebGlLib.WebGlSurfaceStatus \u003CClone\u003E$()",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlSurfaceStatus other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.String Id, out CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity, out CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Source, out System.Int32 Width, out System.Int32 Height, out System.Int64 PresentedSequence, out System.Int32 Destinations, out System.Boolean Dirty, out System.Boolean Playing, out System.String Code)",
+      "property CanDoItAll.Components.WebGlLib.WebGlBindingIdentity Identity {get;set;}",
+      "property CanDoItAll.Components.WebGlLib.WebGlSurfaceSource Source {get;set;}",
+      "property System.Boolean Dirty {get;set;}",
+      "property System.Boolean Playing {get;set;}",
+      "property System.Int32 Destinations {get;set;}",
+      "property System.Int32 Height {get;set;}",
+      "property System.Int32 Width {get;set;}",
+      "property System.Int64 PresentedSequence {get;set;}",
+      "property System.String Code {get;set;}",
+      "property System.String Id {get;set;}"
+    ]
+  },
+  {
     "name": "CanDoItAll.Components.WebGlLib.WebGlSymbolAnchors",
     "kind": "class",
     "isAbstract": true,
@@ -2380,6 +3417,23 @@
       "property System.String Neutral {get;set;}",
       "property System.String Ready {get;set;}",
       "property System.String Warning {get;set;}"
+    ]
+  },
+  {
+    "name": "CanDoItAll.Components.WebGlLib.WebGlVector2",
+    "kind": "struct",
+    "isAbstract": false,
+    "isSealed": true,
+    "baseType": "System.ValueType",
+    "members": [
+      "ctor(System.Double X, System.Double Y)",
+      "method System.Boolean Equals(CanDoItAll.Components.WebGlLib.WebGlVector2 other)",
+      "method System.Boolean Equals(System.Object obj)",
+      "method System.Int32 GetHashCode()",
+      "method System.String ToString()",
+      "method System.Void Deconstruct(out System.Double X, out System.Double Y)",
+      "property System.Double X {get;set;}",
+      "property System.Double Y {get;set;}"
     ]
   },
   {

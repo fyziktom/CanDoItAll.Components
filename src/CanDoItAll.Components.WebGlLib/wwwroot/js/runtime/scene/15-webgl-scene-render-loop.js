@@ -23,13 +23,18 @@ function render(state, timestamp, reason) {
     state.renderReason = "";
     syncViewport(state);
     syncDecorations(state);
-    state.controls.update();
+    if (!state.bindings?.input?.active) state.controls.update();
     advanceCommandBatchStages(state, deltaSeconds);
     advanceMotions(state, deltaSeconds);
+    state.bindings?.frame(deltaSeconds);
     const elapsedSeconds = state.options.deterministicMode ? state.frame / 60 : timestamp / 1000;
     syncSymbolAnimation(state, elapsedSeconds);
     state.renderer.render(state.scene, state.camera);
     syncOverlays(state);
+    if (state.bindings?.present) {
+        state.bindings.present = false;
+        state.bindings.emit("Presented");
+    }
     state.diagnostics.renderCount += 1;
     state.diagnostics.lastFrameReason = reason;
     state.diagnostics.frameTimeMs = performance.now() - start;

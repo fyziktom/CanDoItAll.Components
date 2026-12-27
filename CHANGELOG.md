@@ -2,7 +2,37 @@
 
 All notable changes to this repository's packages are recorded here, per the changelog rule in `CLAUDE.md`.
 
-## [Unreleased] — 2.0.1
+## [Unreleased]
+
+## [0.6.0]
+
+### All packages
+
+#### Public interface
+
+- Changed the coordinated version of all ten packages to 0.6.0. Update direct Components references together.
+  The target framework remains .NET 11.
+
+#### Internal
+
+- Updated package examples, dependency documentation and the CanvasLib and OverlayLib version approval.
+
+### WebGlLib
+
+#### Public interface
+
+- `WebGlSceneView.Bindings` opts a view into node picking, close inspection, control previews, material
+  surfaces, attachments and animation commands. Existing scenes keep their v1 JSON and default picking behavior.
+- Added `BindingChanged`, `ControlChanged` and `PointerChanged`, model, hit and diagnostic queries, atomic batches,
+  control acknowledgements and surface writes. See [scene bindings](docs/webgl/scene-bindings.md) and
+  WebGlSandbox `/bindings`. See the [API review](docs/webgl/scene-bindings-api-review.md) for upgrade details.
+
+#### Internal
+
+- Preserved glTF source identity across clones, guarded late loads, and integrated previews, clips and texture
+  uploads with the scene scheduler. Added deterministic and browser checks for teardown and compatibility.
+- The local RC proof now checks the evaluated candidate and its dependency versions before either consumer
+  runs. The package scope test uses the full repository list of prohibited terms.
 
 ### Charts
 
@@ -20,6 +50,8 @@ All notable changes to this repository's packages are recorded here, per the cha
 
 - Changed the test dependencies to bUnit 2.16.3 and AngleSharp 1.11.4. No application changes are required.
 
+## [0.5.0]
+
 ### All packages
 
 #### Public interface
@@ -34,6 +66,10 @@ All notable changes to this repository's packages are recorded here, per the cha
 - Use asynchronous form validation in the native inputs sample.
 - Pin the color palette and asset preview tools to updated Culori, color-name-list and Vue distributions.
 - Exercise Mermaid diagrams, OrbitControls and a glTF scene offline in Chromium.
+
+## Earlier development notes (0.4.0 and prior)
+
+### All packages
 
 #### Public interface
 
@@ -518,7 +554,7 @@ All notable changes to this repository's packages are recorded here, per the cha
   `focus:ring-inset` fix below, since the frame also has `overflow-hidden` for wide demo content.
   `ExampleBlock.razor`'s Example panel is the only consumer of this class.
 
-## [Unreleased] — 2.0.0
+## Historical development notes (2.0.0 was an internal label)
 
 ### BaseLib
 

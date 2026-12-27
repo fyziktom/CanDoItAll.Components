@@ -17,10 +17,9 @@ import {
     markOwnedMaterial,
     markSharedTemplateResource
 } from "./17-webgl-scene-resources.js";
-import {
-    deleteCachedTemplate,
-    getOrLoadTemplate
-} from "./21-webgl-scene-asset-cache.js";
+import { describeTemplate } from "./43-webgl-scene-identity.js";
+import { disposeSceneObjectTree } from "./17-webgl-scene-resources.js";
+import { getOrLoadTemplate } from "./21-webgl-scene-asset-cache.js";
 
 const modelLoader = new GLTFLoader();
 
@@ -31,14 +30,23 @@ export function loadModelAsset(state, asset) {
     }
 
     return getOrLoadTemplate(state, uri, () => modelLoader.loadAsync(uri)
-        .then(gltf => buildLoadedAssetTemplate(state, gltf, asset, uri))
-        .catch(error => {
-            deleteCachedTemplate(state, uri);
-            state.diagnostics.missingAssetIds.add(asset.id);
-            state.diagnostics.failedAssetUris.add(uri);
-            state.diagnostics.lastError = error?.message || String(error);
-            throw error;
-        }));
+        .then(gltf => buildLoadedAssetTemplate(state, gltf, asset, uri)));
+}
+
+export function reportAssetLoad(state, asset, result) {
+    const uri = buildAbsoluteUri(asset.uri);
+    const id = asset.variantId ? `${asset.id}:${asset.variantId}` : asset.id;
+    if (result?.diagnostics) state.diagnostics.modelDiagnostics.set(id, result.diagnostics);
+    if (!result?.template) {
+        state.diagnostics.missingAssetIds.add(asset.id);
+        state.diagnostics.failedAssetUris.add(uri);
+        state.diagnostics.lastError = "SourceFailed";
+        return;
+    }
+    state.diagnostics.failedAssetUris.delete(uri);
+    state.diagnostics.loadedAssetIds.add(id);
+    state.diagnostics.missingAssetIds.delete(asset.id);
+    rememberLargestAsset(state, id, asset?.performanceHint?.byteSizeHint || 0, uri);
 }
 
 export function buildModelInstance(assetTemplate, sceneObject, asset, options = {}, diagnostics = null) {
@@ -81,19 +89,11 @@ function buildAbsoluteUri(uri) {
 
 function buildLoadedAssetTemplate(state, gltf, asset, uri) {
     const template = gltf.scene || gltf.scenes?.[0];
-    const loadedId = asset.variantId ? `${asset.id}:${asset.variantId}` : asset.id;
-    if (!template) {
-        state.diagnostics.modelDiagnostics.set(loadedId, diagnoseModelTemplate({ asset, uri, template: null, camera: state.camera }));
-        throw new Error(`Asset '${asset.id}' did not contain a scene.`);
-    }
-
     const diagnostics = diagnoseModelTemplate({ asset, uri, template, camera: state.camera });
-    state.diagnostics.modelDiagnostics.set(loadedId, diagnostics);
-    if (diagnostics.errors.length > 0) {
-        state.diagnostics.lastError = diagnostics.errors.join(" ");
-        throw new Error(`Asset '${asset.id}' failed model diagnostics: ${diagnostics.errors.join(" ")}`);
+    if (!template || diagnostics.errors.length > 0) {
+        disposeSceneObjectTree(template);
+        throw Object.assign(new Error("SourceFailed"), { diagnostics });
     }
-
     const bounds = new THREE.Box3().setFromObject(template);
     const size = bounds.getSize(new THREE.Vector3());
     const center = bounds.getCenter(new THREE.Vector3());
@@ -103,16 +103,13 @@ function buildLoadedAssetTemplate(state, gltf, asset, uri) {
     });
     markSharedTemplateResource(template);
 
-    state.diagnostics.loadedAssetIds.add(loadedId);
-    state.diagnostics.missingAssetIds.delete(asset.id);
-    rememberLargestAsset(state, loadedId, asset?.performanceHint?.byteSizeHint || 0, uri);
-    return { template, size, center, min: bounds.min.clone(), hasSkinnedMesh };
+    return { template, size, center, min: bounds.min.clone(), hasSkinnedMesh, diagnostics, ...describeTemplate(gltf, template) };
 }
 
-function markModelInstance(instance, tintColor, supportsTint, diagnostics = null) {
-    instance.traverse(child => {
+function markModelInstance(importedModel, tintColor, supportsTint, diagnostics = null) {
+    importedModel.traverse(child => {
         child.frustumCulled = false;
-        if (!child.isMesh || !supportsTint || !tintColor) {
+        if (!child.isMesh) {
             return;
         }
 
@@ -122,6 +119,7 @@ function markModelInstance(instance, tintColor, supportsTint, diagnostics = null
             diagnostics.materialCloneCount = (diagnostics.materialCloneCount || 0) + materials.filter(Boolean).length;
         }
         markOwnedMaterial(child.material, { ownsTexture: false });
+        if (!supportsTint || !tintColor) return;
         for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
             material?.color?.lerp?.(normalizeColor(tintColor), 0.38);
             if (material) {

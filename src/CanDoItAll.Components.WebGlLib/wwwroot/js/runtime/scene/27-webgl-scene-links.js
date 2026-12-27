@@ -17,7 +17,7 @@ export function createLinkGroup(state, link) {
         opacity: resolveFiniteNumber(link.opacity, 0.75),
         linewidth: Math.max(1, resolveFiniteNumber(link.width, 1))
     });
-    const line = new THREE.Line(buildLinkGeometry(source, target), material);
+    const line = new THREE.Line(buildLinkGeometry(state, source, target), material);
     const group = new THREE.Group();
     group.userData = {
         linkId: link.id || "",
@@ -42,7 +42,7 @@ export function syncLinksForObject(state, objectId) {
             line.geometry.dispose();
             state.diagnostics.linkGeometryUpdateCount = (state.diagnostics.linkGeometryUpdateCount || 0) + 1;
             state.diagnostics.linkGeometryRebuildCount = (state.diagnostics.linkGeometryRebuildCount || 0) + 1;
-            line.geometry = buildLinkGeometry(source, target);
+            line.geometry = buildLinkGeometry(state, source, target);
         }
     }
 }
@@ -81,9 +81,9 @@ function removeLinkIndex(index, objectId, group) {
     }
 }
 
-function buildLinkGeometry(source, target) {
-    const sourcePosition = resolveObjectPosition(source);
-    const targetPosition = resolveObjectPosition(target);
+function buildLinkGeometry(state, source, target) {
+    const sourcePosition = state.objectPositions?.get(source.id) ?? resolveObjectPosition(source);
+    const targetPosition = state.objectPositions?.get(target.id) ?? resolveObjectPosition(target);
     return new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(sourcePosition.x, 0.04, sourcePosition.z),
         new THREE.Vector3(targetPosition.x, 0.04, targetPosition.z)

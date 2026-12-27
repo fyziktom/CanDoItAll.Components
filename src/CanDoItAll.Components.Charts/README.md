@@ -55,8 +55,8 @@ Framework references:
 
 Direct package references:
 
-- `Blazor-ApexCharts (6.1.0)`
-- `Microsoft.AspNetCore.Components.Web (10.0.4)`
+- `Blazor-ApexCharts (8.1.0)`
+- `Microsoft.AspNetCore.Components.Web (11.0.1)`
 
 ## Architecture Notes
 

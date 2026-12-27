@@ -358,7 +358,7 @@ Framework references:
 
 Direct package references:
 
-- `Microsoft.AspNetCore.Components.Web (10.0.4)`
+- `Microsoft.AspNetCore.Components.Web (11.0.1)`
 
 ## Architecture Notes
 

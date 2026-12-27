@@ -7,8 +7,8 @@ This guide is for packages that consume the generic WebGL engine without changin
 Use packages for integration proof:
 
 ```xml
-<PackageReference Include="CanDoItAll.Components.WebGlLib" Version="0.1.0" />
-<PackageReference Include="CanDoItAll.Components.WebGlRunLib" Version="0.1.0" />
+<PackageReference Include="CanDoItAll.Components.WebGlLib" Version="0.6.0" />
+<PackageReference Include="CanDoItAll.Components.WebGlRunLib" Version="0.6.0" />
 ```
 
 Use only `WebGlLib` when the host needs a scene viewer and does not need run playback.

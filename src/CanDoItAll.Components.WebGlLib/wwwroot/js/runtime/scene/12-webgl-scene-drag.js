@@ -10,7 +10,7 @@ const dragThresholdPixels = 6;
 const clickSuppressMs = 250;
 
 export function beginDrag(state, event, hit) {
-    if (state.sceneModel.interaction?.allowDragOnGroundPlane !== true || !hit?.objectId) {
+    if (state.sceneModel.interaction?.allowDragOnGroundPlane !== true || !hit?.objectId || state.bindings?.attached(hit.objectId)) {
         state.dragState = null;
         return false;
     }

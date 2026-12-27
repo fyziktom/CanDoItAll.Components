@@ -172,19 +172,6 @@ export function applyObjectTransform(group, sceneObject) {
     group.scale.set(scale.x, scale.y, scale.z);
 }
 
-export function createMaterial(color, options = {}) {
-    return new THREE.MeshStandardMaterial({
-        color: normalizeColor(color, options.fallbackColor || "#ffffff"),
-        roughness: resolveFiniteNumber(options.roughness, 0.58),
-        metalness: resolveFiniteNumber(options.metalness, 0.08),
-        emissive: normalizeColor(options.emissive || "#000000", "#000000"),
-        emissiveIntensity: resolveFiniteNumber(options.emissiveIntensity, 0),
-        transparent: !!options.transparent,
-        opacity: resolveFiniteNumber(options.opacity, 1),
-        depthWrite: options.depthWrite !== false
-    });
-}
-
 export function focusHost(state) {
     try {
         state?.host?.focus?.({ preventScroll: true });

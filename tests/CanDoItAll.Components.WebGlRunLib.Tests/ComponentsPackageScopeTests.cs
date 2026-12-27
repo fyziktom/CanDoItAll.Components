@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Xml.Linq;
 
 namespace CanDoItAll.Components.WebGlRunLib.Tests;
@@ -52,7 +53,13 @@ public sealed class ComponentsPackageScopeTests
         Assert.Contains("UseComponentsWebGlRunLibPackage", projectXml, StringComparison.Ordinal);
         Assert.Contains("ComponentsWebGlRunLibPackageVersion", projectXml, StringComparison.Ordinal);
         Assert.Contains("CanDoItAll.Components.WebGlRunLib", projectXml, StringComparison.Ordinal);
-        Assert.DoesNotContain("CanDoItAll.Economy", projectXml, StringComparison.OrdinalIgnoreCase);
+        var terms = Path.Combine(AppContext.BaseDirectory, "fixtures", "domain-leakage-terms.json");
+        using var registry = JsonDocument.Parse(File.ReadAllText(terms));
+        var forbidden = registry.RootElement.GetProperty("forbiddenDomainTerms");
+        Assert.NotEmpty(forbidden.EnumerateArray());
+        foreach (var term in forbidden.EnumerateArray()) {
+            Assert.DoesNotContain($"CanDoItAll.{term.GetString()}", projectXml, StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     private static string FindRepoRoot()

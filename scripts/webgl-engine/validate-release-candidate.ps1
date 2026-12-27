@@ -6,7 +6,18 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$artifacts = Join-Path $repoRoot $ArtifactsRoot
+. (Join-Path $repoRoot "tools/webgllib/Get-RcCandidate.ps1")
+$script:attemptedPackageVersion = $null
+$script:packageVersion = $null
+if ($ArtifactsRoot -eq 'artifacts/webgl-engine-rc-v17') {
+    $ArtifactsRoot += "/$([guid]::NewGuid().ToString('N'))"
+}
+$artifacts = [IO.Path]::GetFullPath((Join-Path $repoRoot $ArtifactsRoot))
+$allowedRoot = (Join-Path $repoRoot "artifacts") + [IO.Path]::DirectorySeparatorChar
+if (-not $artifacts.StartsWith($allowedRoot, [StringComparison]::OrdinalIgnoreCase) -or
+    (Test-Path -LiteralPath $artifacts)) {
+    throw "Use a fresh repository-relative output directory under artifacts/."
+}
 $packageDir = Join-Path $artifacts "packages"
 $nugetPackages = Join-Path $artifacts "nuget-packages"
 $stepTranscriptDir = Join-Path $artifacts "step-transcripts"
@@ -224,6 +235,11 @@ Set-Location $repoRoot
 "StartedUtc: $([DateTime]::UtcNow.ToString('o'))" | Add-Content -LiteralPath $transcriptPath
 
 try {
+    Invoke-RcStep "evaluate WebGlLib candidate version" {
+        $project = "src/CanDoItAll.Components.WebGlLib/CanDoItAll.Components.WebGlLib.csproj"
+        $script:attemptedPackageVersion = Get-RcPackageVersion -Project $project -ProofSuffix $PackageProofSuffix
+        Write-Output "Evaluated candidate $attemptedPackageVersion"
+    }
     Invoke-RcStep "npm verify WebGlLib static assets" { npm run webgllib:verify-assets }
     Invoke-RcStep "npm audit WebGlLib scene runtime" { npm run webgllib:audit-scene-runtime }
     Invoke-RcStep "npm audit WebGlLib scene runtime imports" { npm run webgllib:audit-scene-runtime-imports }
@@ -237,10 +253,20 @@ try {
     Invoke-RcStep "domain audit generic source hard gate" { node tools/webgllib/domain-boundary-auditor.cjs --profile generic-source-hard-gate }
     Invoke-RcStep "domain audit public API hard gate" { node tools/webgllib/domain-boundary-auditor.cjs --profile generic-public-api-hard-gate }
     Invoke-RcStep "domain audit package content hard gate" { node tools/webgllib/domain-boundary-auditor.cjs --profile package-content-hard-gate }
-    Invoke-RcStep "dotnet build solution" { dotnet build CanDoItAll.Components.slnx /p:UseSharedCompilation=false }
+    Invoke-RcStep "dotnet build solution" { dotnet build CanDoItAll.Components.slnx --configuration Debug /p:UseSharedCompilation=false }
+    if (-not $SkipBrowserProof) {
+        Invoke-RcStep "dotnet build observer host" {
+            dotnet build samples/CanDoItAll.Components.WebGlSandbox/CanDoItAll.Components.WebGlSandbox.csproj --configuration Debug --no-restore /p:UseSharedCompilation=false -p:EnableHotReloadInRuntimeConfigDevFile=false
+        }
+    }
     Invoke-RcStep "dotnet test WebGlLib" { dotnet test tests/CanDoItAll.Components.WebGlLib.Tests/CanDoItAll.Components.WebGlLib.Tests.csproj --no-restore /p:UseSharedCompilation=false }
     Invoke-RcStep "dotnet test WebGlRunLib" { dotnet test tests/CanDoItAll.Components.WebGlRunLib.Tests/CanDoItAll.Components.WebGlRunLib.Tests.csproj --no-restore /p:UseSharedCompilation=false }
     Invoke-RcStep "dotnet pack release packages" { dotnet pack CanDoItAll.Components.slnx --configuration Release --output $packageDir /p:CanDoItAllPackageProofSuffix=$PackageProofSuffix /p:UseSharedCompilation=false }
+    Invoke-RcStep "verify candidate identities and dependencies" {
+        $packages = @(Get-RcPackageMetadata -PackageDirectory $packageDir)
+        $script:packageVersion = Get-RcVerifiedVersion -Packages $packages -Expected $attemptedPackageVersion
+        Write-Output "Verified candidate $packageVersion in $($packages.Count) archives"
+    }
 
     @"
 <?xml version="1.0" encoding="utf-8"?>
@@ -254,7 +280,6 @@ try {
 "@ | Set-Content -LiteralPath $nugetConfig
 
     $env:NUGET_PACKAGES = $nugetPackages
-    $packageVersion = "0.1.0$PackageProofSuffix"
     Invoke-RcStep "restore WebGlLib package-mode viewer" { dotnet restore samples/CanDoItAll.Components.WebGlLibOnlyViewer/CanDoItAll.Components.WebGlLibOnlyViewer.csproj --configfile $nugetConfig /p:UseComponentsWebGlLibPackage=true /p:ComponentsWebGlLibPackageVersion=$packageVersion }
     Invoke-RcStep "build WebGlLib package-mode viewer" { dotnet build samples/CanDoItAll.Components.WebGlLibOnlyViewer/CanDoItAll.Components.WebGlLibOnlyViewer.csproj --no-restore /p:UseComponentsWebGlLibPackage=true /p:ComponentsWebGlLibPackageVersion=$packageVersion /p:UseSharedCompilation=false }
     Invoke-RcStep "assert WebGlLib package-mode viewer uses fresh package" {
@@ -274,8 +299,15 @@ try {
     Invoke-RcStep "run WebGlRunLib package-mode sample" { dotnet run --project samples/CanDoItAll.Components.WebGlRunLibGenericSample/CanDoItAll.Components.WebGlRunLibGenericSample.csproj --no-build /p:UseComponentsWebGlRunLibPackage=true /p:ComponentsWebGlRunLibPackageVersion=$packageVersion }
 
     if (-not $SkipBrowserProof) {
-        Invoke-RcStep "browser observer proof" { & (Join-Path $PSScriptRoot "run-browser-observer-proof.ps1") -NoBuild }
+        Invoke-RcStep "browser observer proof" {
+            $proof = ConvertTo-RepoRelativePath (Join-Path $artifacts "browser")
+            $baseUrl = Get-RcBrowserBaseUrl
+            & (Join-Path $PSScriptRoot "run-browser-observer-proof.ps1") -NoBuild -ProofDir $proof -BaseUrl $baseUrl
+        }
     }
+} catch {
+    $script:failed = $true
+    throw
 }
 finally {
     $passedCount = @($executed | Where-Object { $_.status -eq "passed" }).Count
@@ -291,7 +323,8 @@ finally {
     $summary = [ordered]@{
         schemaVersion = "webgl-engine-rc-summary/v2"
         generatedAtUtc = [DateTime]::UtcNow.ToString("o")
-        packageVersion = "0.1.0$PackageProofSuffix"
+        attemptedPackageVersion = $attemptedPackageVersion
+        packageVersion = $packageVersion
         status = if ($failed) { "failed" } else { "passed" }
         passedStepCount = $passedCount
         failedStepCount = $failedCount
@@ -307,7 +340,8 @@ finally {
         "",
         "- Schema: webgl-engine-rc-summary/v2",
         "- Status: $(if ($failed) { 'failed' } else { 'passed' })",
-        "- Package version: $($summary.packageVersion)",
+        "- Attempted version: $attemptedPackageVersion",
+        "- Verified version: $packageVersion",
         "- Artifact manifest: $manifestPath",
         "- Transcript: $transcriptPath",
         "",
@@ -341,7 +375,8 @@ finally {
     $manifest = [ordered]@{
         schemaVersion = "webgl-engine-rc-validation/v3"
         generatedAtUtc = [DateTime]::UtcNow.ToString("o")
-        packageVersion = "0.1.0$PackageProofSuffix"
+        attemptedPackageVersion = $attemptedPackageVersion
+        packageVersion = $packageVersion
         artifactsRoot = (Resolve-Path -LiteralPath $artifacts).Path
         transcript = $transcriptPath
         summaryJson = $summaryJsonPath

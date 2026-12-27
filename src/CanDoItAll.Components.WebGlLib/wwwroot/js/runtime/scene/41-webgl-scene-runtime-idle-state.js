@@ -60,6 +60,11 @@ export function collectSemanticRuntimeIdleBlockers(state) {
         return blockers;
     }
 
+    if (state.bindings) {
+        addCountBlocker(blockers, "bindings:install", Number(state.bindings.pending));
+        addCountBlocker(blockers, "bindings:clips", state.bindings.stats().finiteClips);
+        addCountBlocker(blockers, "bindings:decode", state.bindings.surfacePending ?? 0);
+    }
     const queuedMotionCount = countQueuedMotions(state);
     const runner = state.commandStageRunner;
     const queuedStageCount = runner?.queue?.length || 0;
@@ -92,6 +97,11 @@ export function collectVisualRuntimeIdleBlockers(state) {
         return blockers;
     }
 
+    if (state.bindings) {
+        addCountBlocker(blockers, "bindings:playback", state.bindings.stats().advancingClips);
+        addCountBlocker(blockers, "bindings:uploads", state.bindings.surfaceDirty ?? 0);
+        addCountBlocker(blockers, "bindings:video", state.bindings.surfacePlaying ?? 0);
+    }
     if (state.isRenderingFrame) {
         blockers.push("render-loop:frame-active");
     }

@@ -39,6 +39,7 @@ public partial class WebGlSceneView
     {
         externalImportReplacedParameterKey = pendingSceneKey ?? CreateSceneLifecycleKey(Scene, Options);
         externalImportReplacedSceneId = Scene.SceneId;
+        importedProjection = sceneModel.Camera.ProjectionMode;
         externalImportSceneKey = CreateSceneLifecycleKey(sceneModel, options);
         Scene = sceneModel;
         Options = options;
@@ -48,6 +49,7 @@ public partial class WebGlSceneView
 
     private void ClearExternalImportLifecycle()
     {
+        importedProjection = null;
         externalImportSceneKey = null;
         externalImportReplacedParameterKey = null;
         externalImportReplacedSceneId = null;

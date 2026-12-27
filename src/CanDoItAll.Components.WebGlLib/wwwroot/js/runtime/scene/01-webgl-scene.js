@@ -1,4 +1,8 @@
-import { createState, dispose, exportImageData, exportScene, importScene, importSceneDetailed, notifyCreateError, resolveState, updateState } from "./10-webgl-scene-lifecycle.js";
+import { dispose, resolveState, exportScene, exportImageData } from "./10-webgl-scene-lifecycle.js";
+import { create, changeSession } from "./47-webgl-scene-session.js";
+import { modelInfo } from "./43-webgl-scene-identity.js";
+import { hitTest } from "./44-webgl-scene-picking.js";
+import { setBindings, applyBatch, bindingDiagnostics, acknowledge, writeFrame } from "./46-webgl-scene-binding-commands.js";
 import { selectObjects } from "./05-webgl-scene-interaction.js";
 import { focusObject, fitView, resetCamera } from "./06-webgl-scene-camera.js";
 import { getProofSnapshot } from "./08-webgl-scene-proof.js";
@@ -14,62 +18,37 @@ import { waitForRuntimeIdle as waitForRuntimeIdleCore } from "./40-webgl-scene-r
 const root = window.CanDoItAll = window.CanDoItAll || {};
 root.webglScene = {
     create(host, dotNetRef, scene, options) {
-        if (!host) {
-            return false;
-        }
-
-        try {
-            const existing = resolveState(host);
-            if (existing) {
-                dispose(existing);
-            }
-
-            createState(host, dotNetRef, scene, options);
-            return true;
-        } catch (error) {
-            console.error("CanDoItAll WebGL scene failed to create.", error);
-            notifyCreateError(dotNetRef, scene?.sceneId || "", error);
-            return false;
-        }
+        return create(host, dotNetRef, scene, options);
     },
     update(host, scene, options) {
-        const state = resolveState(host);
-        if (!state) {
-            return false;
-        }
-
-        try {
-            updateState(state, scene, options);
-            return true;
-        } catch (error) {
-            state.notifyRuntimeError("WebGL scene update failed.", error);
-            return false;
-        }
+        return changeSession(host, scene, options, false) ?? false;
     },
     importScene(host, scene, options) {
-        const state = resolveState(host);
-        if (!state) {
-            return false;
-        }
-
-        try {
-            return importScene(state, scene, options);
-        } catch (error) {
-            state.notifyRuntimeError("WebGL scene import failed.", error);
-            return false;
-        }
+        return changeSession(host, scene, options, true)?.success ?? false;
     },
     importSceneDetailed(host, scene, options) {
-        const state = resolveState(host);
-        if (!state) {
-            return null;
-        }
-        try {
-            return importSceneDetailed(state, scene, options);
-        } catch (error) {
-            state.notifyRuntimeError("WebGL scene import failed.", error);
-            return null;
-        }
+        return changeSession(host, scene, options, true);
+    },
+    setBindings(host, snapshot, initial) {
+        return setBindings(resolveState(host), snapshot, initial);
+    },
+    getModelInfo(host, objectId) {
+        return modelInfo(resolveState(host), objectId);
+    },
+    hitTest(host, xCss, yCss) {
+        return hitTest(resolveState(host), xCss, yCss);
+    },
+    getBindingDiagnostics(host) {
+        return bindingDiagnostics(resolveState(host));
+    },
+    applyBindingBatch(host, batch) {
+        return applyBatch(resolveState(host), batch);
+    },
+    acknowledgeControl(host, acknowledgement) {
+        return acknowledge(resolveState(host), acknowledgement);
+    },
+    writeSurface(host, frame, rgba) {
+        return writeFrame(resolveState(host), frame, rgba);
     },
     dispose(host) {
         dispose(resolveState(host));

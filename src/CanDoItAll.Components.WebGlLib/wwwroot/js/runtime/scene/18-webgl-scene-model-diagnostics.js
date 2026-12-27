@@ -110,8 +110,8 @@ export function diagnoseModelTemplate({ asset, uri, template, camera }) {
     return diagnostics;
 }
 
-export function normalizeImportedModelMaterials(instance, options) {
-    instance.traverse(child => {
+export function normalizeImportedModelMaterials(importedModel, options) {
+    importedModel.traverse(child => {
         if (!child.isMesh && !child.isSkinnedMesh) {
             return;
         }

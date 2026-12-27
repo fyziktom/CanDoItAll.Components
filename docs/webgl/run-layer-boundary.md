@@ -71,21 +71,20 @@ Components owns the package output for both WebGL layers:
 dotnet pack CanDoItAll.Components.slnx --configuration Release --output artifacts/packages
 ```
 
-The current shared package version is controlled by `Directory.Build.props`. The pack command emits `CanDoItAll.Components.WebGlLib.0.1.0.nupkg` and `CanDoItAll.Components.WebGlRunLib.0.1.0.nupkg` under `artifacts\packages`.
+The shared version comes from `Directory.Build.props`. The 0.6.0 build produces
+`CanDoItAll.Components.WebGlLib.0.6.0.nupkg` and `CanDoItAll.Components.WebGlRunLib.0.6.0.nupkg`.
 
-Local domain development should use project references only from the consuming repo into Components. For the Economy bridge this means setting `ComponentsRepoRoot` to the Components checkout and leaving package mode off:
-
-```powershell
-dotnet build src\CanDoItAll.Economy.Simulation.WebGlBridge\CanDoItAll.Economy.Simulation.WebGlBridge.csproj --configuration Release /p:ComponentsRepoRoot=C:\repositories\CanDoItAll.Components
-```
-
-Package-consumption validation should enable the bridge package mode and restore from the freshly packed Components feed:
+The generic sample uses a project reference by default. For package verification, configure a fresh NuGet
+source with `<clear />`, the local package directory and nuget.org. Use an isolated package cache.
+Run these commands with the version from your local package directory.
 
 ```powershell
-dotnet restore src\CanDoItAll.Economy.Simulation.WebGlBridge\CanDoItAll.Economy.Simulation.WebGlBridge.csproj --configfile C:\path\to\package-proof.NuGet.config /p:UseComponentsWebGlRunLibPackage=true /p:ComponentsWebGlRunLibPackageVersion=0.1.0 /p:ComponentsWebGlLibPackageVersion=0.1.0
-dotnet build src\CanDoItAll.Economy.Simulation.WebGlBridge\CanDoItAll.Economy.Simulation.WebGlBridge.csproj --configuration Release --no-restore /p:UseComponentsWebGlRunLibPackage=true /p:ComponentsWebGlRunLibPackageVersion=0.1.0 /p:ComponentsWebGlLibPackageVersion=0.1.0
+$sample = 'samples/CanDoItAll.Components.WebGlRunLibGenericSample/CanDoItAll.Components.WebGlRunLibGenericSample.csproj'
+$version = '0.6.0'
+$options = @('-p:UseComponentsWebGlRunLibPackage=true', "-p:ComponentsWebGlRunLibPackageVersion=$version")
+dotnet restore $sample --configfile C:\path\to\package-proof.NuGet.config @options
+dotnet build $sample --configuration Release --no-restore @options
 ```
 
-Use a proof/local NuGet.config with `<clear />`, the fresh `artifacts\packages` folder, and nuget.org. This avoids stale private-feed `0.1.0` packages while preserving public dependency restore.
-
-The bridge references both packages in package mode because its code directly consumes WebGlLib scene contracts as well as WebGlRunLib run contracts. Components must not reference Economy in either mode.
+Restore the sample again without package mode before rebuilding from source.
+For an isolated check of both WebGL packages and their dependencies, run `npm run webgl:validate-rc`.

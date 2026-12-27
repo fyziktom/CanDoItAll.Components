@@ -27,7 +27,7 @@ function syncLabels(state) {
         const label = ensureObjectLabel(state, sceneObject);
         syncObjectLabel(label, sceneObject);
         const size = resolveObjectSize(sceneObject);
-        const position = resolveObjectPosition(sceneObject);
+        const position = state.objectPositions.get(sceneObject.id) ?? resolveObjectPosition(sceneObject);
         const projected = worldToScreen(state, new THREE.Vector3(position.x, position.y + size.y + 0.18, position.z));
         label.style.transform = `translate(${round(projected.x)}px, ${round(projected.y)}px) translate(-50%, -100%)`;
         label.classList.toggle("is-selected", state.selectedObjectIds.has(sceneObject.id));
@@ -234,4 +234,3 @@ export function worldToScreen(state, vector) {
         y: ((1 - projected.y) / 2) * state.viewport.height
     };
 }
-

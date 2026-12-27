@@ -1,0 +1,49 @@
+.binding-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 1.25rem;
+}
+
+.binding-stage {
+    height: 33rem;
+}
+
+.binding-controls {
+    display: grid;
+    gap: .35rem;
+}
+
+.binding-controls button {
+    display: flex;
+    justify-content: space-between;
+    background: var(--color-chrome-100);
+    padding: .35rem .65rem;
+    border-radius: .35rem;
+}
+
+.binding-controls button:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+}
+
+.binding-controls button:disabled {
+    opacity: .55;
+}
+
+.binding-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin: .75rem 0;
+}
+
+.binding-events {
+    font-family: monospace;
+    max-height: 8rem;
+    overflow: auto;
+}
+
+@media (max-width: 70rem) {
+    .binding-board {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

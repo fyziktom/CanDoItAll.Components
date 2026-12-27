@@ -9,6 +9,10 @@ export function findHit(state, event) {
     }
 
     const pointer = resolvePointer(state, event);
+    if (state.bindings) {
+        const hit = state.bindings.hit(pointer.x, pointer.y);
+        return hit && { objectId: hit.objectId, point: hit.point, screenX: pointer.x, screenY: pointer.y };
+    }
     state.raycaster.setFromCamera(pointer.ndc, state.camera);
     const hits = state.raycaster.intersectObjects(state.hitMeshes, true);
     for (const hit of hits) {

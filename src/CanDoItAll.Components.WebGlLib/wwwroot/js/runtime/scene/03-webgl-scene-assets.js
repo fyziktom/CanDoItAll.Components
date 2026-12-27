@@ -1,6 +1,6 @@
 import { primitiveKinds, resolveActiveAssetProfile, resolveFiniteNumber, resolveString } from "./02-webgl-scene-core.js";
 import { createPrimitiveVisual } from "./09-webgl-scene-primitives.js";
-import { buildModelInstance, loadModelAsset } from "./16-webgl-scene-models.js";
+import { buildModelInstance, loadModelAsset, reportAssetLoad } from "./16-webgl-scene-models.js";
 import { disposeSceneObjectTree } from "./17-webgl-scene-resources.js";
 
 export function buildAssetLookup(catalog) {
@@ -80,6 +80,7 @@ export function syncAssetVisual(state, sceneObject, group, options = {}) {
         const primitive = createPrimitiveVisual(asset, sceneObject, options);
         primitive.name = `${objectId}-primitive`;
         group.add(primitive);
+        if (!options.symbol) group.bindingSource = { model: primitive };
         state.diagnostics.primitiveInstanceIds.add(objectId);
         addPerformanceHint(state, asset);
         return primitive;
@@ -91,14 +92,22 @@ export function syncAssetVisual(state, sceneObject, group, options = {}) {
     state.diagnostics.fallbackObjectIds.add(objectId);
     state.diagnostics.primitiveInstanceIds.add(`${objectId}:fallback`);
 
+    const current = () => !state.disposed && !group.userData.disposed &&
+        (options.symbol || state.objectGroups.get(objectId) === group);
     loadModelAsset(state, asset)
         .then(assetTemplate => {
-            if (group.userData.disposed) {
+            if (!current()) {
+                if (state.bindings) state.bindings.staleCompletions++;
                 return;
             }
 
             const instance = buildModelInstance(assetTemplate, sceneObject, asset, options, state.diagnostics);
+            reportAssetLoad(state, asset, assetTemplate);
             group.add(instance);
+            if (!options.symbol) {
+                group.bindingSource = { model: instance.children[0], template: assetTemplate };
+                state.bindings?.changed(objectId);
+            }
             if (fallback.parent === group) {
                 group.remove(fallback);
                 disposeSceneObjectTree(fallback);
@@ -110,7 +119,16 @@ export function syncAssetVisual(state, sceneObject, group, options = {}) {
             addPerformanceHint(state, asset);
             state.scheduleRender("asset-loaded");
         })
-        .catch(() => {
+        .catch(error => {
+            if (!current()) {
+                if (state.bindings) state.bindings.staleCompletions++;
+                return;
+            }
+            reportAssetLoad(state, asset, error);
+            if (!options.symbol) {
+                group.bindingError = true;
+                state.bindings?.changed(objectId);
+            }
             state.scheduleRender("asset-fallback");
         });
 
